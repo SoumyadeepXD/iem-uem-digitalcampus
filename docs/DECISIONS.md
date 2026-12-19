@@ -1,0 +1,5 @@
+# Decisions
+
+- Python 3.11 venv at `.venv` using `/opt/homebrew/bin/python3.11` (or `python3.11` on PATH).
+- FastAPI served via `uvicorn backend.main:app` on port 8000; Vite dev server on port 5173.
+- `make lint` runs `ruff` if installed or `python -m py_compile` + `tsc --noEmit` to avoid extra unrequested dependencies.
