@@ -1,0 +1,681 @@
+{
+  "levels": [
+    {
+      "id": "outdoor_na",
+      "name": "Campus Grounds",
+      "kind": "outdoor",
+      "zone": "outdoor",
+      "floor_code": "na",
+      "order": 0,
+      "plan_file": "plans/outdoor_na.png",
+      "plan_w": 3000,
+      "plan_h": 2000,
+      "m_per_px": 0.15,
+      "tiles_max_zoom": null,
+      "georef": null
+    },
+    {
+      "id": "blockA_g",
+      "name": "Block A \u2014 Ground Floor",
+      "kind": "floor",
+      "zone": "blockA",
+      "floor_code": "g",
+      "order": 0,
+      "plan_file": "plans/blockA_g.png",
+      "plan_w": 1200,
+      "plan_h": 800,
+      "m_per_px": 0.05,
+      "tiles_max_zoom": null,
+      "georef": null
+    },
+    {
+      "id": "blockA_f1",
+      "name": "Block A \u2014 Floor 1",
+      "kind": "floor",
+      "zone": "blockA",
+      "floor_code": "f1",
+      "order": 1,
+      "plan_file": "plans/blockA_f1.png",
+      "plan_w": 1200,
+      "plan_h": 800,
+      "m_per_px": 0.05,
+      "tiles_max_zoom": null,
+      "georef": null
+    },
+    {
+      "id": "library_g",
+      "name": "Library \u2014 Ground Floor",
+      "kind": "floor",
+      "zone": "library",
+      "floor_code": "g",
+      "order": 0,
+      "plan_file": "plans/library_g.png",
+      "plan_w": 1000,
+      "plan_h": 700,
+      "m_per_px": 0.05,
+      "tiles_max_zoom": null,
+      "georef": null
+    }
+  ],
+  "paths": [
+    {
+      "id": "outdoor_na_path01",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "West Gate",
+      "label_end": "East Gate",
+      "polyline": [
+        [
+          200,
+          900
+        ],
+        [
+          2800,
+          900
+        ]
+      ],
+      "length_m": 390.0,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 326,
+        "mean_spacing_m": 1.2,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "outdoor_na_path01_rev",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "East Gate",
+      "label_end": "West Gate",
+      "polyline": [
+        [
+          2800,
+          900
+        ],
+        [
+          200,
+          900
+        ]
+      ],
+      "length_m": 390.0,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": "outdoor_na_path01",
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 326,
+        "mean_spacing_m": 1.2,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "outdoor_na_path02",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "North Avenue",
+      "label_end": "South Avenue",
+      "polyline": [
+        [
+          1250,
+          200
+        ],
+        [
+          1250,
+          1800
+        ]
+      ],
+      "length_m": 240.0,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 201,
+        "mean_spacing_m": 1.2,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "outdoor_na_path03",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "West Gate",
+      "label_end": "South Avenue",
+      "polyline": [
+        [
+          200,
+          900
+        ],
+        [
+          200,
+          1800
+        ],
+        [
+          1250,
+          1800
+        ]
+      ],
+      "length_m": 292.5,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 245,
+        "mean_spacing_m": 1.1988,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "outdoor_na_path04",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "Main Road",
+      "label_end": "Block A Entrance",
+      "polyline": [
+        [
+          700,
+          900
+        ],
+        [
+          700,
+          720
+        ]
+      ],
+      "length_m": 27.0,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 24,
+        "mean_spacing_m": 1.1739,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "outdoor_na_path05",
+      "zone": "outdoor",
+      "level_id": "outdoor_na",
+      "floor_code": "na",
+      "label_start": "Main Road",
+      "label_end": "Library Entrance",
+      "polyline": [
+        [
+          1800,
+          900
+        ],
+        [
+          1800,
+          720
+        ]
+      ],
+      "length_m": 27.0,
+      "anchors": [],
+      "spacing_m": 1.2,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 24,
+        "mean_spacing_m": 1.1739,
+        "max_gap_m": 1.2,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "blockA_g_path01",
+      "zone": "blockA",
+      "level_id": "blockA_g",
+      "floor_code": "g",
+      "label_start": "Block A Entrance",
+      "label_end": "East Wing",
+      "polyline": [
+        [
+          100,
+          400
+        ],
+        [
+          1100,
+          400
+        ]
+      ],
+      "length_m": 50.0,
+      "anchors": [],
+      "spacing_m": 0.6,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 85,
+        "mean_spacing_m": 0.5952,
+        "max_gap_m": 0.6,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "blockA_g_path01_rev",
+      "zone": "blockA",
+      "level_id": "blockA_g",
+      "floor_code": "g",
+      "label_start": "East Wing",
+      "label_end": "Block A Entrance",
+      "polyline": [
+        [
+          1100,
+          400
+        ],
+        [
+          100,
+          400
+        ]
+      ],
+      "length_m": 50.0,
+      "anchors": [],
+      "spacing_m": 0.6,
+      "reverse_of": "blockA_g_path01",
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 85,
+        "mean_spacing_m": 0.5952,
+        "max_gap_m": 0.6,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "blockA_g_path02",
+      "zone": "blockA",
+      "level_id": "blockA_g",
+      "floor_code": "g",
+      "label_start": "Main Corridor",
+      "label_end": "Stairwell",
+      "polyline": [
+        [
+          600,
+          400
+        ],
+        [
+          600,
+          100
+        ]
+      ],
+      "length_m": 15.0,
+      "anchors": [],
+      "spacing_m": 0.6,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 26,
+        "mean_spacing_m": 0.6,
+        "max_gap_m": 0.6,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "blockA_f1_path01",
+      "zone": "blockA",
+      "level_id": "blockA_f1",
+      "floor_code": "f1",
+      "label_start": "Stairwell",
+      "label_end": "Seminar Hall",
+      "polyline": [
+        [
+          600,
+          100
+        ],
+        [
+          600,
+          400
+        ],
+        [
+          1100,
+          400
+        ]
+      ],
+      "length_m": 40.0,
+      "anchors": [],
+      "spacing_m": 0.6,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 68,
+        "mean_spacing_m": 0.597,
+        "max_gap_m": 0.6,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "id": "library_g_path01",
+      "zone": "library",
+      "level_id": "library_g",
+      "floor_code": "g",
+      "label_start": "Library Entrance",
+      "label_end": "Reading Room",
+      "polyline": [
+        [
+          100,
+          350
+        ],
+        [
+          900,
+          350
+        ]
+      ],
+      "length_m": 40.0,
+      "anchors": [],
+      "spacing_m": 0.6,
+      "reverse_of": null,
+      "video_file": null,
+      "version": 1,
+      "status": "published",
+      "params": {},
+      "qa": {
+        "node_count": 68,
+        "mean_spacing_m": 0.597,
+        "max_gap_m": 0.6,
+        "blur_dropped_pct": 0.0,
+        "stationary_trimmed_sec": 0.0,
+        "exposure_jumps": 0,
+        "length_mismatch_pct": 0.0,
+        "warnings": []
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "link_j_p01_p02",
+      "kind": "junction",
+      "path_a": "outdoor_na_path01",
+      "s_a": 157.5,
+      "path_b": "outdoor_na_path02",
+      "s_b": 105.0,
+      "status": "confirmed",
+      "label": "Central Crossing"
+    },
+    {
+      "id": "link_j_p01_p04",
+      "kind": "junction",
+      "path_a": "outdoor_na_path01",
+      "s_a": 75.0,
+      "path_b": "outdoor_na_path04",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Block A Turnoff"
+    },
+    {
+      "id": "link_j_p01_p05",
+      "kind": "junction",
+      "path_a": "outdoor_na_path01",
+      "s_a": 240.0,
+      "path_b": "outdoor_na_path05",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Library Turnoff"
+    },
+    {
+      "id": "link_j_p02_p03",
+      "kind": "junction",
+      "path_a": "outdoor_na_path02",
+      "s_a": 240.0,
+      "path_b": "outdoor_na_path03",
+      "s_b": 292.5,
+      "status": "confirmed",
+      "label": "South Junction"
+    },
+    {
+      "id": "link_j_bag_01_02",
+      "kind": "junction",
+      "path_a": "blockA_g_path01",
+      "s_a": 25.0,
+      "path_b": "blockA_g_path02",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Corridor Junction"
+    },
+    {
+      "id": "link_e_blockA",
+      "kind": "entrance",
+      "path_a": "outdoor_na_path04",
+      "s_a": 27.0,
+      "path_b": "blockA_g_path01",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Enter Block A"
+    },
+    {
+      "id": "link_e_library",
+      "kind": "entrance",
+      "path_a": "outdoor_na_path05",
+      "s_a": 27.0,
+      "path_b": "library_g_path01",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Enter Library"
+    },
+    {
+      "id": "link_s_blockA",
+      "kind": "stairs",
+      "path_a": "blockA_g_path02",
+      "s_a": 15.0,
+      "path_b": "blockA_f1_path01",
+      "s_b": 0.0,
+      "status": "confirmed",
+      "label": "Stairs to Floor 1"
+    }
+  ],
+  "places": [
+    {
+      "id": "central-crossing",
+      "name": "Central Crossing",
+      "aliases": [],
+      "category": "landmark",
+      "tags": [],
+      "path_id": "outdoor_na_path01",
+      "s_m": 157.5,
+      "level_id": "outdoor_na",
+      "x": 1250.0,
+      "y": 900.0,
+      "description": "Main campus crossroads."
+    },
+    {
+      "id": "block-a-entrance",
+      "name": "Block A Entrance",
+      "aliases": [],
+      "category": "entrance",
+      "tags": [],
+      "path_id": "outdoor_na_path04",
+      "s_m": 27.0,
+      "level_id": "outdoor_na",
+      "x": 700.0,
+      "y": 720.0,
+      "description": "Main entrance to Block A."
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "aliases": [],
+      "category": "building",
+      "tags": [],
+      "path_id": "library_g_path01",
+      "s_m": 20.0,
+      "level_id": "library_g",
+      "x": 500.0,
+      "y": 350.0,
+      "description": "Central campus library."
+    },
+    {
+      "id": "block-a-lab-101",
+      "name": "Block A Lab 101",
+      "aliases": [],
+      "category": "lab",
+      "tags": [],
+      "path_id": "blockA_g_path02",
+      "s_m": 8.0,
+      "level_id": "blockA_g",
+      "x": 600.0,
+      "y": 240.0,
+      "description": "Ground floor teaching lab."
+    },
+    {
+      "id": "block-a-seminar-hall",
+      "name": "Block A Seminar Hall",
+      "aliases": [],
+      "category": "hall",
+      "tags": [],
+      "path_id": "blockA_f1_path01",
+      "s_m": 35.0,
+      "level_id": "blockA_f1",
+      "x": 1000.0,
+      "y": 400.0,
+      "description": "First floor seminar hall."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "block-a",
+      "name": "Block A",
+      "level_id": "outdoor_na",
+      "polygon": [
+        [
+          400,
+          300
+        ],
+        [
+          1000,
+          300
+        ],
+        [
+          1000,
+          700
+        ],
+        [
+          400,
+          700
+        ]
+      ],
+      "entrance_link_ids": [
+        "link_e_blockA"
+      ],
+      "floors": [
+        "blockA_g",
+        "blockA_f1"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "level_id": "outdoor_na",
+      "polygon": [
+        [
+          1500,
+          300
+        ],
+        [
+          2100,
+          300
+        ],
+        [
+          2100,
+          700
+        ],
+        [
+          1500,
+          700
+        ]
+      ],
+      "entrance_link_ids": [
+        "link_e_library"
+      ],
+      "floors": [
+        "library_g"
+      ],
+      "gallery": []
+    }
+  ],
+  "settings": {
+    "start_node": "outdoor_na_path01:0000"
+  }
+}
