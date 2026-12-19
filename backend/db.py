@@ -1,0 +1,38 @@
+"""Database engine and session management."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Iterator
+
+from sqlalchemy import Engine
+from sqlmodel import Session, SQLModel, create_engine
+
+from pipeline.config import REPO_ROOT
+
+DEFAULT_DB_PATH = REPO_ROOT / "data" / "campus.db"
+
+
+def get_db_path() -> Path:
+    env = os.environ.get("CAMPUSTWIN_DB")
+    return Path(env) if env else DEFAULT_DB_PATH
+
+
+def get_engine(db_path: str | Path | None = None) -> Engine:
+    path = Path(db_path) if db_path is not None else get_db_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return create_engine(
+        f"sqlite:///{path}",
+        connect_args={"check_same_thread": False},
+    )
+
+
+def init_db(engine: Engine) -> None:
+    SQLModel.metadata.create_all(engine)
+
+
+def get_session() -> Iterator[Session]:
+    engine = get_engine()
+    with Session(engine) as session:
+        yield session
