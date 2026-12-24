@@ -289,6 +289,9 @@ export function MiniMap({
   }, [expanded, activeLevel, onJumpToNode])
 
   const rotateWrapperDeg = !expanded && minimapMode === 'heading_up' ? -heading : 0
+  const switcherLevels = levels.filter(
+    (l) => l.kind === 'outdoor' || l.zone === currentLevel?.zone,
+  )
 
   return (
     <div
@@ -326,6 +329,32 @@ export function MiniMap({
       )}
 
       <div className="relative flex-1 w-full h-full overflow-hidden">
+        {expanded && switcherLevels.length > 1 && (
+          <div
+            className="absolute top-3 left-3 z-[600] flex flex-wrap gap-1.5"
+            role="group"
+            aria-label="Level switcher"
+          >
+            {switcherLevels.map((lvl) => {
+              const isSelected = lvl.id === activeLevel?.id
+              return (
+                <button
+                  key={lvl.id}
+                  type="button"
+                  onClick={() => setViewedLevelId(lvl.id)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium shadow border transition ${
+                    isSelected
+                      ? 'bg-sky-600 text-white border-sky-400'
+                      : 'bg-neutral-900/90 text-neutral-200 border-white/15 hover:bg-neutral-800'
+                  }`}
+                >
+                  {lvl.kind === 'outdoor' ? 'Outdoor' : lvl.floor.toUpperCase()}
+                </button>
+              )
+            })}
+          </div>
+        )}
+
         <div
           ref={mapContainerRef}
           className="w-full h-full bg-neutral-900"
