@@ -1,6 +1,7 @@
-import type { LevelOut, LinkOut, PlaceOut, BuildingOut } from './client'
+import type { BuildingOut, LevelOut, PlaceOut } from './client'
 import type { components } from './schema'
 
+export type LinkOut = components['schemas']['LinkOut']
 export type PathAdminOut = components['schemas']['PathAdminOut']
 export type JobOut = components['schemas']['JobOut']
 export type ValidationReport = components['schemas']['ValidationReport']
