@@ -93,10 +93,11 @@ def health() -> HealthOut:
 
 
 @router.get("/settings")
-def get_public_settings() -> dict[str, Optional[str]]:
+def get_public_settings() -> dict[str, object]:
+    cfg = load_config()
     with Session(get_engine()) as session:
         st = session.get(Setting, "start_node")
-        return {"start_node": st.value if st else None}
+        return {"start_node": st.value if st else None, "viewer": cfg["viewer"]}
 
 
 @router.get("/levels", response_model=list[LevelOut])
