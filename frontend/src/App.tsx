@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { StreetViewPage } from './pages/StreetViewPage'
 import { useViewerStore } from './store/useViewerStore'
 
 function HomePlaceholder() {
@@ -19,14 +20,6 @@ function HomePlaceholder() {
       >
         Start walking
       </Link>
-    </div>
-  )
-}
-
-function ViewerPlaceholder() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral-950 text-neutral-100">
-      <p>Street View</p>
     </div>
   )
 }
@@ -58,7 +51,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePlaceholder />} />
-        <Route path="/v/:nodeId" element={<ViewerPlaceholder />} />
+        <Route path="/v/:nodeId" element={<StreetViewPage />} />
         <Route path="/admin/*" element={<AdminPlaceholder />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
