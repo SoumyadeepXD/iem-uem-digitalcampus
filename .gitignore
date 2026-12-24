@@ -9,6 +9,8 @@ __pycache__/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
 
 # Raw footage and runtime data (rule 8: /raw, /data git-ignored except /data/seed)
 /raw/

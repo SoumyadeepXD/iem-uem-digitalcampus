@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AdminBuildingsPage } from './pages/admin/AdminBuildingsPage'
 import { AdminLayout } from './pages/admin/AdminLayout'
@@ -25,8 +26,31 @@ export function NotFoundPage() {
 }
 
 export default function App() {
+  const [offline, setOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  )
+
+  useEffect(() => {
+    const onOffline = () => setOffline(true)
+    const onOnline = () => setOffline(false)
+    window.addEventListener('offline', onOffline)
+    window.addEventListener('online', onOnline)
+    return () => {
+      window.removeEventListener('offline', onOffline)
+      window.removeEventListener('online', onOnline)
+    }
+  }, [])
+
   return (
     <BrowserRouter>
+      {offline && (
+        <div
+          role="status"
+          className="fixed bottom-3 left-1/2 -translate-x-1/2 z-[900] px-3.5 py-1.5 rounded-full bg-amber-900/95 border border-amber-400/40 text-amber-100 text-xs shadow-lg"
+        >
+          Offline — cached views only
+        </div>
+      )}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/v/:nodeId" element={<StreetViewPage />} />

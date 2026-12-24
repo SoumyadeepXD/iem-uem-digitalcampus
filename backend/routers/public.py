@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 import unicodedata
 from typing import Optional
 
@@ -49,6 +50,9 @@ def _norm(text: str) -> str:
 
 
 def _media_base() -> str:
+    env_url = os.environ.get("MEDIA_BASE_URL")
+    if env_url:
+        return env_url.rstrip("/")
     cfg = load_config()
     return str(cfg["project"]["media_base_url"]).rstrip("/")
 

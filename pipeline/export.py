@@ -140,6 +140,10 @@ def export_path_frames(
 
                 for n in by_src_frame[src_idx]:
                     out_file = frames_dir / f"{n.idx:04d}.webp"
+                    if cfg.get("privacy", {}).get("blur_faces", False):
+                        from pipeline.privacy import blur_faces_bgr
+
+                        frame = blur_faces_bgr(frame)
                     _, _, warns = write_frame(frame, out_file, cfg=cfg)
                     qa.warnings.extend(warns)
                     exported += 1

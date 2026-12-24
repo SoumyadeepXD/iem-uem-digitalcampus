@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.db import get_engine, init_db
 from backend.graph import rebuild_graph
@@ -53,3 +54,19 @@ def serve_media(file_path: str):
         cache_control = "public, max-age=60"
 
     return FileResponse(target, headers={"Cache-Control": cache_control})
+
+
+# Serve built frontend SPA in production if frontend/dist exists
+_DIST_DIR = REPO_ROOT / "frontend" / "dist"
+if _DIST_DIR.is_dir():
+    if (_DIST_DIR / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_DIST_DIR / "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_spa(full_path: str):
+        if full_path.startswith("api/") or full_path.startswith("media/"):
+            raise HTTPException(status_code=404, detail="not found")
+        candidate = (_DIST_DIR / full_path).resolve()
+        if full_path and str(candidate).startswith(str(_DIST_DIR.resolve()) + os.sep) and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(_DIST_DIR / "index.html")

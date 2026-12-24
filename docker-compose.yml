@@ -1,0 +1,12 @@
+services:
+  campustwin:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+      - MEDIA_BASE_URL=${MEDIA_BASE_URL:-/media}
+    volumes:
+      - ./data:/app/data
+      - ./raw:/app/raw
+    restart: unless-stopped
