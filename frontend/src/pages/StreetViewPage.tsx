@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchLevelOverview, type PlaceOut } from '../api/client'
 import { FrameViewer } from '../components/FrameViewer'
+import { MiniMap } from '../components/MiniMap'
 import { MoveOverlay } from '../components/MoveOverlay'
 import { StreetViewHUD } from '../components/StreetViewHUD'
 import { useStreetViewControls } from '../hooks/useStreetViewControls'
@@ -23,6 +24,7 @@ export function StreetViewPage() {
     pathCache,
     levels,
     viewerConfig,
+    route,
     lastDir,
     loadingPath,
     error,
@@ -228,14 +230,25 @@ export function StreetViewPage() {
 
       {searchOpen && (
         <div className="absolute top-16 right-3 z-40 rounded-xl bg-neutral-900/95 border border-white/15 px-4 py-3 text-xs text-neutral-300">
-          Search panel (Phase 3)
+          Search panel (Phase 3 Task 2)
         </div>
       )}
-      {mapOpen && (
-        <div className="absolute bottom-3 left-3 z-40 rounded-xl bg-neutral-900/95 border border-white/15 px-4 py-3 text-xs text-neutral-300">
-          Map overlay (Phase 3)
-        </div>
-      )}
+
+      <MiniMap
+        currentLevel={currentLevel}
+        currentPath={currentPath}
+        nodeX={Number(currentNode[1])}
+        nodeY={Number(currentNode[2])}
+        heading={heading}
+        expanded={mapOpen}
+        onToggleExpand={() => setMapOpen((v) => !v)}
+        onJumpToNode={(id) => {
+          setMapOpen(false)
+          void stepToNode(id, 1)
+        }}
+        route={route}
+        levels={levels}
+      />
     </div>
   )
 }
