@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { fetchLevelOverview, type PlaceOut } from '../api/client'
+import { fetchLevelOverview, fetchRoute, type PlaceOut } from '../api/client'
 import { FrameViewer } from '../components/FrameViewer'
 import { MiniMap } from '../components/MiniMap'
 import { MoveOverlay } from '../components/MoveOverlay'
+import { SearchPanel } from '../components/SearchPanel'
 import { StreetViewHUD } from '../components/StreetViewHUD'
 import { useStreetViewControls } from '../hooks/useStreetViewControls'
 import { pickForwardMove } from '../lib/moveControls'
@@ -31,6 +32,7 @@ export function StreetViewPage() {
     loadInit,
     ensurePath,
     setNodeId,
+    setRoute,
   } = useViewerStore()
 
   const [placesByLevel, setPlacesByLevel] = useState<Record<string, PlaceOut[]>>({})
@@ -229,8 +231,21 @@ export function StreetViewPage() {
       />
 
       {searchOpen && (
-        <div className="absolute top-16 right-3 z-40 rounded-xl bg-neutral-900/95 border border-white/15 px-4 py-3 text-xs text-neutral-300">
-          Search panel (Phase 3 Task 2)
+        <div className="absolute top-16 right-3 z-40">
+          <SearchPanel
+            levels={levels}
+            canNavigate={Boolean(nodeId)}
+            onGoToNode={(id) => void stepToNode(id, 1)}
+            onNavigateToPlace={(pl, accessible) => {
+              if (!nodeId) return
+              void fetchRoute(nodeId, pl.id, accessible)
+                .then((r) => setRoute(r))
+                .catch((err) => {
+                  window.alert(err instanceof Error ? err.message : 'No route found')
+                })
+            }}
+            onClose={() => setSearchOpen(false)}
+          />
         </div>
       )}
 
