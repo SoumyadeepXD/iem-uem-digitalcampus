@@ -4,6 +4,7 @@ import { fetchLevelOverview, fetchRoute, type PlaceOut } from '../api/client'
 import { FrameViewer } from '../components/FrameViewer'
 import { MiniMap } from '../components/MiniMap'
 import { MoveOverlay } from '../components/MoveOverlay'
+import { RoutePanel } from '../components/RoutePanel'
 import { SearchPanel } from '../components/SearchPanel'
 import { StreetViewHUD } from '../components/StreetViewHUD'
 import { useStreetViewControls } from '../hooks/useStreetViewControls'
@@ -16,6 +17,7 @@ import {
   prefetchUrl,
   thumbUrlFor,
 } from '../lib/prefetch'
+import { autoWalkIntervalMs, expandRouteNodes } from '../lib/routeWalk'
 import { parseNodeId, useViewerStore } from '../store/useViewerStore'
 
 export function StreetViewPage() {
@@ -26,6 +28,7 @@ export function StreetViewPage() {
     levels,
     viewerConfig,
     route,
+    autoWalk,
     lastDir,
     loadingPath,
     error,
@@ -33,6 +36,7 @@ export function StreetViewPage() {
     ensurePath,
     setNodeId,
     setRoute,
+    setAutoWalk,
   } = useViewerStore()
 
   const [placesByLevel, setPlacesByLevel] = useState<Record<string, PlaceOut[]>>({})
@@ -114,14 +118,17 @@ export function StreetViewPage() {
   }, [currentPath, parsed])
 
   const stepToNode = useCallback(
-    async (targetNodeId: string, dirOverride?: 1 | -1) => {
+    async (targetNodeId: string, dirOverride?: 1 | -1, fromAutoWalk = false) => {
+      if (!fromAutoWalk && useViewerStore.getState().autoWalk.playing) {
+        setAutoWalk({ playing: false })
+      }
       await setNodeId(targetNodeId, dirOverride)
       const updated = useViewerStore.getState().nodeId
       if (updated) {
         window.history.replaceState(null, '', `/v/${encodeURIComponent(updated)}`)
       }
     },
-    [setNodeId],
+    [setNodeId, setAutoWalk],
   )
 
   const handleMove = useCallback(
@@ -131,6 +138,37 @@ export function StreetViewPage() {
     },
     [stepToNode],
   )
+
+  // Auto-walk timer
+  useEffect(() => {
+    if (!autoWalk.playing || autoWalk.nodes.length === 0) return
+    const nextIndex = autoWalk.index + 1
+    if (nextIndex >= autoWalk.nodes.length) {
+      setAutoWalk({ playing: false })
+      return
+    }
+    const spacing = currentPath?.spacing_m ?? 0.6
+    const delay = autoWalkIntervalMs(
+      spacing,
+      viewerConfig.autowalk_speed_mps,
+      viewerConfig.autowalk_min_interval_ms,
+    )
+    const timer = window.setTimeout(() => {
+      const target = autoWalk.nodes[nextIndex]
+      setAutoWalk({ index: nextIndex })
+      void stepToNode(target, undefined, true)
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [
+    autoWalk.playing,
+    autoWalk.index,
+    autoWalk.nodes,
+    currentPath?.spacing_m,
+    viewerConfig.autowalk_speed_mps,
+    viewerConfig.autowalk_min_interval_ms,
+    setAutoWalk,
+    stepToNode,
+  ])
 
   const canStepForward = useCallback(() => {
     const state = useViewerStore.getState()
@@ -147,7 +185,15 @@ export function StreetViewPage() {
   const { onTouchStart, onTouchEnd } = useStreetViewControls({
     moves,
     onMove: handleMove,
-    onToggleAutoWalk: () => undefined,
+    onToggleAutoWalk: () => {
+      if (!route || autoWalk.nodes.length === 0) return
+      if (autoWalk.index >= autoWalk.nodes.length - 1) {
+        setAutoWalk({ playing: true, index: 0 })
+        void stepToNode(autoWalk.nodes[0], undefined, true)
+      } else {
+        setAutoWalk({ playing: !autoWalk.playing })
+      }
+    },
     onToggleMap: () => setMapOpen((v) => !v),
     onEscape: () => {
       setSearchOpen(false)
@@ -239,7 +285,11 @@ export function StreetViewPage() {
             onNavigateToPlace={(pl, accessible) => {
               if (!nodeId) return
               void fetchRoute(nodeId, pl.id, accessible)
-                .then((r) => setRoute(r))
+                .then(async (r) => {
+                  const walkNodes = expandRouteNodes(r)
+                  await Promise.all(r.segments.map((s) => ensurePath(s.path_id)))
+                  setRoute(r, walkNodes)
+                })
                 .catch((err) => {
                   window.alert(err instanceof Error ? err.message : 'No route found')
                 })
@@ -247,6 +297,63 @@ export function StreetViewPage() {
             onClose={() => setSearchOpen(false)}
           />
         </div>
+      )}
+
+      {route && (
+        <>
+          {/* Current instruction banner */}
+          <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-30 max-w-[90vw] sm:max-w-md">
+            <div className="rounded-xl bg-emerald-950/90 border border-emerald-400/30 px-3.5 py-2 text-xs sm:text-sm text-emerald-100 shadow-lg backdrop-blur-sm text-center">
+              {autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
+                ? 'You have arrived'
+                : (route.instructions[0]?.text ?? 'Follow route')}
+            </div>
+          </div>
+
+          <div className="hidden sm:block absolute bottom-3 right-3 z-30">
+            <RoutePanel
+              route={route}
+              currentNodeId={nodeId}
+              playing={autoWalk.playing}
+              arrived={
+                autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
+              }
+              onTogglePlay={() => {
+                if (autoWalk.nodes.length === 0) return
+                if (autoWalk.index >= autoWalk.nodes.length - 1 && !autoWalk.playing) {
+                  setAutoWalk({ playing: true, index: 0 })
+                  void stepToNode(autoWalk.nodes[0], undefined, true)
+                } else {
+                  setAutoWalk({ playing: !autoWalk.playing })
+                }
+              }}
+              onSelectStep={(id) => void stepToNode(id, 1)}
+              onClear={() => setRoute(null, [])}
+            />
+          </div>
+
+          <div className="sm:hidden absolute top-28 right-3 z-30">
+            <RoutePanel
+              route={route}
+              currentNodeId={nodeId}
+              playing={autoWalk.playing}
+              arrived={
+                autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
+              }
+              onTogglePlay={() => {
+                if (autoWalk.nodes.length === 0) return
+                if (autoWalk.index >= autoWalk.nodes.length - 1 && !autoWalk.playing) {
+                  setAutoWalk({ playing: true, index: 0 })
+                  void stepToNode(autoWalk.nodes[0], undefined, true)
+                } else {
+                  setAutoWalk({ playing: !autoWalk.playing })
+                }
+              }}
+              onSelectStep={(id) => void stepToNode(id, 1)}
+              onClear={() => setRoute(null, [])}
+            />
+          </div>
+        </>
       )}
 
       <MiniMap
