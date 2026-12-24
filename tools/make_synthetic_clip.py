@@ -17,7 +17,7 @@ def _build_walking_profile(
     length_m: float = 50.0,
     fps: int = 30,
     v_cruise: float = 1.2,
-    accel_sec: float = 1.0,
+    accel_sec: float = 0.5,
 ) -> tuple[list[float], float, float]:
     """Return (s_per_frame, trim_start_true, trim_end_true)."""
     s_vals: list[float] = []

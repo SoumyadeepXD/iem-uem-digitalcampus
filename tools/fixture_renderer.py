@@ -56,6 +56,32 @@ def render_perspective_frame(
     draw.line([(vp_x, vp_y), (road_left_bot, height)], fill=accent, width=3)
     draw.line([(vp_x, vp_y), (road_right_bot, height)], fill=accent, width=3)
 
+    # Alternating filled road bands every 0.6 m for realistic optical flow / motion energy
+    band_step = 0.6
+    first_band = int(s_m // band_step)
+    for b_idx in range(first_band, first_band + 40):
+        d1 = b_idx * band_step - s_m
+        d2 = (b_idx + 1) * band_step - s_m
+        if d2 <= 0.4:
+            continue
+        d1 = max(0.4, d1)
+        sc1 = min(1.0, 2.2 / d1)
+        sc2 = min(1.0, 2.2 / d2)
+        y1 = int(vp_y + (height - vp_y) * sc1)
+        y2 = int(vp_y + (height - vp_y) * sc2)
+        hw1 = int(20 + (road_right_bot - road_left_bot) * 0.5 * sc1)
+        hw2 = int(20 + (road_right_bot - road_left_bot) * 0.5 * sc2)
+        if b_idx % 2 == 0 and y1 > y2:
+            band_col = (
+                max(0, ground[0] - 45),
+                max(0, ground[1] - 45),
+                max(0, ground[2] - 45),
+            )
+            draw.polygon(
+                [(vp_x - hw2, y2), (vp_x + hw2, y2), (vp_x + hw1, y1), (vp_x - hw1, y1)],
+                fill=band_col,
+            )
+
     # Center dashed guide
     for step in range(1, 20):
         d = step * 2.5 - (s_m % 2.5)
