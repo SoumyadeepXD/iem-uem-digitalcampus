@@ -77,11 +77,16 @@ def probe_video(clip_path: Path) -> dict[str, Any]:
 
 def _compute_cache_key(clip_path: Path, analysis_cfg: dict[str, Any]) -> str:
     st = clip_path.stat()
+    measurement_params = {
+        "fps": analysis_cfg.get("fps"),
+        "width": analysis_cfg.get("width"),
+        "motion_width": analysis_cfg.get("motion_width"),
+    }
     payload = json.dumps(
         {
             "size": st.st_size,
             "mtime_ns": st.st_mtime_ns,
-            "analysis": analysis_cfg,
+            "measurement": measurement_params,
         },
         sort_keys=True,
     )
@@ -95,6 +100,7 @@ def analyze_clip(
     data_dir: Path | None = None,
     force: bool = False,
     on_progress: Optional[ProgressCallback] = None,
+    allow_low_res: bool = False,
 ) -> dict[str, Any]:
     """Analyze a video clip and cache results to data/work/<path_id>/analysis.json."""
     if cfg is None:
@@ -126,7 +132,7 @@ def analyze_clip(
     w, h = probe["width"], probe["height"]
     if w <= h:
         raise ValueError(f"Clip must be landscape (got {w}x{h}): {clip.name}")
-    if w < 1280:
+    if w < 1280 and not allow_low_res:
         raise ValueError(f"Clip width must be >= 1280 px (got {w}x{h}): {clip.name}")
 
     warnings: list[str] = []

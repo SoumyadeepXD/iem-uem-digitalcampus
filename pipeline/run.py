@@ -13,7 +13,7 @@ from sqlmodel import Session, select
 from backend.db import get_engine, init_db
 from backend.graph import rebuild_graph
 from backend.ingest import ingest_path
-from backend.models import Level, Link, PathRecord
+from backend.models import Level, Link, PathRecord, Place
 from pipeline.analyze import analyze_clip
 from pipeline.config import REPO_ROOT, load_config
 from pipeline.distance import map_distances
@@ -222,12 +222,55 @@ def process_clip(
         session.commit()
 
     ingest_path(parsed.path_id, engine=engine, data_dir=data_dir, status="processed")
-    # Persist cache_key after ingest_path (which overwrites qa from nodes.json)
+    # Persist cache_key after ingest_path (which overwrites qa from nodes.json) and upsert sidecar place
     with Session(engine) as session:
         pr = session.get(PathRecord, parsed.path_id)
         if pr:
             pr.qa = {**pr.qa, "cache_key": analysis["cache_key"]}
             session.add(pr)
+            if sidecar.place is not None and len(pr.polyline) >= 2:
+                lvl = session.get(Level, pr.level_id)
+                m_px = float(lvl.m_per_px) if (lvl and lvl.m_per_px) else 1.0
+                from pipeline.geometry import sample as sample_poly
+
+                s_pos = 0.0 if sidecar.place.at == "start" else round(pr.length_m, 4)
+                px, py = sample_poly(pr.polyline, s_pos, m_px)
+                existing_pl = session.exec(
+                    select(Place).where(Place.path_id == pr.id)
+                ).first()
+                if existing_pl:
+                    existing_pl.name = sidecar.place.name
+                    existing_pl.aliases = list(sidecar.place.aliases)
+                    existing_pl.category = sidecar.place.category
+                    existing_pl.s_m = s_pos
+                    existing_pl.level_id = pr.level_id
+                    existing_pl.x = round(px, 2)
+                    existing_pl.y = round(py, 2)
+                    session.add(existing_pl)
+                else:
+                    import re
+
+                    base_slug = re.sub(r"[^a-z0-9]+", "-", sidecar.place.name.lower()).strip("-") or "place"
+                    slug = base_slug
+                    n = 2
+                    while session.get(Place, slug) is not None:
+                        slug = f"{base_slug}-{n}"
+                        n += 1
+                    session.add(
+                        Place(
+                            id=slug,
+                            name=sidecar.place.name,
+                            aliases=list(sidecar.place.aliases),
+                            category=sidecar.place.category,
+                            tags=[],
+                            path_id=pr.id,
+                            s_m=s_pos,
+                            level_id=pr.level_id,
+                            x=round(px, 2),
+                            y=round(py, 2),
+                            description="",
+                        )
+                    )
             session.commit()
 
     cleanup_old_versions(parsed.path_id, keep_version=new_version, data_dir=data_dir)

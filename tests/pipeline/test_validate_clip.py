@@ -26,8 +26,9 @@ def test_validate_clip_good_and_bad(tmp_path: Path):
     res_bad = validate_clip(bad_path)
     assert res_bad.ok is False
     joined = "\n".join(res_bad.errors)
+    warn_joined = "\n".join(res_bad.warnings)
     assert "Invalid clip filename" in joined
     assert "landscape" in joined
-    assert "Resolution too low" in joined
+    assert "Resolution 480x640 is below 1280px" in warn_joined
     assert "Duration too short" in joined
     assert "FPS too low" in joined

@@ -1,20 +1,17 @@
 ## Done
-- Phase 0–6: Complete.
-- Phase 7 Task 1: Added `tools/perf_check.py` verifying all 2,956 WebP files <= 250 KB, gzipped path payloads, and `/media` cache headers.
-- Phase 7 Task 2: Added `pipeline/privacy.py` (`blur_faces_bgr` using OpenCV `cv2.FaceDetectorYN`), wired into `pipeline/export.py` (off by default via `privacy.blur_faces: false`), and unit test `tests/pipeline/test_privacy.py`.
-- Phase 7 Task 3: Added `frontend/playwright.config.ts` and `frontend/e2e/smoke.spec.ts` (5/5 smoke tests passing).
-- Phase 7 Task 4: Added offline status banner in `App.tsx`, empty states in `HomePage.tsx`, and `MEDIA_BASE_URL` env override.
-- Phase 7 Task 5: Added `Dockerfile`, `docker-compose.yml`, and FastAPI static SPA serving of `frontend/dist` in `backend/main.py`.
-- Phase 7 Task 6: Wrote `README.md`, `docs/capture-guide.md`, `docs/admin-guide.md`, and `docs/deploy.md`.
-
-### Phase 7 Summary
-- Acceptance checks passed: 43 pytest tests, 13 vitest tests, 5 Playwright e2e smoke tests, `make lint`, `make build`, and `tools.perf_check` all green.
+- Phase 0–7: Complete.
+- Phase 8 Steps 1–3:
+  - 66 real clips organized in `raw/block1/`, `raw/block23/`, `raw/block3/` and validated (`66 OK`, `0 FAIL` via `pipeline.validate_clip`, with warnings on 28 `848x478` room clips and short `<10s` clips).
+  - Calibration sweep completed across all 66 clips; tuned `config.yaml` (`blur_abs_min: 60.0`, `blur_rel_min: 0.35`, `motion_min: 1.5`) and recorded in `docs/DECISIONS.md`.
+  - Updated `tools/make_synthetic_clip.py` (`accel_sec=0.25`) so synthetic pipeline test passes with `motion_min=1.5`.
 
 ## In progress
-- None (Phase 7 complete; awaiting real footage for Phase 8).
+- Phase 8 Step 4: Waiting on real floor plans / orthomosaic (and scale references) for `block1` (`g, f1..f4`), `block23` (`g, f1..f4`), `block3` (`f5, f6`), and `outdoor_na`.
 
 ## Next
-- Phase 8: Merge with real footage (when user provides footage in `/raw/<zone>/`).
+- Upload/calibrate real plans, scan `/raw`, draw polylines, mark anchors, process all clips, link junctions/stairs/entrances, add places/buildings, validate, and publish.
 
 ## Known issues
-- None.
+- Missing `outdoor_na` clips and `block23_f4_path01`.
+- 28 room clips in `raw/block23/` are `848x478` (below 1280px target) and several clips are `<10s`.
+- Suspected backtracks on `block23_g_path11` and `block23_g_path12`; high blur drop (`>10%`) on 8 clips (`block3_f6_path12`, `block23_f4_path28`, `block23_f2_path01`, `block1_f4_path04`, `block1_g_path01`, `block23_g_path12`, `block1_f1_path01`, `block23_g_path01`).

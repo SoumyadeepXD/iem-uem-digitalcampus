@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -12,6 +12,13 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 class JunctionHint(BaseModel):
     time_sec: float = Field(ge=0.0)
     links_to: str = Field(min_length=1)
+
+
+class SidecarPlace(BaseModel):
+    name: str = Field(min_length=1)
+    aliases: list[str] = Field(default_factory=list)
+    at: Literal["start", "end"] = "end"
+    category: str = "room"
 
 
 class SidecarData(BaseModel):
@@ -23,6 +30,7 @@ class SidecarData(BaseModel):
     spacing_m: Optional[float] = Field(default=None, gt=0.0)
     reverse_of: Optional[str] = Field(default=None, min_length=1)
     junctions: list[JunctionHint] = Field(default_factory=list)
+    place: Optional[SidecarPlace] = None
     notes: str = ""
 
     @field_validator("start_label", "end_label")

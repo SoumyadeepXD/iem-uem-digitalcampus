@@ -5,11 +5,11 @@ analysis:
   fps: 6                 # analysis samples per second
   width: 640             # blur/brightness analysis width
   motion_width: 160      # motion energy analysis width
-  blur_abs_min: 40.0     # variance of Laplacian floor
-  blur_rel_min: 0.6      # fraction of median blur of moving samples
+  blur_abs_min: 60.0     # variance of Laplacian floor
+  blur_rel_min: 0.35     # fraction of median blur of moving samples
   brightness_min: 25
   brightness_max: 235
-  motion_min: 1.0        # mean abs diff (0-255) between consecutive samples
+  motion_min: 1.5        # mean abs diff (0-255) between consecutive samples
   min_pause_sec: 0.7     # shorter stationary runs are treated as moving
   trim_margin_sec: 0.2
 selection:
@@ -50,3 +50,6 @@ viewer:
   near_place_m: 10
 privacy:
   blur_faces: false
+capture:
+  min_duration_sec: 3
+  warn_duration_sec: 10

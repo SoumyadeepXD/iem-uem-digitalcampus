@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from pipeline.analyze import probe_video
+from pipeline.config import load_config
 from pipeline.naming import InvalidClipNameError, parse_clip_filename, sidecar_path_for
 from pipeline.sidecar import load_sidecar
 
@@ -43,6 +44,11 @@ def validate_clip(clip_path: str | Path) -> ClipValidationResult:
             errors.append(f"Invalid sidecar {sc_path.name}: {exc}")
 
     try:
+        cfg = load_config()
+        cap_cfg = cfg.get("capture", {})
+        min_dur = float(cap_cfg.get("min_duration_sec", 3.0))
+        warn_dur = float(cap_cfg.get("warn_duration_sec", 10.0))
+
         info = probe_video(p)
         w, h = int(info["width"]), int(info["height"])
         fps = float(info["src_fps"])
@@ -51,11 +57,13 @@ def validate_clip(clip_path: str | Path) -> ClipValidationResult:
         if w <= h:
             errors.append(f"Clip must be landscape (got {w}x{h})")
         if w < 1280:
-            errors.append(f"Resolution too low: width {w}px < 1280px")
+            warnings.append(f"Resolution {w}x{h} is below 1280px")
         elif w < 1920:
             warnings.append(f"Resolution {w}x{h} is below 1920px capture target")
-        if dur <= 10.0:
-            errors.append(f"Duration too short: {dur:.1f}s <= 10.0s")
+        if dur < min_dur:
+            errors.append(f"Duration too short: {dur:.1f}s < {min_dur:.1f}s")
+        elif dur < warn_dur:
+            warnings.append(f"Duration {dur:.1f}s is below {warn_dur:.1f}s")
         if fps < 24.0:
             errors.append(f"FPS too low: {fps:.1f} < 24.0")
     except Exception as exc:
