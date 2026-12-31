@@ -252,6 +252,12 @@ def _write_backup(engine: Any, data_dir: Path) -> dict[str, str]:
         ),
         encoding="utf-8",
     )
+
+    # Backup retention: keep newest 20 campus_*.db files
+    existing_backups = sorted(backups_dir.glob("campus_*.db"), key=lambda p: p.name)
+    for old_b in existing_backups[:-20]:
+        old_b.unlink(missing_ok=True)
+
     return {"db_backup": str(db_backup), "seed_path": str(seed_path)}
 
 

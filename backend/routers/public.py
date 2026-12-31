@@ -242,7 +242,7 @@ def get_path(path_id: str) -> PathOut:
     moves_dict = {str(idx): mlist for idx, mlist in graph.moves.get(path_id, {}).items()}
     tiers = list(p.qa.get("tiers", [])) if isinstance(p.qa, dict) and p.qa.get("tiers") else None
     if tiers is None:
-        data_env = os.environ.get("CAMPUSTWIN_DATA_DIR")
+        data_env = os.environ.get("CAMPUS_DATA_DIR") or os.environ.get("CAMPUSTWIN_DATA_DIR")
         data_dir = Path(data_env) if data_env else (REPO_ROOT / "data")
         m_file = data_dir / "frames" / p.id / f"v{p.version}" / "0000_m.webp"
         tiers = ["t", "m", "f"] if m_file.exists() else ["t", "f"]

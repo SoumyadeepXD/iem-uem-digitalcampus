@@ -170,3 +170,11 @@ def test_job_concurrency_guard_and_propose_lifts(admin_client, monkeypatch: pyte
     assert bk.status_code == 200
     assert Path(bk.json()["db_backup"]).exists()
     assert Path(bk.json()["seed_path"]).exists()
+
+    # Backup retention keeps at most 20 newest campus_*.db files
+    bdir = tmp_path / "backups"
+    for i in range(25):
+        (bdir / f"campus_20260101T0000{i:02d}Z.db").write_bytes(b"old")
+    bk2 = client.post("/api/admin/backup", headers=headers)
+    assert bk2.status_code == 200
+    assert len(list(bdir.glob("campus_*.db"))) == 20

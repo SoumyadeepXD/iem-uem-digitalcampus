@@ -100,8 +100,10 @@ def _generate_nodes_for_path(
             heading=hdg,
             idx=idx,
         )
-        write_frame(img, frames_dir / f"{idx:04d}.webp", cfg=cfg)
+        write_frame(img, frames_dir / f"{idx:04d}.webp", cfg=cfg, source_width=img.width)
 
+    min_src_w = int(cfg["export"]["tiers"]["move"].get("min_source_width", 1100))
+    tiers = ["t", "m", "f"] if 1280 >= min_src_w else ["t", "f"]
     gaps = [nodes[i].s_m - nodes[i - 1].s_m for i in range(1, len(nodes))]
     mean_sp = sum(gaps) / len(gaps) if gaps else spacing_m
     max_gap = max(gaps) if gaps else 0.0
@@ -117,6 +119,7 @@ def _generate_nodes_for_path(
             node_count=len(nodes),
             mean_spacing_m=round(mean_sp, 4),
             max_gap_m=round(max_gap, 4),
+            tiers=tiers,
         ),
     )
     return nj, length_m
@@ -273,6 +276,7 @@ def generate_fixtures(data_dir: Path = DATA_DIR) -> Path:
                 "version": version,
                 "status": "published",
                 "params": {},
+                "qa": nodes_json.qa.model_dump(),
                 "qa": nodes_json.qa.model_dump(),
             }
         )

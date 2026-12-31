@@ -17,6 +17,8 @@ Test scenario: `block23_f4_path11:0000?perf=1`, 5 discrete taps followed by hold
 - **Decode p95:** `26 ms`
 - **JS heap (`performance.memory`):** `9.5 MB` *(quantized by Chromium Spectre mitigation)*
 
+> **Test Suites:** `e2e/perf.fixture.spec.ts` runs headless on the fixture DB (`drawCallsPerSec >= 30` for software rasterization). `e2e/perf.real.spec.ts` (`make perf`) enforces `drawCallsPerSec >= 50` and `coldThumbLatencyP95Ms <= 200` on `block23_f4_path11` and is meant for **hardware GL**, not headless CI.
+
 ## After (Phase 10b — Motion Blending + 1.0 m / 0.6 m Spacing + 3-Tier WebP + Worker)
 
 - **DB nodes (38 HD paths):** `2,653` (**39.3% reduction**)

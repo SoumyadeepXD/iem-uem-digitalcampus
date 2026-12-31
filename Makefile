@@ -3,7 +3,7 @@ VENV := .venv
 PY := $(VENV)/bin/python
 PIP := $(VENV)/bin/pip
 
-.PHONY: setup fixtures seed dev test lint build gen-api
+.PHONY: setup fixtures seed dev test lint build gen-api perf
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -36,3 +36,6 @@ build:
 
 gen-api:
 	cd frontend && npx openapi-typescript http://localhost:8000/openapi.json -o src/api/schema.d.ts
+
+perf:
+	cd frontend && npx playwright test e2e/perf.real.spec.ts
