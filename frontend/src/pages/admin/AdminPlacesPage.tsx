@@ -1,8 +1,9 @@
 import L from 'leaflet'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { adminApi } from '../../api/adminClient'
 import { fetchNearest, type LevelOut, type PlaceOut } from '../../api/client'
-import { fromLatLng, toLatLng, unitScale } from '../../lib/geo'
+import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
+import { toLatLng } from '../../lib/geo'
 
 export function AdminPlacesPage() {
   const [levels, setLevels] = useState<LevelOut[]>([])
@@ -17,10 +18,6 @@ export function AdminPlacesPage() {
     description: '',
   })
 
-  const mapDivRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const grpRef = useRef<L.LayerGroup | null>(null)
-
   const refresh = async () => {
     const [lvls, pls] = await Promise.all([adminApi.listLevels(), adminApi.listPlaces()])
     setLevels(lvls)
@@ -34,39 +31,9 @@ export function AdminPlacesPage() {
 
   const activeLevel = levels.find((l) => l.id === levelId)
 
-  useEffect(() => {
-    if (!mapDivRef.current || !activeLevel?.plan_url) return
-    if (mapRef.current) {
-      mapRef.current.remove()
-      mapRef.current = null
-    }
-    const map = L.map(mapDivRef.current, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      minZoom: -3,
-      maxZoom: 4,
-    })
-    const scale = unitScale(activeLevel)
-    const bounds: L.LatLngBoundsExpression = [
-      [-activeLevel.plan_h / scale, 0],
-      [0, activeLevel.plan_w / scale],
-    ]
-    if (activeLevel.tiles) {
-      L.tileLayer(activeLevel.tiles.url_template, {
-        minZoom: 0,
-        maxNativeZoom: activeLevel.tiles.max_zoom,
-        maxZoom: activeLevel.tiles.max_zoom + 2,
-        noWrap: true,
-        bounds,
-      }).addTo(map)
-    } else {
-      L.imageOverlay(activeLevel.plan_url, bounds).addTo(map)
-    }
-    map.fitBounds(bounds)
-    grpRef.current = L.layerGroup().addTo(map)
-
-    map.on('click', async (e: L.LeafletMouseEvent) => {
-      const [px, py] = fromLatLng(activeLevel, e.latlng.lat, e.latlng.lng)
+  const handleMapClick = useCallback(
+    async (px: number, py: number) => {
+      if (!activeLevel) return
       try {
         const res = await fetchNearest(activeLevel.id, px, py, 1)
         if (res.length > 0) {
@@ -75,38 +42,34 @@ export function AdminPlacesPage() {
       } catch {
         // ignore
       }
-    })
-    mapRef.current = map
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [activeLevel?.id, activeLevel?.plan_url])
+    },
+    [activeLevel],
+  )
 
-  useEffect(() => {
-    const grp = grpRef.current
-    if (!grp || !activeLevel) return
-    grp.clearLayers()
-    for (const pl of places) {
-      if (pl.level_id !== activeLevel.id) continue
-      L.circleMarker(toLatLng(activeLevel, pl.x, pl.y), {
-        radius: 6,
-        color: '#fff',
-        fillColor: '#f59e0b',
-        fillOpacity: 1,
-      })
-        .bindTooltip(pl.name)
-        .addTo(grp)
-    }
-    if (anchor) {
-      L.circleMarker(toLatLng(activeLevel, anchor.x, anchor.y), {
-        radius: 7,
-        color: '#fff',
-        fillColor: '#38bdf8',
-        fillOpacity: 1,
-      }).addTo(grp)
-    }
-  }, [activeLevel, places, anchor])
+  const handleCustomLayer = useCallback(
+    ({ layer, level: lvl }: CustomLayerContext) => {
+      for (const pl of places) {
+        if (pl.level_id !== lvl.id) continue
+        L.circleMarker(toLatLng(lvl, pl.x, pl.y), {
+          radius: 6,
+          color: '#fff',
+          fillColor: '#f59e0b',
+          fillOpacity: 1,
+        })
+          .bindTooltip(pl.name)
+          .addTo(layer)
+      }
+      if (anchor) {
+        L.circleMarker(toLatLng(lvl, anchor.x, anchor.y), {
+          radius: 7,
+          color: '#fff',
+          fillColor: '#38bdf8',
+          fillOpacity: 1,
+        }).addTo(layer)
+      }
+    },
+    [places, anchor],
+  )
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -144,8 +107,20 @@ export function AdminPlacesPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
-          {activeLevel?.plan_url && (
-            <div ref={mapDivRef} className="h-[380px] rounded-xl overflow-hidden border border-white/10" />
+          {activeLevel?.plan_url ? (
+            <div className="h-[380px] rounded-xl overflow-hidden border border-white/10">
+              <PlanMap
+                level={activeLevel}
+                interactive={true}
+                zoomControlPosition="topleft"
+                onMapClick={handleMapClick}
+                onCustomLayerUpdate={handleCustomLayer}
+              />
+            </div>
+          ) : (
+            <div className="h-[380px] rounded-xl border border-white/10 flex items-center justify-center text-neutral-500">
+              No plan uploaded for this level
+            </div>
           )}
         </div>
         <form onSubmit={handleCreate} className="p-4 rounded-xl bg-neutral-900 border border-white/10 space-y-2.5 text-xs">

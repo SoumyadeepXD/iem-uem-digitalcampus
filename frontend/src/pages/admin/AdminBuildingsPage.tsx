@@ -1,8 +1,9 @@
 import L from 'leaflet'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { adminApi, type LinkOut } from '../../api/adminClient'
 import type { BuildingOut, LevelOut } from '../../api/client'
-import { fromLatLng, toLatLng, unitScale } from '../../lib/geo'
+import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
+import { toLatLng } from '../../lib/geo'
 
 export function AdminBuildingsPage() {
   const [levels, setLevels] = useState<LevelOut[]>([])
@@ -13,10 +14,6 @@ export function AdminBuildingsPage() {
   const [floors, setFloors] = useState('')
   const [entranceIds, setEntranceIds] = useState('')
   const [gallery, setGallery] = useState('')
-
-  const mapDivRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const grpRef = useRef<L.LayerGroup | null>(null)
 
   const refresh = async () => {
     const [lvls, ls, bs] = await Promise.all([
@@ -35,68 +32,31 @@ export function AdminBuildingsPage() {
 
   const outdoor = levels.find((l) => l.kind === 'outdoor')
 
-  useEffect(() => {
-    if (!mapDivRef.current || !outdoor?.plan_url) return
-    if (mapRef.current) {
-      mapRef.current.remove()
-      mapRef.current = null
-    }
-    const map = L.map(mapDivRef.current, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      minZoom: -3,
-      maxZoom: 4,
-    })
-    const scale = unitScale(outdoor)
-    const bounds: L.LatLngBoundsExpression = [
-      [-outdoor.plan_h / scale, 0],
-      [0, outdoor.plan_w / scale],
-    ]
-    if (outdoor.tiles) {
-      L.tileLayer(outdoor.tiles.url_template, {
-        minZoom: 0,
-        maxNativeZoom: outdoor.tiles.max_zoom,
-        maxZoom: outdoor.tiles.max_zoom + 2,
-        noWrap: true,
-        bounds,
-      }).addTo(map)
-    } else {
-      L.imageOverlay(outdoor.plan_url, bounds).addTo(map)
-    }
-    map.fitBounds(bounds)
-    grpRef.current = L.layerGroup().addTo(map)
-    map.on('click', (e: L.LeafletMouseEvent) => {
-      const [px, py] = fromLatLng(outdoor, e.latlng.lat, e.latlng.lng)
-      setPolygon((prev) => [...prev, [Math.round(px), Math.round(py)]])
-    })
-    mapRef.current = map
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [outdoor?.id, outdoor?.plan_url])
+  const handleMapClick = useCallback((px: number, py: number) => {
+    setPolygon((prev) => [...prev, [Math.round(px), Math.round(py)]])
+  }, [])
 
-  useEffect(() => {
-    const grp = grpRef.current
-    if (!grp || !outdoor) return
-    grp.clearLayers()
-    for (const b of buildings) {
-      if (b.polygon.length >= 3) {
-        L.polygon(
-          b.polygon.map((pt) => toLatLng(outdoor, pt[0], pt[1])),
-          { color: '#38bdf8', fillOpacity: 0.2 },
-        )
-          .bindTooltip(b.name)
-          .addTo(grp)
+  const handleCustomLayer = useCallback(
+    ({ layer, level: lvl }: CustomLayerContext) => {
+      for (const b of buildings) {
+        if (b.polygon.length >= 3) {
+          L.polygon(
+            b.polygon.map((pt) => toLatLng(lvl, pt[0], pt[1])),
+            { color: '#38bdf8', fillOpacity: 0.2 },
+          )
+            .bindTooltip(b.name)
+            .addTo(layer)
+        }
       }
-    }
-    if (polygon.length >= 2) {
-      L.polygon(
-        polygon.map((pt) => toLatLng(outdoor, pt[0], pt[1])),
-        { color: '#22c55e', fillOpacity: 0.25 },
-      ).addTo(grp)
-    }
-  }, [outdoor, buildings, polygon])
+      if (polygon.length >= 2) {
+        L.polygon(
+          polygon.map((pt) => toLatLng(lvl, pt[0], pt[1])),
+          { color: '#22c55e', fillOpacity: 0.25 },
+        ).addTo(layer)
+      }
+    },
+    [buildings, polygon],
+  )
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -123,7 +83,15 @@ export function AdminBuildingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
           {outdoor?.plan_url ? (
-            <div ref={mapDivRef} className="h-[380px] rounded-xl overflow-hidden border border-white/10" />
+            <div className="h-[380px] rounded-xl overflow-hidden border border-white/10">
+              <PlanMap
+                level={outdoor}
+                interactive={true}
+                zoomControlPosition="topleft"
+                onMapClick={handleMapClick}
+                onCustomLayerUpdate={handleCustomLayer}
+              />
+            </div>
           ) : (
             <div className="h-64 rounded-xl border border-white/10 flex items-center justify-center text-xs text-neutral-400">
               Create an outdoor level with plan image first

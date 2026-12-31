@@ -1,9 +1,10 @@
 import L from 'leaflet'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { adminApi, getAdminToken, type JobOut, type PathAdminOut } from '../../api/adminClient'
 import { fetchPath, type LevelOut, type PathOut } from '../../api/client'
-import { fromLatLng, toLatLng, unitScale } from '../../lib/geo'
+import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
+import { fromLatLng, toLatLng } from '../../lib/geo'
 
 export function AdminPathEditorPage() {
   const { pathId } = useParams<{ pathId: string }>()
@@ -21,9 +22,6 @@ export function AdminPathEditorPage() {
   const [msg, setMsg] = useState<string | null>(null)
   const [videoDuration, setVideoDuration] = useState(0)
 
-  const mapDivRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const drawGroupRef = useRef<L.LayerGroup | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const shiftHeldRef = useRef(false)
   const otherVerticesRef = useRef<[number, number][]>([])
@@ -77,107 +75,67 @@ export function AdminPathEditorPage() {
     void load()
   }, [pathId])
 
-  useEffect(() => {
-    if (!mapDivRef.current || !level?.plan_url) return
-    if (mapRef.current) {
-      mapRef.current.remove()
-      mapRef.current = null
+  const handlePlanClick = useCallback((px0: number, py0: number) => {
+    let px = px0
+    let py = py0
+    for (const ov of otherVerticesRef.current) {
+      if (Math.hypot(ov[0] - px, ov[1] - py) <= 10) {
+        px = ov[0]
+        py = ov[1]
+        break
+      }
     }
-    const map = L.map(mapDivRef.current, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      minZoom: -3,
-      maxZoom: 4,
+    setPoly((prev) => {
+      if (shiftHeldRef.current && prev.length > 0) {
+        const last = prev[prev.length - 1]
+        if (Math.abs(px - last[0]) >= Math.abs(py - last[1])) {
+          py = last[1]
+        } else {
+          px = last[0]
+        }
+      }
+      return [...prev, [Math.round(px * 10) / 10, Math.round(py * 10) / 10]]
     })
-    const scale = unitScale(level)
-    const bounds: L.LatLngBoundsExpression = [
-      [-level.plan_h / scale, 0],
-      [0, level.plan_w / scale],
-    ]
-    if (level.tiles) {
-      L.tileLayer(level.tiles.url_template, {
-        minZoom: 0,
-        maxNativeZoom: level.tiles.max_zoom,
-        maxZoom: level.tiles.max_zoom + 2,
-        noWrap: true,
-        bounds,
-      }).addTo(map)
-    } else {
-      L.imageOverlay(level.plan_url, bounds).addTo(map)
-    }
-    map.fitBounds(bounds)
-    drawGroupRef.current = L.layerGroup().addTo(map)
+  }, [])
 
-    map.on('click', (e: L.LeafletMouseEvent) => {
-      let [px, py] = fromLatLng(level, e.latlng.lat, e.latlng.lng)
-
-      // Snap to other paths' vertices within 10 px
-      for (const ov of otherVerticesRef.current) {
-        if (Math.hypot(ov[0] - px, ov[1] - py) <= 10) {
-          px = ov[0]
-          py = ov[1]
-          break
+  const handleCustomLayer = useCallback(
+    ({ layer, level: lvl }: CustomLayerContext) => {
+      for (const op of allPaths) {
+        if (op.id !== path?.id && op.level_id === lvl.id && op.polyline.length >= 2) {
+          L.polyline(
+            op.polyline.map((pt) => toLatLng(lvl, pt[0], pt[1])),
+            { color: '#64748b', weight: 2, opacity: 0.45 },
+          ).addTo(layer)
         }
       }
 
-      setPoly((prev) => {
-        if (shiftHeldRef.current && prev.length > 0) {
-          const last = prev[prev.length - 1]
-          if (Math.abs(px - last[0]) >= Math.abs(py - last[1])) {
-            py = last[1]
-          } else {
-            px = last[0]
-          }
-        }
-        return [...prev, [Math.round(px * 10) / 10, Math.round(py * 10) / 10]]
-      })
-    })
-
-    mapRef.current = map
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [level?.id, level?.plan_url])
-
-  useEffect(() => {
-    const grp = drawGroupRef.current
-    if (!grp || !level) return
-    grp.clearLayers()
-
-    // Draw other paths on same level faintly
-    for (const op of allPaths) {
-      if (op.id !== path?.id && op.level_id === level.id && op.polyline.length >= 2) {
+      if (poly.length >= 2) {
         L.polyline(
-          op.polyline.map((pt) => toLatLng(level, pt[0], pt[1])),
-          { color: '#64748b', weight: 2, opacity: 0.45 },
-        ).addTo(grp)
+          poly.map((pt) => toLatLng(lvl, pt[0], pt[1])),
+          { color: '#38bdf8', weight: 3.5 },
+        ).addTo(layer)
       }
-    }
 
-    if (poly.length >= 2) {
-      L.polyline(
-        poly.map((pt) => toLatLng(level, pt[0], pt[1])),
-        { color: '#38bdf8', weight: 3.5 },
-      ).addTo(grp)
-    }
-
-    poly.forEach((pt, idx) => {
-      const ll = toLatLng(level, pt[0], pt[1])
-      const icon = L.divIcon({
-        className: '',
-        html: `<div style="width:14px;height:14px;border-radius:9999px;background:#38bdf8;border:2px solid #fff;font-size:9px;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold;">${idx}</div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
+      poly.forEach((pt, idx) => {
+        const ll = toLatLng(lvl, pt[0], pt[1])
+        const icon = L.divIcon({
+          className: '',
+          html: `<div style="width:14px;height:14px;border-radius:9999px;background:#38bdf8;border:2px solid #fff;font-size:9px;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold;">${idx}</div>`,
+          iconSize: [14, 14],
+          iconAnchor: [7, 7],
+        })
+        const m = L.marker(ll, { icon, draggable: true }).addTo(layer)
+        m.on('dragend', () => {
+          const pos = m.getLatLng()
+          const [nx, ny] = fromLatLng(lvl, pos.lat, pos.lng)
+          setPoly((prev) =>
+            prev.map((v, vi) => (vi === idx ? [Math.round(nx * 10) / 10, Math.round(ny * 10) / 10] : v)),
+          )
+        })
       })
-      const m = L.marker(ll, { icon, draggable: true }).addTo(grp)
-      m.on('dragend', () => {
-        const pos = m.getLatLng()
-        const [nx, ny] = fromLatLng(level, pos.lat, pos.lng)
-        setPoly((prev) => prev.map((v, vi) => (vi === idx ? [Math.round(nx * 10) / 10, Math.round(ny * 10) / 10] : v)))
-      })
-    })
-  }, [poly, level, allPaths, path?.id])
+    },
+    [poly, allPaths, path?.id],
+  )
 
   const liveLengthM = useMemo(() => {
     if (!level?.m_per_px || poly.length < 2) return 0
@@ -298,7 +256,15 @@ export function AdminPathEditorPage() {
             Click plan to add vertex (hold Shift = orthogonal snap; snaps to nearby vertices ≤ 10 px). Drag markers to adjust.
           </div>
           {level?.plan_url ? (
-            <div ref={mapDivRef} className="h-[400px] rounded-xl overflow-hidden border border-white/10" />
+            <div className="h-[400px] rounded-xl overflow-hidden border border-white/10">
+              <PlanMap
+                level={level}
+                interactive={true}
+                zoomControlPosition="topleft"
+                onMapClick={handlePlanClick}
+                onCustomLayerUpdate={handleCustomLayer}
+              />
+            </div>
           ) : (
             <div className="h-64 rounded-xl border border-dashed border-white/15 flex items-center justify-center text-xs text-neutral-400">
               Upload a plan image on Levels first

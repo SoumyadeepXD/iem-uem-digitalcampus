@@ -24,7 +24,6 @@ export interface ViewerState {
   startNode: string | null
   route: RouteResponse | null
   autoWalk: AutoWalkState
-  minimapMode: 'heading_up' | 'north_up'
   lastDir: 1 | -1
   loadingPath: boolean
   error: string | null
@@ -33,7 +32,6 @@ export interface ViewerState {
   loadInit: () => Promise<void>
   ensurePath: (pathId: string) => Promise<PathOut>
   setNodeId: (nodeId: string, dir?: 1 | -1) => Promise<void>
-  setMinimapMode: (mode: 'heading_up' | 'north_up') => void
   setRoute: (route: RouteResponse | null, nodes?: string[]) => void
   setAutoWalk: (patch: Partial<AutoWalkState>) => void
   clearError: () => void
@@ -62,7 +60,6 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
   startNode: null,
   route: null,
   autoWalk: { playing: false, index: 0, nodes: [] },
-  minimapMode: 'heading_up',
   lastDir: 1,
   loadingPath: false,
   error: null,
@@ -140,7 +137,6 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
     }
   },
 
-  setMinimapMode: (mode) => set({ minimapMode: mode }),
   setRoute: (route, nodes = []) =>
     set({ route, autoWalk: { playing: false, index: 0, nodes } }),
   setAutoWalk: (patch) => set((s) => ({ autoWalk: { ...s.autoWalk, ...patch } })),

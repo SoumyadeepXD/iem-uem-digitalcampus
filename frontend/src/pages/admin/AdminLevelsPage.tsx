@@ -1,8 +1,9 @@
 import L from 'leaflet'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { adminApi } from '../../api/adminClient'
 import type { LevelOut } from '../../api/client'
-import { fromLatLng, toLatLng, unitScale } from '../../lib/geo'
+import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
+import { toLatLng } from '../../lib/geo'
 
 export function AdminLevelsPage() {
   const [levels, setLevels] = useState<LevelOut[]>([])
@@ -20,10 +21,6 @@ export function AdminLevelsPage() {
   const [tileMsg, setTileMsg] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
 
-  const mapDivRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const overlayRef = useRef<L.LayerGroup | null>(null)
-
   const refresh = async () => {
     const list = await adminApi.listLevels()
     setLevels(list)
@@ -36,61 +33,22 @@ export function AdminLevelsPage() {
     void refresh()
   }, [])
 
-  useEffect(() => {
-    if (!mapDivRef.current || !selected?.plan_url) return
-    if (mapRef.current) {
-      mapRef.current.remove()
-      mapRef.current = null
-    }
-    const map = L.map(mapDivRef.current, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      minZoom: -3,
-      maxZoom: 4,
-    })
-    const scale = unitScale(selected)
-    const bounds: L.LatLngBoundsExpression = [
-      [-selected.plan_h / scale, 0],
-      [0, selected.plan_w / scale],
-    ]
-    if (selected.tiles) {
-      L.tileLayer(selected.tiles.url_template, {
-        minZoom: 0,
-        maxNativeZoom: selected.tiles.max_zoom,
-        maxZoom: selected.tiles.max_zoom + 2,
-        noWrap: true,
-        bounds,
-      }).addTo(map)
-    } else {
-      L.imageOverlay(selected.plan_url, bounds).addTo(map)
-    }
-    map.fitBounds(bounds)
-    const grp = L.layerGroup().addTo(map)
-    overlayRef.current = grp
-    map.on('click', (e: L.LeafletMouseEvent) => {
-      const [px, py] = fromLatLng(selected, e.latlng.lat, e.latlng.lng)
-      setCalPts((prev) => (prev.length >= 2 ? [[px, py]] : [...prev, [px, py]]))
-    })
-    mapRef.current = map
+  const handleCalClick = useCallback((px: number, py: number) => {
+    setCalPts((prev) => (prev.length >= 2 ? [[px, py]] : [...prev, [px, py]]))
+  }, [])
 
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [selected?.id, selected?.plan_url, selected?.tiles?.max_zoom])
-
-  useEffect(() => {
-    const grp = overlayRef.current
-    if (!grp || !selected) return
-    grp.clearLayers()
-    const lls = calPts.map((pt) => toLatLng(selected, pt[0], pt[1]))
-    for (const ll of lls) {
-      L.circleMarker(ll, { radius: 5, color: '#38bdf8', fillOpacity: 1 }).addTo(grp)
-    }
-    if (lls.length === 2) {
-      L.polyline(lls, { color: '#38bdf8', weight: 3 }).addTo(grp)
-    }
-  }, [calPts, selected])
+  const handleCustomLayer = useCallback(
+    ({ layer, level: lvl }: CustomLayerContext) => {
+      const lls = calPts.map((pt) => toLatLng(lvl, pt[0], pt[1]))
+      for (const ll of lls) {
+        L.circleMarker(ll, { radius: 5, color: '#38bdf8', fillOpacity: 1 }).addTo(layer)
+      }
+      if (lls.length === 2) {
+        L.polyline(lls, { color: '#38bdf8', weight: 3 }).addTo(layer)
+      }
+    },
+    [calPts],
+  )
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -267,7 +225,15 @@ export function AdminLevelsPage() {
                     Set scale
                   </button>
                 </div>
-                <div ref={mapDivRef} className="h-[460px] rounded-xl overflow-hidden border border-white/10 bg-neutral-900" />
+                <div className="h-[460px] rounded-xl overflow-hidden border border-white/10">
+                  <PlanMap
+                    level={selected}
+                    interactive={true}
+                    zoomControlPosition="topleft"
+                    onMapClick={handleCalClick}
+                    onCustomLayerUpdate={handleCustomLayer}
+                  />
+                </div>
               </>
             ) : (
               <div className="h-64 rounded-xl border border-dashed border-white/15 flex items-center justify-center text-xs text-neutral-400">

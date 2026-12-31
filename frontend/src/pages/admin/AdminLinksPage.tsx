@@ -1,8 +1,9 @@
 import L from 'leaflet'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { adminApi, type LinkOut, type PathAdminOut } from '../../api/adminClient'
 import { fetchNearest, type LevelOut } from '../../api/client'
-import { fromLatLng, toLatLng, unitScale } from '../../lib/geo'
+import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
+import { toLatLng } from '../../lib/geo'
 
 export function AdminLinksPage() {
   const [levels, setLevels] = useState<LevelOut[]>([])
@@ -16,9 +17,6 @@ export function AdminLinksPage() {
   const [pickMode, setPickMode] = useState<'none' | 'a' | 'b'>('none')
   const [warnings, setWarnings] = useState<string[]>([])
 
-  const mapDivRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const overlayRef = useRef<L.LayerGroup | null>(null)
   const pickModeRef = useRef<'none' | 'a' | 'b'>('none')
   pickModeRef.current = pickMode
 
@@ -40,40 +38,9 @@ export function AdminLinksPage() {
 
   const activeLevel = levels.find((l) => l.id === levelId)
 
-  useEffect(() => {
-    if (!mapDivRef.current || !activeLevel?.plan_url) return
-    if (mapRef.current) {
-      mapRef.current.remove()
-      mapRef.current = null
-    }
-    const map = L.map(mapDivRef.current, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      minZoom: -3,
-      maxZoom: 4,
-    })
-    const scale = unitScale(activeLevel)
-    const bounds: L.LatLngBoundsExpression = [
-      [-activeLevel.plan_h / scale, 0],
-      [0, activeLevel.plan_w / scale],
-    ]
-    if (activeLevel.tiles) {
-      L.tileLayer(activeLevel.tiles.url_template, {
-        minZoom: 0,
-        maxNativeZoom: activeLevel.tiles.max_zoom,
-        maxZoom: activeLevel.tiles.max_zoom + 2,
-        noWrap: true,
-        bounds,
-      }).addTo(map)
-    } else {
-      L.imageOverlay(activeLevel.plan_url, bounds).addTo(map)
-    }
-    map.fitBounds(bounds)
-    overlayRef.current = L.layerGroup().addTo(map)
-
-    map.on('click', async (e: L.LeafletMouseEvent) => {
-      if (pickModeRef.current === 'none') return
-      const [px, py] = fromLatLng(activeLevel, e.latlng.lat, e.latlng.lng)
+  const handleMapClick = useCallback(
+    async (px: number, py: number) => {
+      if (!activeLevel || pickModeRef.current === 'none') return
       try {
         const res = await fetchNearest(activeLevel.id, px, py, 1)
         if (res.length > 0) {
@@ -83,67 +50,60 @@ export function AdminLinksPage() {
           setPickMode('none')
         }
       } catch {
-        // ignore if no published nodes; fallback to nearest path vertex
+        // ignore if no published nodes
       }
-    })
+    },
+    [activeLevel],
+  )
 
-    mapRef.current = map
-    return () => {
-      map.remove()
-      mapRef.current = null
-    }
-  }, [activeLevel?.id, activeLevel?.plan_url])
+  const handleCustomLayer = useCallback(
+    ({ layer, level: lvl }: CustomLayerContext) => {
+      const pathMap = new Map(paths.map((p) => [p.id, p]))
+      for (const p of paths) {
+        if (p.level_id !== lvl.id || p.polyline.length < 2) continue
+        const isTwin = Boolean(p.reverse_of)
+        L.polyline(
+          p.polyline.map((pt) => toLatLng(lvl, pt[0], pt[1])),
+          {
+            color: isTwin ? '#c084fc' : '#38bdf8',
+            weight: isTwin ? 2 : 3,
+            dashArray: isTwin ? '5 5' : undefined,
+          },
+        )
+          .bindTooltip(`${p.id}${isTwin ? ` (twin of ${p.reverse_of})` : ''}`)
+          .addTo(layer)
+      }
 
-  useEffect(() => {
-    const grp = overlayRef.current
-    if (!grp || !activeLevel) return
-    grp.clearLayers()
+      const sampleApprox = (p: PathAdminOut, sM: number): [number, number] | null => {
+        if (p.polyline.length < 2 || p.length_m <= 0) return null
+        const f = Math.max(0, Math.min(1, sM / p.length_m))
+        const a = p.polyline[0]
+        const b = p.polyline[p.polyline.length - 1]
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
+      }
 
-    const pathMap = new Map(paths.map((p) => [p.id, p]))
-    for (const p of paths) {
-      if (p.level_id !== activeLevel.id || p.polyline.length < 2) continue
-      const isTwin = Boolean(p.reverse_of)
-      L.polyline(
-        p.polyline.map((pt) => toLatLng(activeLevel, pt[0], pt[1])),
-        {
-          color: isTwin ? '#c084fc' : '#38bdf8',
-          weight: isTwin ? 2 : 3,
-          dashArray: isTwin ? '5 5' : undefined,
-        },
-      )
-        .bindTooltip(`${p.id}${isTwin ? ` (twin of ${p.reverse_of})` : ''}`)
-        .addTo(grp)
-    }
-
-    // Approximate link dot positions along path_a/path_b polylines
-    const sampleApprox = (p: PathAdminOut, sM: number): [number, number] | null => {
-      if (p.polyline.length < 2 || p.length_m <= 0) return null
-      const f = Math.max(0, Math.min(1, sM / p.length_m))
-      const a = p.polyline[0]
-      const b = p.polyline[p.polyline.length - 1]
-      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
-    }
-
-    for (const lnk of links) {
-      const pa = pathMap.get(lnk.path_a)
-      const pb = pathMap.get(lnk.path_b)
-      const refPath = pa?.level_id === activeLevel.id ? pa : pb?.level_id === activeLevel.id ? pb : null
-      if (!refPath) continue
-      const refS = refPath.id === lnk.path_a ? lnk.s_a : lnk.s_b
-      const pt = sampleApprox(refPath, refS)
-      if (!pt) continue
-      const ll = toLatLng(activeLevel, pt[0], pt[1])
-      L.circleMarker(ll, {
-        radius: 6,
-        color: '#fff',
-        weight: 1.5,
-        fillColor: lnk.status === 'confirmed' ? '#22c55e' : '#f59e0b',
-        fillOpacity: 0.95,
-      })
-        .bindTooltip(`${lnk.kind} (${lnk.status}): ${lnk.path_a} ↔ ${lnk.path_b}`)
-        .addTo(grp)
-    }
-  }, [activeLevel, paths, links])
+      for (const lnk of links) {
+        const pa = pathMap.get(lnk.path_a)
+        const pb = pathMap.get(lnk.path_b)
+        const refPath = pa?.level_id === lvl.id ? pa : pb?.level_id === lvl.id ? pb : null
+        if (!refPath) continue
+        const refS = refPath.id === lnk.path_a ? lnk.s_a : lnk.s_b
+        const pt = sampleApprox(refPath, refS)
+        if (!pt) continue
+        const ll = toLatLng(lvl, pt[0], pt[1])
+        L.circleMarker(ll, {
+          radius: 6,
+          color: '#fff',
+          weight: 1.5,
+          fillColor: lnk.status === 'confirmed' ? '#22c55e' : '#f59e0b',
+          fillOpacity: 0.95,
+        })
+          .bindTooltip(`${lnk.kind} (${lnk.status}): ${lnk.path_a} ↔ ${lnk.path_b}`)
+          .addTo(layer)
+      }
+    },
+    [paths, links],
+  )
 
   const handlePropose = async () => {
     if (!levelId) return
@@ -203,8 +163,20 @@ export function AdminLinksPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
-          {activeLevel?.plan_url && (
-            <div ref={mapDivRef} className="h-[400px] rounded-xl overflow-hidden border border-white/10" />
+          {activeLevel?.plan_url ? (
+            <div className="h-[400px] rounded-xl overflow-hidden border border-white/10">
+              <PlanMap
+                level={activeLevel}
+                interactive={true}
+                zoomControlPosition="topleft"
+                onMapClick={handleMapClick}
+                onCustomLayerUpdate={handleCustomLayer}
+              />
+            </div>
+          ) : (
+            <div className="h-[400px] rounded-xl border border-white/10 flex items-center justify-center text-neutral-500">
+              No plan uploaded for this level
+            </div>
           )}
         </div>
 
