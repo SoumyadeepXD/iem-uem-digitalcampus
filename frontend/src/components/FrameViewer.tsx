@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { globalPerf } from '../engine/perf'
 
 interface FrameViewerProps {
   frameUrl: string
@@ -81,6 +82,7 @@ export function FrameViewer({
       })
 
     const run = async () => {
+      const t0 = performance.now()
       try {
         await loadImage(frameUrl)
       } catch {
@@ -98,6 +100,8 @@ export function FrameViewer({
       }
 
       if (cancelled) return
+      globalPerf.recordDecode(performance.now() - t0)
+      globalPerf.recordDraw()
       window.clearTimeout(spinnerTimer)
       setShowSpinner(false)
 

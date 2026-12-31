@@ -4,6 +4,7 @@ import { fetchLevelOverview, fetchRoute, type PlaceOut } from '../api/client'
 import { FrameViewer } from '../components/FrameViewer'
 import { MiniMap } from '../components/MiniMap'
 import { MoveOverlay } from '../components/MoveOverlay'
+import { PerfHUD } from '../components/PerfHUD'
 import { RoutePanel } from '../components/RoutePanel'
 import { SearchPanel } from '../components/SearchPanel'
 import { StreetViewHUD } from '../components/StreetViewHUD'
@@ -257,6 +258,8 @@ export function StreetViewPage() {
         crossfadeMs={viewerConfig.crossfade_ms}
         alt={`${currentPath.zone} ${currentPath.floor} view`}
       />
+
+      {new URLSearchParams(window.location.search).get('perf') === '1' && <PerfHUD />}
 
       <StreetViewHUD
         path={currentPath}
