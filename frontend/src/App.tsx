@@ -5,6 +5,7 @@ import { AdminExteriorPage } from './pages/admin/AdminExteriorPage'
 import { AdminGeometryPage } from './pages/admin/AdminGeometryPage'
 import { AdminLayout } from './pages/admin/AdminLayout'
 import { AdminLevelsPage } from './pages/admin/AdminLevelsPage'
+import { AdminLinkVideoPage } from './pages/admin/AdminLinkVideoPage'
 import { AdminLinksPage } from './pages/admin/AdminLinksPage'
 import { AdminPathEditorPage } from './pages/admin/AdminPathEditorPage'
 import { AdminPlacesPage } from './pages/admin/AdminPlacesPage'
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="geometry" element={<AdminGeometryPage />} />
           <Route path="paths/:pathId" element={<AdminPathEditorPage />} />
           <Route path="links" element={<AdminLinksPage />} />
+          <Route path="link-video" element={<AdminLinkVideoPage />} />
           <Route path="places" element={<AdminPlacesPage />} />
           <Route path="buildings" element={<AdminBuildingsPage />} />
           <Route path="exterior" element={<AdminExteriorPage />} />

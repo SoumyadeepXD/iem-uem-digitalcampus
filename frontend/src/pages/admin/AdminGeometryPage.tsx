@@ -79,6 +79,17 @@ export function AdminGeometryPage() {
     }
   }
 
+  const handlePublishAll = async () => {
+    setMsg(null)
+    try {
+      const res = await adminApi.publishAllReady()
+      setMsg(`Published ${res.count} ready paths across all calibrated levels`)
+      await refresh()
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Failed to publish')
+    }
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -88,15 +99,24 @@ export function AdminGeometryPage() {
             {doneCount} of {paths.length} done ({orderedNeeds.length} remaining)
           </p>
         </div>
-        {orderedNeeds.length > 0 && (
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => navigate(`/admin/paths/${orderedNeeds[0].id}`)}
-            className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white"
+            onClick={() => void handlePublishAll()}
+            className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold text-white"
           >
-            Open next ({orderedNeeds[0].id})
+            Publish all ready paths
           </button>
-        )}
+          {orderedNeeds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => navigate(`/admin/paths/${orderedNeeds[0].id}`)}
+              className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white"
+            >
+              Open next ({orderedNeeds[0].id})
+            </button>
+          )}
+        </div>
       </div>
 
       {msg && (

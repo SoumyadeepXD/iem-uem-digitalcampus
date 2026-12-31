@@ -90,7 +90,7 @@ export function RouteSheet({
           <>
             <div className="flex items-center justify-between gap-2">
               <div className="ct-display ct-tabular text-[20px] font-bold text-[#F6F7F4]">
-                {Math.round(route.distance_m)} m, about {mins} min
+                about {Math.round(route.distance_m)} m, about {mins} min
               </div>
               <div className="flex items-center gap-1" role="group" aria-label="Walkthrough speed">
                 {([1, 2, 3] as const).map((sp) => (
@@ -129,7 +129,7 @@ export function RouteSheet({
                     </span>
                     {step.distance_m > 0 && (
                       <span className="ct-tabular text-[13px] text-[#A9B6C2] shrink-0">
-                        {Math.round(step.distance_m)} m
+                        about {Math.round(step.distance_m)} m
                       </span>
                     )}
                   </button>

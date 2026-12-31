@@ -21,6 +21,7 @@ class Level(SQLModel, table=True):
     m_per_px: Optional[float] = None
     tiles_max_zoom: Optional[int] = None
     georef: Optional[list[float]] = Field(default=None, sa_column=Column(JSON))
+    schematic: bool = Field(default=True)
 
 
 class PathRecord(SQLModel, table=True):

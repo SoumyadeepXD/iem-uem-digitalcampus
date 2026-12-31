@@ -146,6 +146,7 @@ def list_levels() -> list[LevelOut]:
                 m_per_px=lvl.m_per_px,
                 tiles=tiles,
                 georef=lvl.georef,
+                schematic=bool(getattr(lvl, "schematic", True)),
             )
         )
     return out

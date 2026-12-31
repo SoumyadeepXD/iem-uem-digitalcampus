@@ -94,6 +94,17 @@ export const adminApi = {
       `/api/admin/levels/${encodeURIComponent(levelId)}/publish-ready`,
       { method: 'POST' },
     ),
+  publishAllReady: () =>
+    adminFetch<{ published: string[]; count: number }>('/api/admin/publish-all-ready', {
+      method: 'POST',
+    }),
+  autoConfirmLinks: () =>
+    adminFetch<{ ok: boolean }>('/api/admin/links/auto-confirm', { method: 'POST' }),
+  linkByVideo: (body: Record<string, unknown>) =>
+    adminFetch<{ ok: boolean; link_id: string }>('/api/admin/links/by-video', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
 
   listLinks: () => adminFetch<LinkOut[]>('/api/admin/links'),
   proposeLinks: (levelId: string) =>

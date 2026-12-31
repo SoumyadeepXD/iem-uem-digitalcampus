@@ -29,6 +29,7 @@ class LevelOut(BaseModel):
     m_per_px: Optional[float] = None
     tiles: Optional[TilesInfo] = None
     georef: Optional[list[float]] = None
+    schematic: bool = True
 
 
 class LevelCreate(BaseModel):
@@ -40,6 +41,7 @@ class LevelCreate(BaseModel):
     order: int = 0
     m_per_px: Optional[float] = None
     georef: Optional[list[float]] = None
+    schematic: bool = True
 
 
 class LevelUpdate(BaseModel):
@@ -50,6 +52,7 @@ class LevelUpdate(BaseModel):
     order: Optional[int] = None
     m_per_px: Optional[float] = None
     georef: Optional[list[float]] = None
+    schematic: Optional[bool] = None
 
 
 class CalibrateRequest(BaseModel):

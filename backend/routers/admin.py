@@ -120,6 +120,7 @@ def _level_to_out(lvl: Level) -> LevelOut:
         if lvl.tiles_max_zoom is not None
         else None,
         georef=lvl.georef,
+        schematic=bool(getattr(lvl, "schematic", True)),
     )
 
 
@@ -665,7 +666,10 @@ def admin_update_path(path_id: str, body: PathUpdate) -> PathAdminOut:
                 raise HTTPException(status_code=400, detail="level m_per_px must be calibrated before publishing")
             poly_candidate = updates.get("polyline", p.polyline)
             params_now = dict(p.params or {})
-            if len(poly_candidate) < 2 or bool(params_now.get("needs_geometry")) or params_now.get("polyline_source") == "auto_generated":
+            is_schematic = bool(getattr(lvl, "schematic", True))
+            if len(poly_candidate) < 2 or bool(params_now.get("needs_geometry")) or (
+                not is_schematic and params_now.get("polyline_source") == "auto_generated"
+            ):
                 raise HTTPException(status_code=400, detail="path polyline must be hand-drawn before publishing")
 
         for field, val in updates.items():
@@ -699,18 +703,44 @@ def admin_publish_ready_on_level(level_id: str) -> dict[str, Any]:
         if lvl.m_per_px is None or lvl.m_per_px <= 0:
             raise HTTPException(status_code=400, detail="level m_per_px must be calibrated before publishing")
         paths = list(session.exec(select(PathRecord).where(PathRecord.level_id == level_id)).all())
+        is_schematic = bool(getattr(lvl, "schematic", True))
         for p in paths:
             params = dict(p.params or {})
             if (
                 len(p.polyline) >= 2
                 and not bool(params.get("needs_geometry"))
-                and params.get("polyline_source") != "auto_generated"
+                and (is_schematic or params.get("polyline_source") != "auto_generated")
             ):
                 p.status = "published"
                 session.add(p)
                 published.append(p.id)
         session.commit()
 
+    rebuild_graph(engine=engine)
+    return {"published": published, "count": len(published)}
+
+
+@router.post("/publish-all-ready")
+def admin_publish_all_ready() -> dict[str, Any]:
+    engine = get_engine()
+    published: list[str] = []
+    with Session(engine) as session:
+        levels = {l.id: l for l in session.exec(select(Level)).all()}
+        for p in session.exec(select(PathRecord)).all():
+            lvl = levels.get(p.level_id)
+            if not lvl or lvl.m_per_px is None or lvl.m_per_px <= 0:
+                continue
+            params = dict(p.params or {})
+            is_schematic = bool(getattr(lvl, "schematic", True))
+            if (
+                len(p.polyline) >= 2
+                and not bool(params.get("needs_geometry"))
+                and (is_schematic or params.get("polyline_source") != "auto_generated")
+            ):
+                p.status = "published"
+                session.add(p)
+                published.append(p.id)
+        session.commit()
     rebuild_graph(engine=engine)
     return {"published": published, "count": len(published)}
 
@@ -866,6 +896,187 @@ def admin_propose_lift_links() -> dict[str, Any]:
         ],
         "warnings": warnings,
     }
+
+
+def _time_to_s(path_rec: PathRecord, t_sec: float, lvl: Optional[Level], data_dir: Path) -> float:
+    from pipeline.distance import map_distances
+    analysis_file = data_dir / "work" / path_rec.id / "analysis.json"
+    if analysis_file.exists() and lvl and lvl.m_per_px and len(path_rec.polyline) >= 2:
+        analysis = json.loads(analysis_file.read_text(encoding="utf-8"))
+        samples = analysis.get("samples", [])
+        if samples:
+            cfg = load_config()
+            s_list, _, _ = map_distances(samples, path_rec.polyline, lvl.m_per_px, path_rec.anchors, cfg=cfg)
+            best_s = 0.0
+            best_dt = float("inf")
+            for samp, s_val in zip(samples, s_list):
+                if s_val is None:
+                    continue
+                dt = abs(float(samp["t"]) - t_sec)
+                if dt < best_dt:
+                    best_dt = dt
+                    best_s = float(s_val)
+            return round(best_s, 3)
+    return max(0.0, min(path_rec.length_m, round(t_sec * 1.0, 3)))
+
+
+@router.post("/links/auto-confirm")
+def admin_auto_confirm_links() -> dict[str, Any]:
+    """Confirm lobby junctions (path01, path02, path11, path12 at s=0) on block23/block3 and all lift links."""
+    lift_res = admin_propose_lift_links()
+    engine = get_engine()
+    confirmed_lifts = 0
+    created_lobby = 0
+    confirmed_lobby = 0
+
+    with Session(engine) as session:
+        levels = list(session.exec(select(Level)).all())
+        paths_by_id = {p.id: p for p in session.exec(select(PathRecord)).all()}
+        existing_links = list(session.exec(select(Link)).all())
+
+        # Confirm all lift links
+        for lnk in existing_links:
+            if lnk.kind == "lift" and lnk.status != "confirmed":
+                lnk.status = "confirmed"
+                session.add(lnk)
+                confirmed_lifts += 1
+
+        # Lobby junctions on block23 and block3 floors between path01, path02, path11, path12 at s=0
+        lobby_nums = ("01", "02", "11", "12")
+        for lvl in levels:
+            if lvl.zone not in ("block23", "block3"):
+                continue
+            present = [f"{lvl.id}_path{n}" for n in lobby_nums if f"{lvl.id}_path{n}" in paths_by_id]
+            for i in range(len(present)):
+                for j in range(i + 1, len(present)):
+                    pa, pb = present[i], present[j]
+                    match = next(
+                        (l for l in existing_links if {l.path_a, l.path_b} == {pa, pb}),
+                        None,
+                    )
+                    if match is not None:
+                        if match.status != "confirmed":
+                            match.status = "confirmed"
+                            session.add(match)
+                            confirmed_lobby += 1
+                    else:
+                        lnk = Link(
+                            id=f"lobby_{pa}_{pb}",
+                            kind="junction",
+                            path_a=pa,
+                            s_a=0.0,
+                            path_b=pb,
+                            s_b=0.0,
+                            status="confirmed",
+                            label="Lobby junction",
+                        )
+                        session.add(lnk)
+                        existing_links.append(lnk)
+                        created_lobby += 1
+        session.commit()
+
+    rebuild_graph(engine=engine)
+    return {
+        "ok": True,
+        "lifts_proposed": len(lift_res["created"]),
+        "lifts_confirmed": confirmed_lifts,
+        "lobby_created": created_lobby,
+        "lobby_confirmed": confirmed_lobby,
+    }
+
+
+@router.post("/links/by-video")
+def admin_link_by_video(body: dict[str, Any]) -> dict[str, Any]:
+    """Link room->corridor (with 6m perpendicular branch) or corridor->corridor by video scrubber time."""
+    from pipeline.geometry import heading_at, sample as sample_poly
+
+    engine = get_engine()
+    data_dir = _data_dir()
+    mode = str(body.get("mode", "room"))
+
+    with Session(engine) as session:
+        if mode == "corridor":
+            pa_id = str(body["path_a"])
+            pb_id = str(body["path_b"])
+            ta = float(body.get("t_sec_a", 0.0))
+            tb = float(body.get("t_sec_b", 0.0))
+            pa = session.get(PathRecord, pa_id)
+            pb = session.get(PathRecord, pb_id)
+            if not pa or not pb:
+                raise HTTPException(status_code=404, detail="path not found")
+            la = session.get(Level, pa.level_id)
+            lb = session.get(Level, pb.level_id)
+            sa = _time_to_s(pa, ta, la, data_dir)
+            sb = _time_to_s(pb, tb, lb, data_dir)
+            lnk = Link(
+                id=f"vid_{uuid.uuid4().hex[:10]}",
+                kind="junction",
+                path_a=pa_id,
+                s_a=sa,
+                path_b=pb_id,
+                s_b=sb,
+                status="confirmed",
+                label=str(body.get("label") or f"{pa_id} <-> {pb_id}"),
+            )
+            session.add(lnk)
+            session.commit()
+            session.refresh(lnk)
+            rebuild_graph(engine=engine)
+            return {"ok": True, "link_id": lnk.id, "s_a": sa, "s_b": sb}
+
+        room_id = str(body["room_path_id"])
+        corr_id = str(body["corridor_path_id"])
+        t_sec = float(body.get("t_sec", 0.0))
+        room = session.get(PathRecord, room_id)
+        corr = session.get(PathRecord, corr_id)
+        if not room or not corr:
+            raise HTTPException(status_code=404, detail="path not found")
+        lvl = session.get(Level, corr.level_id)
+        s_corr = _time_to_s(corr, t_sec, lvl, data_dir)
+
+        # Generate 6m perpendicular branch off corridor at s_corr
+        if len(corr.polyline) >= 2 and lvl and lvl.m_per_px:
+            door_x, door_y = sample_poly(corr.polyline, s_corr, lvl.m_per_px)
+            hdg = heading_at(corr.polyline, s_corr, lvl.m_per_px, window_m=1.5)
+            perp_rad = math.radians((hdg + 90.0) % 360.0)
+            dx_px = math.sin(perp_rad) * (6.0 / lvl.m_per_px)
+            dy_px = -math.cos(perp_rad) * (6.0 / lvl.m_per_px)
+            end_x = round(door_x + dx_px, 2)
+            end_y = round(door_y + dy_px, 2)
+            room.polyline = [[round(door_x, 2), round(door_y, 2)], [end_x, end_y]]
+            params = dict(room.params or {})
+            params["needs_geometry"] = False
+            params["polyline_source"] = "auto_generated"
+            room.params = params
+            session.add(room)
+
+            for pl in session.exec(select(Place).where(Place.path_id == room_id)).all():
+                pl.x = end_x
+                pl.y = end_y
+                session.add(pl)
+
+        lnk = Link(
+            id=f"vid_{room_id}",
+            kind="junction",
+            path_a=corr_id,
+            s_a=s_corr,
+            path_b=room_id,
+            s_b=0.0,
+            status="confirmed",
+            label=room.label_end or room_id,
+        )
+        existing = session.get(Link, lnk.id)
+        if existing:
+            existing.path_a = corr_id
+            existing.s_a = s_corr
+            existing.status = "confirmed"
+            session.add(existing)
+        else:
+            session.add(lnk)
+        session.commit()
+
+    rebuild_graph(engine=engine)
+    return {"ok": True, "link_id": lnk.id, "s_corridor": s_corr}
 
 
 @router.post("/links", response_model=LinkOut)

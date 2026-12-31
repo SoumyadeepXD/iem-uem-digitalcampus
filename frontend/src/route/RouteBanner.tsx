@@ -30,7 +30,7 @@ export function RouteBanner({
         </div>
         {!arrived && (
           <div className="ct-body ct-tabular text-[13px] text-[#A9B6C2]">
-            {Math.max(0, Math.round(remainingMeters))} m remaining
+            about {Math.max(0, Math.round(remainingMeters))} m remaining
           </div>
         )}
       </div>

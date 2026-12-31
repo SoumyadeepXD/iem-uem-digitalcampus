@@ -35,6 +35,7 @@ def init_db(engine: Engine) -> None:
         for tbl, col, ddl in (
             ("place", "building_id", "ALTER TABLE place ADD COLUMN building_id VARCHAR"),
             ("building", "color", "ALTER TABLE building ADD COLUMN color VARCHAR"),
+            ("level", "schematic", "ALTER TABLE level ADD COLUMN schematic BOOLEAN DEFAULT 1"),
         ):
             cols = {row[1] for row in conn.execute(text(f"PRAGMA table_info({tbl})")).fetchall()}
             if cols and col not in cols:

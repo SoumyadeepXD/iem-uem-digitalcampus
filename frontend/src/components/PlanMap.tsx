@@ -498,6 +498,14 @@ function PlanMapInner({
           />
         </div>
       )}
+      {Boolean((level as { schematic?: boolean }).schematic) && interactive && (
+        <div
+          data-testid="schematic-badge"
+          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-[450] rounded bg-[#1D2A36]/90 px-2.5 py-1 text-[11px] font-medium text-[#A9B6C2] border border-white/15 whitespace-nowrap"
+        >
+          Schematic map, not to scale
+        </div>
+      )}
     </div>
   )
 }

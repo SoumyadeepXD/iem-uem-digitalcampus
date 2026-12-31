@@ -88,6 +88,9 @@ export function AdminLayout() {
             <NavLink to="/admin/links" className={navClass}>
               Links
             </NavLink>
+            <NavLink to="/admin/link-video" className={navClass}>
+              Link by video
+            </NavLink>
             <NavLink to="/admin/places" className={navClass}>
               Places
             </NavLink>
