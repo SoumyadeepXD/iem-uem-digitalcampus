@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildFloorPlate } from '../ui/buildingColors'
+import { getEndFallbackFloors } from './LevelsChip'
 import { decalXPercent, layoutDoorSigns } from './signLayout'
 
 describe('decalXPercent', () => {
@@ -61,5 +62,22 @@ describe('buildFloorPlate', () => {
       nearestPlaceMaxM: 10,
     })
     expect(far.line2).toBe('Toward Wing end')
+  })
+})
+
+describe('getEndFallbackFloors', () => {
+  it('returns adjacent up/down stairs/lift targets at path ends when no vertical move exists', () => {
+    const levels = [
+      { id: 'block23_f3', name: 'B23 F3', kind: 'floor' as const, zone: 'block23', floor: 'f3', order: 3, plan_w: 100, plan_h: 100 },
+      { id: 'block23_f4', name: 'B23 F4', kind: 'floor' as const, zone: 'block23', floor: 'f4', order: 4, plan_w: 100, plan_h: 100 },
+      { id: 'block3_f5', name: 'B3 F5', kind: 'floor' as const, zone: 'block3', floor: 'f5', order: 5, plan_w: 100, plan_h: 100 },
+    ]
+    const atEnd = getEndFallbackFloors(levels[1], levels, true, false)
+    expect(atEnd.map((t) => t.level.id)).toEqual(['block3_f5', 'block23_f3'])
+    expect(atEnd[0].label).toBe('Stairs / Lift to Floor 5')
+    expect(atEnd[1].label).toBe('Stairs / Lift to Floor 3')
+
+    expect(getEndFallbackFloors(levels[1], levels, false, false)).toEqual([])
+    expect(getEndFallbackFloors(levels[1], levels, true, true)).toEqual([])
   })
 })

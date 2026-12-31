@@ -5,6 +5,7 @@ import {
   fetchLevelOverview,
   fetchPlace,
   fetchRoute,
+  type LevelOut,
   type PlaceOut,
   type RouteResponse,
 } from '../api/client'
@@ -284,9 +285,24 @@ export function ViewerPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const handleGoToLevel = useCallback(async (lvl: LevelOut) => {
+    try {
+      const ov = await fetchLevelOverview(lvl.id)
+      const firstPath = ov.paths[0]
+      if (firstPath) {
+        void globalEngine.goTo(`${firstPath.id}:0000`, 1)
+      }
+    } catch {
+      // ignore
+    }
+  }, [])
+
   const hasForward = moves.some((m) => m.k === 'forward')
   const hasBack = moves.some((m) => m.k === 'back')
   const turnMove = moves.find((m) => m.k === 'turn') ?? null
+  const isAtEnd = Boolean(
+    nodeSnap && currentPath && (nodeSnap.idx === 0 || nodeSnap.idx === currentPath.node_count - 1),
+  )
 
   if (error) {
     return (
@@ -423,7 +439,14 @@ export function ViewerPage() {
           {/* Bottom-right WalkPad + LevelsChip + FirstRunHint */}
           <div className="absolute bottom-4 right-3.5 z-30 flex flex-col items-end gap-2.5">
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
-            <LevelsChip moves={moves} onTakeMove={handleMove} />
+            <LevelsChip
+              moves={moves}
+              currentLevel={currentLevel}
+              allLevels={levels}
+              isAtEnd={isAtEnd}
+              onTakeMove={handleMove}
+              onGoToLevel={handleGoToLevel}
+            />
             <WalkPad
               hasForward={hasForward}
               hasBack={hasBack}
