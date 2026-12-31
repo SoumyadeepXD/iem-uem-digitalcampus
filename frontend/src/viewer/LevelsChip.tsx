@@ -66,6 +66,23 @@ function levelIdFromPathId(pathId: string): string {
   return m ? m[1] : ''
 }
 
+export function hasSiblingLobbyJunction(currentPath?: PathOut | null): boolean {
+  if (!currentPath?.moves) return false
+  const curLvl = levelIdFromPathId(currentPath.id)
+  if (!curLvl) return false
+  for (const list of Object.values(currentPath.moves)) {
+    for (const m of list) {
+      if (m.k === 'junction') {
+        const targetPath = m.to.split(':')[0] ?? ''
+        if (levelIdFromPathId(targetPath) === curLvl && LOBBY_PATH_RE.test(targetPath)) {
+          return true
+        }
+      }
+    }
+  }
+  return false
+}
+
 export function collectExplicitVerticalLevels(currentPath?: PathOut | null): Set<string> {
   const out = new Set<string>()
   if (!currentPath?.moves) return out
@@ -104,9 +121,10 @@ export function LevelsChip({
     (m) => m.k === 'lift' || m.k === 'stairs' || m.k === 'entrance',
   )
   const hasStairsOrLift = moves.some((m) => m.k === 'lift' || m.k === 'stairs')
+  const coveredBySibling = hasSiblingLobbyJunction(currentPath)
   const explicitTargetLevels = collectExplicitVerticalLevels(currentPath)
   const fallbacks =
-    onGoToLevel && currentPath
+    onGoToLevel && currentPath && !coveredBySibling
       ? getEndFallbackFloors(
           currentPath.id,
           currentLevel,

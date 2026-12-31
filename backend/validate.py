@@ -85,6 +85,14 @@ def validate_campus(
             lift_or_stairs_paths.add(lnk.path_a)
             lift_or_stairs_paths.add(lnk.path_b)
 
+    covered_lobby_paths = set(lift_or_stairs_paths)
+    for lnk in links:
+        if lnk.kind == "junction" and lnk.status == "confirmed":
+            if lnk.path_a in lift_or_stairs_paths and re.search(r"_path(?:01|11)(?:_rev)?$", lnk.path_b):
+                covered_lobby_paths.add(lnk.path_b)
+            if lnk.path_b in lift_or_stairs_paths and re.search(r"_path(?:01|11)(?:_rev)?$", lnk.path_a):
+                covered_lobby_paths.add(lnk.path_a)
+
     for p in paths:
         if bool((p.params or {}).get("needs_geometry")) or len(p.polyline) < 2:
             issues.append(
@@ -105,7 +113,7 @@ def validate_campus(
                     editor_path=f"/admin/paths/{p.id}",
                 )
             )
-        if re.search(r"_path(?:01|11)(?:_rev)?$", p.id) and p.id not in lift_or_stairs_paths:
+        if re.search(r"_path(?:01|11)(?:_rev)?$", p.id) and p.id not in covered_lobby_paths:
             issues.append(
                 ValidationIssue(
                     kind="implicit_lift_link",

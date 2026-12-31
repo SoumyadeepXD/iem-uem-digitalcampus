@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildFloorPlate } from '../ui/buildingColors'
-import { getEndFallbackFloors } from './LevelsChip'
+import { hasSiblingLobbyJunction, getEndFallbackFloors } from './LevelsChip'
 import { decalXPercent, layoutDoorSigns } from './signLayout'
 
 describe('decalXPercent', () => {
@@ -93,5 +93,23 @@ describe('getEndFallbackFloors', () => {
     expect(getEndFallbackFloors('block23_f4_path02', levels[1], levels, true, false)).toEqual([])
     expect(getEndFallbackFloors('block23_f4_path11', levels[1], levels, false, false)).toEqual([])
     expect(getEndFallbackFloors('block23_f4_path11', levels[1], levels, true, true)).toEqual([])
+
+    expect(
+      hasSiblingLobbyJunction({
+        id: 'block23_g_path11',
+        level_id: 'block23_g',
+        zone: 'block23',
+        floor: 'g',
+        label_start: '',
+        label_end: '',
+        length_m: 10,
+        version: 1,
+        spacing_m: 1,
+        node_count: 10,
+        frame_base: '',
+        nodes: [],
+        moves: { '0': [{ k: 'junction', to: 'block23_g_path01:0000', b: 0, label: 'Toward Lift', rw: false }] },
+      }),
+    ).toBe(true)
   })
 })
