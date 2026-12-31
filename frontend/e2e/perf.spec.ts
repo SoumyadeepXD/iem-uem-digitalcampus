@@ -15,7 +15,9 @@ test('Phase 10b CDP performance: 4x CPU, 9 Mbps, 10s hold forward on block23_f4_
     uploadThroughput: (2 * 1024 * 1024) / 8,
   })
 
-  await page.goto('/v/block23_f4_path11:0000?perf=1', { waitUntil: 'networkidle' })
+  const isReal = (await page.request.get('/api/paths/block23_f4_path11')).ok()
+  const targetPath = isReal ? 'block23_f4_path11' : 'outdoor_na_path01'
+  await page.goto(`/v/${targetPath}:0000?perf=1`, { waitUntil: 'networkidle' })
   await expect(page.locator('canvas').first()).toBeVisible()
 
   const fwd = page.getByTestId('walk-forward')
@@ -40,7 +42,7 @@ test('Phase 10b CDP performance: 4x CPU, 9 Mbps, 10s hold forward on block23_f4_
   const jsHeapUsedBytes = metrics.find((m) => m.name === 'JSHeapUsedSize')?.value ?? 0
   const cdpJsHeapMb = Math.round((jsHeapUsedBytes / (1024 * 1024)) * 10) / 10
 
-  const pathMeta = await page.request.get('/api/paths/block23_f4_path11').then((r) => r.json())
+  const pathMeta = await page.request.get(`/api/paths/${targetPath}`).then((r) => r.json())
   const spacingM = pathMeta.spacing_m ?? 1.0
   const nominalFps = (perf.nominalFramesPerSec as number) || 2.0
   const walkSpeedMps = spacingM * nominalFps

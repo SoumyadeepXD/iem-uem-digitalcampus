@@ -164,3 +164,9 @@ def test_job_concurrency_guard_and_propose_lifts(admin_client, monkeypatch: pyte
     pl = client.post("/api/admin/links/propose-lifts", headers=headers)
     assert pl.status_code == 200
     assert "created" in pl.json()
+
+    # Backup now writes backups/campus_*.db and seed/campus_seed.json
+    bk = client.post("/api/admin/backup", headers=headers)
+    assert bk.status_code == 200
+    assert Path(bk.json()["db_backup"]).exists()
+    assert Path(bk.json()["seed_path"]).exists()

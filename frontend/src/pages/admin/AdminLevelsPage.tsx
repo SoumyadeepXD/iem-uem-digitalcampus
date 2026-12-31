@@ -65,6 +65,23 @@ export function AdminLevelsPage() {
 
   const handlePlanUpload = async (file: File) => {
     if (!selected) return
+    if (selected.plan_url) {
+      const allPaths = await adminApi.listPaths(1)
+      const onLevel = allPaths.filter((p) => p.level_id === selected.id)
+      const handDrawnCount = onLevel.filter(
+        (p) =>
+          p.polyline.length >= 2 &&
+          !(p.params as Record<string, unknown> | undefined)?.needs_geometry &&
+          (p.params as Record<string, unknown> | undefined)?.polyline_source !== 'auto_generated',
+      ).length
+      const publishedCount = onLevel.filter((p) => p.status === 'published').length
+      const ok = window.confirm(
+        `Replace plan for "${selected.name}"?\n\n` +
+          `This will clear ${handDrawnCount} hand-drawn polyline(s), unpublish ${publishedCount} published path(s), ` +
+          `reset scale m_per_px, and save an automatic DB + seed backup first.`,
+      )
+      if (!ok) return
+    }
     setTileMsg('Uploading plan…')
     const res = await adminApi.uploadPlan(selected.id, file)
     if (res.job_id) {

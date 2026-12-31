@@ -118,6 +118,16 @@ export function AdminLayout() {
           <button
             type="button"
             onClick={async () => {
+              const r = await adminApi.backupNow()
+              if (r.ok) setStatusMsg('Backup saved')
+            }}
+            className="px-2.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-xs text-white"
+          >
+            Backup now
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
               const r = await adminApi.exportSeed()
               if (r.ok) setStatusMsg('Seed exported')
             }}

@@ -2,19 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { adminApi, type JobOut, type PathAdminOut } from '../../api/adminClient'
 import type { LevelOut } from '../../api/client'
-
-function pathNum(id: string): number {
-  const m = id.match(/_path(\d{2})(?:_rev)?$/)
-  return m ? Number.parseInt(m[1], 10) : 0
-}
-
-function isRoomPathId(id: string): boolean {
-  return pathNum(id) >= 21
-}
-
-function needsGeometry(p: PathAdminOut): boolean {
-  return Boolean((p.params as Record<string, unknown> | undefined)?.needs_geometry) || p.polyline.length < 2
-}
+import { computeLevelProgress, isRoomPathId, sortNeedsGeometry } from '../../lib/geometryQueue'
 
 export function AdminGeometryPage() {
   const navigate = useNavigate()
@@ -47,17 +35,7 @@ export function AdminGeometryPage() {
     return () => window.clearInterval(id)
   }, [hasActiveJob])
 
-  const orderedNeeds = useMemo(() => {
-    return paths
-      .filter(needsGeometry)
-      .sort((a, b) => {
-        const ra = isRoomPathId(a.id) ? 1 : 0
-        const rb = isRoomPathId(b.id) ? 1 : 0
-        if (ra !== rb) return ra - rb
-        if (a.level_id !== b.level_id) return a.level_id.localeCompare(b.level_id)
-        return a.id.localeCompare(b.id)
-      })
-  }, [paths])
+  const orderedNeeds = useMemo(() => sortNeedsGeometry(paths), [paths])
 
   const doneCount = paths.length - orderedNeeds.length
   const latestJobByPath = useMemo(() => {
@@ -78,15 +56,16 @@ export function AdminGeometryPage() {
     }
     return Array.from(groups.entries())
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([lvlId, list]) => ({
-        level: levelMap.get(lvlId),
-        levelId: lvlId,
-        needs: list
-          .filter(needsGeometry)
-          .sort((a, b) => (isRoomPathId(a.id) ? 1 : 0) - (isRoomPathId(b.id) ? 1 : 0) || a.id.localeCompare(b.id)),
-        total: list.length,
-        published: list.filter((p) => p.status === 'published').length,
-      }))
+      .map(([lvlId, list]) => {
+        const stats = computeLevelProgress(list)
+        return {
+          level: levelMap.get(lvlId),
+          levelId: lvlId,
+          needs: sortNeedsGeometry(list),
+          total: stats.total,
+          published: stats.published,
+        }
+      })
   }, [paths, levels])
 
   const handlePublishReady = async (levelId: string) => {

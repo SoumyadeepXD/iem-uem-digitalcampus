@@ -51,14 +51,21 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
         await page.screenshot({ path: path.join(SHOT_DIR, `building_sheet_${vp.name}.png`) })
       }
 
-      // 3. Viewer + lift chips (block23_f4_path11:0000 has lift/stairs chips)
-      await page.goto('/v/block23_f4_path11:0000')
+      // 3. Viewer + lift/stairs/entrance chips
+      const isReal = (await page.request.get('/api/paths/block23_f4_path11')).ok()
+      let liftNode = 'block23_f4_path11:0000'
+      if (!isReal) {
+        const p02 = await page.request.get('/api/paths/blockA_g_path02').then((r) => r.json())
+        liftNode = `blockA_g_path02:${String(p02.node_count - 1).padStart(4, '0')}`
+      }
+      await page.goto(`/v/${liftNode}`)
       await page.waitForSelector('[data-testid="floor-plate"]')
       await page.waitForTimeout(300)
       await page.screenshot({ path: path.join(SHOT_DIR, `viewer_lift_chips_${vp.name}.png`) })
 
-      // 4. Junction with door signs (block23_g_path01:0000 or path01 junction)
-      await page.goto('/v/block23_g_path01:0000')
+      // 4. Junction with door signs
+      const junctionNode = isReal ? 'block23_g_path01:0000' : 'outdoor_na_path04:0000'
+      await page.goto(`/v/${junctionNode}`)
       await page.waitForSelector('[data-testid="floor-plate"]')
       await page.waitForTimeout(300)
       await page.screenshot({ path: path.join(SHOT_DIR, `viewer_junction_${vp.name}.png`) })
@@ -91,8 +98,9 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
       await page.keyboard.press('Escape')
 
       // 7. Place sheet & Directions sheet
+      const searchQuery = isReal ? 'BLOCK23' : 'lab'
       await page.getByTestId('viewer-search-btn').click()
-      await page.locator('[data-testid="search-bar"] input').fill('BLOCK23')
+      await page.locator('[data-testid="search-bar"] input').fill(searchQuery)
       await page.waitForSelector('[data-testid="search-results"] button')
       await page.locator('[data-testid="search-results"] button').first().click()
       await page.waitForSelector('[data-testid="place-sheet"]')
@@ -109,7 +117,8 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
     context,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/v/block23_f4_path11:0005')
+    const isReal = (await page.request.get('/api/paths/block23_f4_path11')).ok()
+    await page.goto(isReal ? '/v/block23_f4_path11:0005' : '/v/outdoor_na_path01:0005')
     await page.waitForSelector('[data-testid="floor-plate"]')
 
     // 4x CPU throttle responsiveness check
@@ -123,7 +132,7 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
     expect(t1 - t0).toBeLessThan(250)
 
     // Keyboard-only search -> PlaceSheet -> RouteSheet -> Start walkthrough
-    await page.keyboard.type('BLOCK23')
+    await page.keyboard.type(isReal ? 'BLOCK23' : 'lab')
     await page.waitForSelector('[data-testid="search-results"] button')
     await page.keyboard.press('Enter')
     await page.waitForSelector('[data-testid="place-sheet"]')

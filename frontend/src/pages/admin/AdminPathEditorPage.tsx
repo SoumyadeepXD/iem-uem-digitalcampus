@@ -5,6 +5,8 @@ import { adminApi, getAdminToken, type JobOut, type PathAdminOut } from '../../a
 import { fetchPath, type LevelOut, type PathOut } from '../../api/client'
 import { PlanMap, type CustomLayerContext } from '../../components/PlanMap'
 import { fromLatLng, toLatLng } from '../../lib/geo'
+import { isRoomPathId } from '../../lib/geometryQueue'
+import { snapToCorridor } from '../../lib/roomSnap'
 
 export function AdminPathEditorPage() {
   const { pathId } = useParams<{ pathId: string }>()
@@ -27,10 +29,7 @@ export function AdminPathEditorPage() {
     xy: [number, number]
   } | null>(null)
 
-  const isRoomPath = useMemo(() => {
-    const m = (pathId ?? '').match(/_path(\d{2})(?:_rev)?$/)
-    return m ? Number.parseInt(m[1], 10) >= 21 : false
-  }, [pathId])
+  const isRoomPath = useMemo(() => isRoomPathId(pathId ?? ''), [pathId])
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const shiftHeldRef = useRef(false)
@@ -93,45 +92,17 @@ export function AdminPathEditorPage() {
             setMsg('Calibrate level m_per_px first before room quick-draw')
             return
           }
-          // Snap Click 1 (door) to nearest corridor polyline (NN < 21) within 2 m
-          let best: { corridorId: string; sM: number; xy: [number, number]; distPx: number } | null = null
-          for (const op of allPaths) {
-            if (op.level_id !== level.id || op.polyline.length < 2) continue
-            const m = op.id.match(/_path(\d{2})(?:_rev)?$/)
-            if (m && Number.parseInt(m[1], 10) >= 21) continue
-            let accM = 0
-            for (let i = 1; i < op.polyline.length; i++) {
-              const ax = op.polyline[i - 1][0]
-              const ay = op.polyline[i - 1][1]
-              const bx = op.polyline[i][0]
-              const by = op.polyline[i][1]
-              const dx = bx - ax
-              const dy = by - ay
-              const len2 = dx * dx + dy * dy
-              const t = len2 > 0 ? Math.max(0, Math.min(1, ((px0 - ax) * dx + (py0 - ay) * dy) / len2)) : 0
-              const sx = ax + t * dx
-              const sy = ay + t * dy
-              const distPx = Math.hypot(px0 - sx, py0 - sy)
-              const segM = Math.hypot(dx, dy) * level.m_per_px
-              const sM = accM + t * segM
-              if (!best || distPx < best.distPx) {
-                best = {
-                  corridorId: op.id,
-                  sM: Math.round(sM * 100) / 100,
-                  xy: [Math.round(sx * 10) / 10, Math.round(sy * 10) / 10],
-                  distPx,
-                }
-              }
-              accM += segM
-            }
-          }
-          if (!best || best.distPx * level.m_per_px > 2.0) {
+          const corridors = allPaths.filter(
+            (op) => op.level_id === level.id && op.polyline.length >= 2 && !isRoomPathId(op.id),
+          )
+          const best = snapToCorridor([px0, py0], corridors, level.m_per_px, 2.0)
+          if (!best) {
             setMsg('Warning: no corridor within 2 m of clicked door point')
             return
           }
-          setQuickDoor({ corridorId: best.corridorId, sCorridor: best.sM, xy: best.xy })
+          setQuickDoor({ corridorId: best.corridorId, sCorridor: best.sMeters, xy: best.xy })
           setPoly([best.xy])
-          setMsg(`Door snapped to ${best.corridorId} @ ${best.sM.toFixed(1)} m — now click room point`)
+          setMsg(`Door snapped to ${best.corridorId} @ ${best.sMeters.toFixed(1)} m — now click room point`)
           return
         }
 

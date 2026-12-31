@@ -54,3 +54,5 @@ viewer:
   nearest_place_m: 10
 privacy:
   blur_faces: false
+admin:
+  max_parallel_jobs: 2

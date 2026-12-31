@@ -141,6 +141,10 @@ export const adminApi = {
 
   validate: () => adminFetch<ValidationReport>('/api/admin/validate'),
   exportSeed: () => adminFetch<{ ok: boolean; path: string }>('/api/admin/export-seed', { method: 'POST' }),
+  backupNow: () =>
+    adminFetch<{ ok: boolean; db_backup: string; seed_path: string }>('/api/admin/backup', {
+      method: 'POST',
+    }),
   rebuild: () => adminFetch<{ ok: boolean }>('/api/admin/rebuild', { method: 'POST' }),
   setExterior: (body: components['schemas']['ExteriorVideoConfig']) =>
     adminFetch<components['schemas']['ExteriorVideoConfig']>('/api/admin/exterior', {

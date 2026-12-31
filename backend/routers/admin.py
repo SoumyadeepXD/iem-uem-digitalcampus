@@ -7,18 +7,19 @@ import json
 import math
 import os
 import re
+import shutil
 import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from fastapi import APIRouter, Depends, File, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import StreamingResponse
 from PIL import Image
 from sqlmodel import Session, delete, select
 
-from backend.db import get_engine
+from backend.db import get_db_path, get_engine
 from backend.geometry import propose_links
 from backend.graph import rebuild_graph
 from backend.models import Building, Job, Level, Link, Node, PathRecord, Place, Setting
@@ -202,6 +203,58 @@ def admin_delete_level(level_id: str) -> dict[str, bool]:
     return {"ok": True}
 
 
+_PROC_SEM_LOCK = threading.Lock()
+_PROC_SEMS: dict[int, threading.BoundedSemaphore] = {}
+
+
+def _get_process_semaphore() -> threading.BoundedSemaphore:
+    limit = max(1, int(load_config().get("admin", {}).get("max_parallel_jobs", 2)))
+    with _PROC_SEM_LOCK:
+        sem = _PROC_SEMS.get(limit)
+        if sem is None:
+            sem = threading.BoundedSemaphore(limit)
+            _PROC_SEMS[limit] = sem
+        return sem
+
+
+def _write_backup(engine: Any, data_dir: Path) -> dict[str, str]:
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    backups_dir = data_dir / "backups"
+    backups_dir.mkdir(parents=True, exist_ok=True)
+    db_src = get_db_path()
+    db_backup = backups_dir / f"campus_{ts}.db"
+    if db_src.exists():
+        shutil.copy2(db_src, db_backup)
+    else:
+        db_backup.write_bytes(b"")
+
+    with Session(engine) as session:
+        levels = [l.model_dump() for l in session.exec(select(Level)).all()]
+        paths = [p.model_dump() for p in session.exec(select(PathRecord)).all()]
+        links = [l.model_dump() for l in session.exec(select(Link)).all()]
+        places = [pl.model_dump() for pl in session.exec(select(Place)).all()]
+        buildings = [b.model_dump() for b in session.exec(select(Building)).all()]
+        settings = {s.key: s.value for s in session.exec(select(Setting)).all()}
+
+    seed_path = data_dir / "seed" / "campus_seed.json"
+    seed_path.parent.mkdir(parents=True, exist_ok=True)
+    seed_path.write_text(
+        json.dumps(
+            {
+                "levels": levels,
+                "paths": paths,
+                "links": links,
+                "places": places,
+                "buildings": buildings,
+                "settings": settings,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return {"db_backup": str(db_backup), "seed_path": str(seed_path)}
+
+
 @router.post("/levels/{level_id}/plan")
 async def admin_upload_plan(level_id: str, file: UploadFile = File(...)) -> dict[str, Any]:
     data_dir = _data_dir()
@@ -210,6 +263,8 @@ async def admin_upload_plan(level_id: str, file: UploadFile = File(...)) -> dict
         lvl = session.get(Level, level_id)
         if lvl is None:
             raise HTTPException(status_code=404, detail="level not found")
+
+    _write_backup(engine, data_dir)
 
     plans_dir = data_dir / "plans"
     plans_dir.mkdir(parents=True, exist_ok=True)
@@ -521,51 +576,53 @@ def _enqueue_process_job(
 
     def _run_proc() -> None:
         eng = get_engine()
-        try:
-            with Session(eng) as s:
-                j = s.get(Job, job_id)
-                if j:
-                    j.status = "running"
-                    s.add(j)
-                    s.commit()
-
-            def _prog(frac: float, msg: str) -> None:
+        sem = _get_process_semaphore()
+        with sem:
+            try:
                 with Session(eng) as s:
                     j = s.get(Job, job_id)
                     if j:
-                        j.progress = round(frac, 3)
-                        j.message = msg
-                        j.log += msg + "\n"
+                        j.status = "running"
                         s.add(j)
                         s.commit()
 
-            res = process_clip(
-                clip_abs,
-                reprocess=reprocess,
-                from_step=from_step,
-                engine=eng,
-                data_dir=data_dir,
-                on_progress=_prog,
-            )
-            with Session(eng) as s:
-                j = s.get(Job, job_id)
-                if j:
-                    j.status = "done"
-                    j.progress = 1.0
-                    j.message = f"Processed v{res['version']}"
-                    j.finished = _now_iso()
-                    s.add(j)
-                    s.commit()
-        except Exception as exc:
-            with Session(eng) as s:
-                j = s.get(Job, job_id)
-                if j:
-                    j.status = "failed"
-                    j.message = str(exc)
-                    j.log += f"ERROR: {exc}\n"
-                    j.finished = _now_iso()
-                    s.add(j)
-                    s.commit()
+                def _prog(frac: float, msg: str) -> None:
+                    with Session(eng) as s:
+                        j = s.get(Job, job_id)
+                        if j:
+                            j.progress = round(frac, 3)
+                            j.message = msg
+                            j.log += msg + "\n"
+                            s.add(j)
+                            s.commit()
+
+                res = process_clip(
+                    clip_abs,
+                    reprocess=reprocess,
+                    from_step=from_step,
+                    engine=eng,
+                    data_dir=data_dir,
+                    on_progress=_prog,
+                )
+                with Session(eng) as s:
+                    j = s.get(Job, job_id)
+                    if j:
+                        j.status = "done"
+                        j.progress = 1.0
+                        j.message = f"Processed v{res['version']}"
+                        j.finished = _now_iso()
+                        s.add(j)
+                        s.commit()
+            except Exception as exc:
+                with Session(eng) as s:
+                    j = s.get(Job, job_id)
+                    if j:
+                        j.status = "failed"
+                        j.message = str(exc)
+                        j.log += f"ERROR: {exc}\n"
+                        j.finished = _now_iso()
+                        s.add(j)
+                        s.commit()
 
     threading.Thread(target=_run_proc, daemon=True).start()
     return _job_to_out(job)
@@ -1096,32 +1153,14 @@ def admin_validate() -> ValidationReport:
 
 @router.post("/export-seed")
 def admin_export_seed() -> dict[str, Any]:
-    data_dir = _data_dir()
-    with Session(get_engine()) as session:
-        levels = [l.model_dump() for l in session.exec(select(Level)).all()]
-        paths = [p.model_dump() for p in session.exec(select(PathRecord)).all()]
-        links = [l.model_dump() for l in session.exec(select(Link)).all()]
-        places = [pl.model_dump() for pl in session.exec(select(Place)).all()]
-        buildings = [b.model_dump() for b in session.exec(select(Building)).all()]
-        settings = {s.key: s.value for s in session.exec(select(Setting)).all()}
+    res = _write_backup(get_engine(), _data_dir())
+    return {"ok": True, "path": res["seed_path"], "db_backup": res["db_backup"]}
 
-    seed_path = data_dir / "seed" / "campus_seed.json"
-    seed_path.parent.mkdir(parents=True, exist_ok=True)
-    seed_path.write_text(
-        json.dumps(
-            {
-                "levels": levels,
-                "paths": paths,
-                "links": links,
-                "places": places,
-                "buildings": buildings,
-                "settings": settings,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    return {"ok": True, "path": str(seed_path)}
+
+@router.post("/backup")
+def admin_backup_now() -> dict[str, Any]:
+    res = _write_backup(get_engine(), _data_dir())
+    return {"ok": True, **res}
 
 
 @router.post("/rebuild")
