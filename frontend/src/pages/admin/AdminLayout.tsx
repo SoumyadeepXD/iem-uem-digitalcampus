@@ -91,6 +91,9 @@ export function AdminLayout() {
             <NavLink to="/admin/buildings" className={navClass}>
               Buildings
             </NavLink>
+            <NavLink to="/admin/exterior" className={navClass}>
+              Exterior
+            </NavLink>
             <NavLink to="/admin/validate" className={navClass}>
               Validate
             </NavLink>

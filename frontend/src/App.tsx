@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AdminBuildingsPage } from './pages/admin/AdminBuildingsPage'
+import { AdminExteriorPage } from './pages/admin/AdminExteriorPage'
 import { AdminLayout } from './pages/admin/AdminLayout'
 import { AdminLevelsPage } from './pages/admin/AdminLevelsPage'
 import { AdminLinksPage } from './pages/admin/AdminLinksPage'
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="links" element={<AdminLinksPage />} />
           <Route path="places" element={<AdminPlacesPage />} />
           <Route path="buildings" element={<AdminBuildingsPage />} />
+          <Route path="exterior" element={<AdminExteriorPage />} />
           <Route path="validate" element={<AdminValidatePage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
