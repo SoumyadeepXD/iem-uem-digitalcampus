@@ -1,7 +1,9 @@
 # CampusTwin Deployment
 
-## Single-Container Docker
-`Dockerfile` builds the Vite frontend into `frontend/dist` and serves both `/api/*`, `/media/*`, and the SPA from FastAPI on port `8000`.
+## Docker + Caddy (HTTP/2 Static Media)
+`docker-compose.yml` runs two services:
+- `campustwin`: builds the Vite frontend into `frontend/dist` and runs FastAPI on port `8000`.
+- `caddy`: serves `/media/frames/*` and `/media/tiles/*` directly with HTTP/2 and `Cache-Control: public, max-age=31536000, immutable`, and proxies `/api/*` and the SPA to `campustwin:8000`. See `Caddyfile`.
 
 ```bash
 ADMIN_TOKEN=change-me docker compose up -d --build

@@ -8,10 +8,9 @@ import type { ComputedMove } from '../lib/moves'
 
 interface MoveOverlayProps {
   moves: ComputedMove[]
-  holdIntervalMs: number
   onMove: (move: ComputedMove) => void
-  canStepForward: () => string | null
-  onStepNode: (nodeId: string) => void
+  onStartWalk: (dir: 1 | -1) => void
+  onStopWalk: () => void
 }
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -20,42 +19,41 @@ function clamp(v: number, lo: number, hi: number): number {
 
 export function MoveOverlay({
   moves,
-  holdIntervalMs,
   onMove,
-  canStepForward,
-  onStepNode,
+  onStartWalk,
+  onStopWalk,
 }: MoveOverlayProps) {
   const arrows = pickArrowMoves(moves)
   const behind = pickBehindMoves(moves)
   const levelMoves = pickLevelMoves(moves)
 
-  const holdTimerRef = useRef<number | null>(null)
+  const holdingRef = useRef(false)
+  const holdDelayRef = useRef<number | null>(null)
 
-  const stopHold = () => {
-    if (holdTimerRef.current !== null) {
-      window.clearInterval(holdTimerRef.current)
-      holdTimerRef.current = null
+  const clearHold = () => {
+    if (holdDelayRef.current !== null) {
+      window.clearTimeout(holdDelayRef.current)
+      holdDelayRef.current = null
+    }
+    if (holdingRef.current) {
+      holdingRef.current = false
+      onStopWalk()
     }
   }
 
-  useEffect(() => stopHold, [])
+  useEffect(() => clearHold, [])
 
-  const startHoldForward = (m: ComputedMove) => {
-    if (m.k !== 'forward') return
-    stopHold()
-    holdTimerRef.current = window.setInterval(() => {
-      const nextId = canStepForward()
-      if (nextId) {
-        onStepNode(nextId)
-      } else {
-        stopHold()
-      }
-    }, holdIntervalMs)
+  const handleForwardPointerDown = () => {
+    clearHold()
+    // Start continuous walking immediately on hold (>120ms) or dispatch cleanly
+    holdDelayRef.current = window.setTimeout(() => {
+      holdingRef.current = true
+      onStartWalk(1)
+    }, 120)
   }
 
   return (
     <>
-      {/* Directional arrow overlays */}
       {arrows.map((m) => {
         const xPct = 50 + (clamp(m.rel, -90, 90) / 90) * 40
         const yPct = m.bucket === 'ahead' ? 68 : 74
@@ -66,13 +64,18 @@ export function MoveOverlay({
             type="button"
             aria-label={m.label}
             title={m.label}
-            onClick={() => onMove(m)}
-            onPointerDown={() => {
-              if (isForward) startHoldForward(m)
+            onClick={() => {
+              if (!holdingRef.current) {
+                onMove(m)
+              }
+              clearHold()
             }}
-            onPointerUp={stopHold}
-            onPointerLeave={stopHold}
-            onPointerCancel={stopHold}
+            onPointerDown={() => {
+              if (isForward) handleForwardPointerDown()
+            }}
+            onPointerUp={clearHold}
+            onPointerLeave={clearHold}
+            onPointerCancel={clearHold}
             style={{
               left: `${xPct}%`,
               top: `${yPct}%`,
@@ -100,7 +103,6 @@ export function MoveOverlay({
         )
       })}
 
-      {/* Side panel for entrance / stairs / lift moves */}
       {levelMoves.length > 0 && (
         <div
           className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2 max-w-[200px]"
@@ -123,7 +125,6 @@ export function MoveOverlay({
         </div>
       )}
 
-      {/* Bottom bar for behind moves (Turn around / Step back) */}
       {behind.length > 0 && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
           {behind.map((m) => (

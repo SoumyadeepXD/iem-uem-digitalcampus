@@ -5,6 +5,13 @@ export function frameUrlFor(path: Pick<PathOut, 'frame_base'>, idx: number): str
   return `${path.frame_base}${String(idx).padStart(4, '0')}.webp`
 }
 
+export function moveUrlFor(path: Pick<PathOut, 'frame_base' | 'tiers'>, idx: number): string {
+  const hasM = (path.tiers ?? []).includes('m')
+  return hasM
+    ? `${path.frame_base}${String(idx).padStart(4, '0')}_m.webp`
+    : frameUrlFor(path, idx)
+}
+
 export function thumbUrlFor(path: Pick<PathOut, 'frame_base'>, idx: number): string {
   return `${path.frame_base}${String(idx).padStart(4, '0')}_t.webp`
 }

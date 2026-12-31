@@ -12,15 +12,21 @@ export type RouteResponse = components['schemas']['RouteResponse']
 export type RouteSegment = components['schemas']['RouteSegment']
 export type RouteTransition = components['schemas']['RouteTransition']
 export type RouteInstruction = components['schemas']['RouteInstruction']
+export type ExteriorVideoConfig = components['schemas']['ExteriorVideoConfig']
 
 export interface ViewerConfig {
+  walk_speed_mps: number
+  lookahead_s: number
+  min_buffer_nodes: number
+  settle_ms: number
+  max_inflight: number
+  cache_budget_mb: number
+  full_res_cache_count: number
+  thumb_window_nodes: number
   crossfade_ms: number
-  prefetch_ahead: number
-  image_cache_size: number
-  hold_walk_interval_ms: number
-  autowalk_speed_mps: number
-  autowalk_min_interval_ms: number
-  near_place_m: number
+  hud_hz: number
+  url_sync_ms: number
+  nearest_place_m: number
 }
 
 export interface PublicSettings {
@@ -29,13 +35,18 @@ export interface PublicSettings {
 }
 
 export const DEFAULT_VIEWER_CONFIG: ViewerConfig = {
+  walk_speed_mps: 2.0,
+  lookahead_s: 2.5,
+  min_buffer_nodes: 2,
+  settle_ms: 250,
+  max_inflight: 6,
+  cache_budget_mb: 96,
+  full_res_cache_count: 4,
+  thumb_window_nodes: 40,
   crossfade_ms: 150,
-  prefetch_ahead: 5,
-  image_cache_size: 80,
-  hold_walk_interval_ms: 250,
-  autowalk_speed_mps: 2.0,
-  autowalk_min_interval_ms: 150,
-  near_place_m: 10,
+  hud_hz: 10,
+  url_sync_ms: 1000,
+  nearest_place_m: 10,
 }
 
 async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
@@ -57,6 +68,10 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
 
 export function fetchSettings(signal?: AbortSignal): Promise<PublicSettings> {
   return getJson<PublicSettings>('/api/settings', signal)
+}
+
+export function fetchExterior(signal?: AbortSignal): Promise<ExteriorVideoConfig | null> {
+  return getJson<ExteriorVideoConfig | null>('/api/exterior', signal)
 }
 
 export function fetchLevels(signal?: AbortSignal): Promise<LevelOut[]> {

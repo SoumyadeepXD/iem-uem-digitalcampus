@@ -1,69 +1,71 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchLevelOverview, fetchRoute, type PlaceOut } from '../api/client'
-import { FrameViewer } from '../components/FrameViewer'
+import { EngineCanvas } from '../components/EngineCanvas'
 import { MiniMap } from '../components/MiniMap'
 import { MoveOverlay } from '../components/MoveOverlay'
 import { PerfHUD } from '../components/PerfHUD'
 import { RoutePanel } from '../components/RoutePanel'
 import { SearchPanel } from '../components/SearchPanel'
 import { StreetViewHUD } from '../components/StreetViewHUD'
+import { globalEngine } from '../engine/engine'
 import { useStreetViewControls } from '../hooks/useStreetViewControls'
-import { pickForwardMove } from '../lib/moveControls'
-import { getMoves, type ComputedMove } from '../lib/moves'
-import {
-  frameUrlFor,
-  globalImageCache,
-  planPrefetch,
-  prefetchUrl,
-  thumbUrlFor,
-} from '../lib/prefetch'
-import { autoWalkIntervalMs, expandRouteNodes } from '../lib/routeWalk'
-import { parseNodeId, useViewerStore } from '../store/useViewerStore'
+import type { ComputedMove } from '../lib/moves'
+import { useViewerStore } from '../store/useViewerStore'
 
 export function StreetViewPage() {
   const { nodeId: routeNodeId } = useParams<{ nodeId: string }>()
-  const {
-    nodeId,
-    pathCache,
-    levels,
-    viewerConfig,
-    route,
-    autoWalk,
-    lastDir,
-    loadingPath,
-    error,
-    loadInit,
-    ensurePath,
-    setNodeId,
-    setRoute,
-    setAutoWalk,
-  } = useViewerStore()
+  const { levels, viewerConfig, loadInit } = useViewerStore()
+
+  const nodeSnap = useSyncExternalStore(
+    useCallback((cb) => globalEngine.subscribe('node', cb), []),
+    () => globalEngine.getNodeSnapshot(),
+  )
+  const moves = useSyncExternalStore(
+    useCallback((cb) => globalEngine.subscribe('moves', cb), []),
+    () => globalEngine.getMovesSnapshot(),
+  )
+  const buffering = useSyncExternalStore(
+    useCallback((cb) => globalEngine.subscribe('buffering', cb), []),
+    () => globalEngine.isBuffering(),
+  )
+  const routeStatus = useSyncExternalStore(
+    useCallback((cb) => globalEngine.subscribe('route', cb), []),
+    () => globalEngine.getRouteStatus(),
+  )
 
   const [placesByLevel, setPlacesByLevel] = useState<Record<string, PlaceOut[]>>({})
   const [searchOpen, setSearchOpen] = useState(false)
   const [mapOpen, setMapOpen] = useState(false)
-  const prefetchAbortRef = useRef<AbortController | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     void loadInit()
   }, [loadInit])
 
   useEffect(() => {
-    if (routeNodeId && routeNodeId !== nodeId) {
-      void setNodeId(routeNodeId)
-    }
-  }, [routeNodeId, setNodeId])
+    globalEngine.configure(viewerConfig)
+  }, [viewerConfig])
 
-  const parsed = nodeId ? parseNodeId(nodeId) : null
-  const currentPath = parsed ? pathCache.get(parsed.pathId) : undefined
-  const currentNode =
-    currentPath && parsed ? currentPath.nodes[parsed.idx] : undefined
+  useEffect(() => {
+    if (!routeNodeId) return
+    let cancelled = false
+    setError(null)
+    globalEngine.goTo(routeNodeId).catch((err) => {
+      if (!cancelled) {
+        setError(err instanceof Error ? err.message : 'Failed to load node')
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [routeNodeId])
+
+  const currentPath = nodeSnap?.path
   const currentLevel = currentPath
     ? levels.find((l) => l.id === currentPath.level_id)
     : undefined
 
-  // Load level overview places for nearest-place HUD label
   useEffect(() => {
     if (!currentPath) return
     const lvlId = currentPath.level_id
@@ -79,121 +81,26 @@ export function StreetViewPage() {
     return () => {
       cancelled = true
     }
-  }, [currentPath, placesByLevel])
+  }, [currentPath?.level_id, placesByLevel])
 
-  // Prefetch on arrival
-  useEffect(() => {
-    if (!parsed || !currentPath) return
-    prefetchAbortRef.current?.abort()
-    const ctrl = new AbortController()
-    prefetchAbortRef.current = ctrl
-
-    globalImageCache.setMaxSize(viewerConfig.image_cache_size)
-    const plan = planPrefetch(
-      parsed.idx,
-      lastDir,
-      currentPath,
-      pathCache,
-      viewerConfig.prefetch_ahead,
-    )
-
-    for (const pid of plan.pathIdsToFetch) {
-      void ensurePath(pid)
+  const handleMove = useCallback((m: ComputedMove) => {
+    if (m.k === 'forward') {
+      globalEngine.step(1)
+    } else if (m.k === 'back' && m.rw) {
+      globalEngine.step(-1)
+    } else {
+      void globalEngine.take(m)
     }
-
-    for (const url of plan.frameUrls) {
-      void prefetchUrl(url, globalImageCache, ctrl.signal)
-    }
-    for (const url of plan.thumbUrls) {
-      void prefetchUrl(url, globalImageCache, ctrl.signal)
-    }
-
-    return () => {
-      ctrl.abort()
-    }
-  }, [nodeId, parsed?.idx, currentPath, lastDir, pathCache, viewerConfig, ensurePath])
-
-  const moves = useMemo(() => {
-    if (!currentPath || !parsed) return []
-    return getMoves(currentPath, parsed.idx)
-  }, [currentPath, parsed])
-
-  const stepToNode = useCallback(
-    async (targetNodeId: string, dirOverride?: 1 | -1, fromAutoWalk = false) => {
-      if (!fromAutoWalk && useViewerStore.getState().autoWalk.playing) {
-        setAutoWalk({ playing: false })
-      }
-      await setNodeId(targetNodeId, dirOverride)
-      const updated = useViewerStore.getState().nodeId
-      if (updated) {
-        window.history.replaceState(null, '', `/v/${encodeURIComponent(updated)}`)
-      }
-    },
-    [setNodeId, setAutoWalk],
-  )
-
-  const handleMove = useCallback(
-    (m: ComputedMove) => {
-      const dir: 1 | -1 = m.rw || m.k === 'back' ? -1 : 1
-      void stepToNode(m.to, m.k === 'forward' ? 1 : m.k === 'back' ? -1 : dir)
-    },
-    [stepToNode],
-  )
-
-  // Auto-walk timer
-  useEffect(() => {
-    if (!autoWalk.playing || autoWalk.nodes.length === 0) return
-    const nextIndex = autoWalk.index + 1
-    if (nextIndex >= autoWalk.nodes.length) {
-      setAutoWalk({ playing: false })
-      return
-    }
-    const spacing = currentPath?.spacing_m ?? 0.6
-    const delay = autoWalkIntervalMs(
-      spacing,
-      viewerConfig.autowalk_speed_mps,
-      viewerConfig.autowalk_min_interval_ms,
-    )
-    const timer = window.setTimeout(() => {
-      const target = autoWalk.nodes[nextIndex]
-      setAutoWalk({ index: nextIndex })
-      void stepToNode(target, undefined, true)
-    }, delay)
-    return () => window.clearTimeout(timer)
-  }, [
-    autoWalk.playing,
-    autoWalk.index,
-    autoWalk.nodes,
-    currentPath?.spacing_m,
-    viewerConfig.autowalk_speed_mps,
-    viewerConfig.autowalk_min_interval_ms,
-    setAutoWalk,
-    stepToNode,
-  ])
-
-  const canStepForward = useCallback(() => {
-    const state = useViewerStore.getState()
-    if (!state.nodeId) return null
-    const p = parseNodeId(state.nodeId)
-    if (!p) return null
-    const path = state.pathCache.get(p.pathId)
-    if (!path) return null
-    const curMoves = getMoves(path, p.idx)
-    const fwd = pickForwardMove(curMoves)
-    return fwd ? fwd.to : null
   }, [])
 
   const { onTouchStart, onTouchEnd } = useStreetViewControls({
     moves,
     onMove: handleMove,
     onToggleAutoWalk: () => {
-      if (!route || autoWalk.nodes.length === 0) return
-      if (autoWalk.index >= autoWalk.nodes.length - 1) {
-        setAutoWalk({ playing: true, index: 0 })
-        void stepToNode(autoWalk.nodes[0], undefined, true)
-      } else {
-        setAutoWalk({ playing: !autoWalk.playing })
-      }
+      if (!routeStatus.route) return
+      if (routeStatus.playing) globalEngine.pause()
+      else if (routeStatus.arrived) void globalEngine.playRoute(routeStatus.route, routeStatus.speedMultiplier)
+      else globalEngine.resume()
     },
     onToggleMap: () => setMapOpen((v) => !v),
     onEscape: () => {
@@ -203,22 +110,20 @@ export function StreetViewPage() {
   })
 
   const nearestPlaceName = useMemo(() => {
-    if (!currentNode || !currentPath || !currentLevel?.m_per_px) return null
+    if (!nodeSnap || !currentPath || !currentLevel?.m_per_px) return null
     const places = placesByLevel[currentPath.level_id]
     if (!places || places.length === 0) return null
-    const nx = Number(currentNode[1])
-    const ny = Number(currentNode[2])
     let bestName: string | null = null
     let bestDist = Infinity
     for (const pl of places) {
-      const distM = Math.hypot(pl.x - nx, pl.y - ny) * currentLevel.m_per_px
-      if (distM <= viewerConfig.near_place_m && distM < bestDist) {
+      const distM = Math.hypot(pl.x - nodeSnap.x, pl.y - nodeSnap.y) * currentLevel.m_per_px
+      if (distM <= viewerConfig.nearest_place_m && distM < bestDist) {
         bestDist = distM
         bestName = pl.name
       }
     }
     return bestName
-  }, [currentNode, currentPath, currentLevel, placesByLevel, viewerConfig.near_place_m])
+  }, [nodeSnap, currentPath, currentLevel, placesByLevel, viewerConfig.nearest_place_m])
 
   if (error) {
     return (
@@ -234,7 +139,7 @@ export function StreetViewPage() {
     )
   }
 
-  if (!currentPath || !currentNode || !parsed || loadingPath) {
+  if (!nodeSnap || !currentPath) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-neutral-950 text-neutral-300 text-sm">
         Loading street view…
@@ -242,9 +147,7 @@ export function StreetViewPage() {
     )
   }
 
-  const frameUrl = frameUrlFor(currentPath, parsed.idx)
-  const thumbUrl = thumbUrlFor(currentPath, parsed.idx)
-  const heading = Number(currentNode[4])
+  const showPerf = new URLSearchParams(window.location.search).get('perf') === '1'
 
   return (
     <div
@@ -252,20 +155,19 @@ export function StreetViewPage() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <FrameViewer
-        frameUrl={frameUrl}
-        thumbUrl={thumbUrl}
-        crossfadeMs={viewerConfig.crossfade_ms}
-        alt={`${currentPath.zone} ${currentPath.floor} view`}
+      <EngineCanvas
+        nodeId={nodeSnap.nodeId}
+        buffering={buffering}
+        ariaLabel={`${currentPath.zone} ${currentPath.floor} view`}
       />
 
-      {new URLSearchParams(window.location.search).get('perf') === '1' && <PerfHUD />}
+      {showPerf && <PerfHUD />}
 
       <StreetViewHUD
         path={currentPath}
         level={currentLevel}
-        heading={heading}
-        lastDir={lastDir}
+        heading={nodeSnap.heading}
+        lastDir={nodeSnap.dir}
         nearestPlaceName={nearestPlaceName}
         onToggleSearch={() => setSearchOpen((v) => !v)}
         onToggleMap={() => setMapOpen((v) => !v)}
@@ -273,26 +175,20 @@ export function StreetViewPage() {
 
       <MoveOverlay
         moves={moves}
-        holdIntervalMs={viewerConfig.hold_walk_interval_ms}
         onMove={handleMove}
-        canStepForward={canStepForward}
-        onStepNode={(id) => void stepToNode(id, 1)}
+        onStartWalk={(dir) => globalEngine.startWalk(dir)}
+        onStopWalk={() => globalEngine.stopWalk()}
       />
 
       {searchOpen && (
         <div className="absolute top-16 right-3 z-40">
           <SearchPanel
             levels={levels}
-            canNavigate={Boolean(nodeId)}
-            onGoToNode={(id) => void stepToNode(id, 1)}
+            canNavigate={Boolean(nodeSnap.nodeId)}
+            onGoToNode={(id) => void globalEngine.goTo(id, 1)}
             onNavigateToPlace={(pl, accessible) => {
-              if (!nodeId) return
-              void fetchRoute(nodeId, pl.id, accessible)
-                .then(async (r) => {
-                  const walkNodes = expandRouteNodes(r)
-                  await Promise.all(r.segments.map((s) => ensurePath(s.path_id)))
-                  setRoute(r, walkNodes)
-                })
+              void fetchRoute(nodeSnap.nodeId, pl.id, accessible)
+                .then((r) => globalEngine.playRoute(r, 1))
                 .catch((err) => {
                   window.alert(err instanceof Error ? err.message : 'No route found')
                 })
@@ -302,58 +198,59 @@ export function StreetViewPage() {
         </div>
       )}
 
-      {route && (
+      {routeStatus.route && (
         <>
-          {/* Current instruction banner */}
           <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-30 max-w-[90vw] sm:max-w-md">
             <div className="rounded-xl bg-emerald-950/90 border border-emerald-400/30 px-3.5 py-2 text-xs sm:text-sm text-emerald-100 shadow-lg backdrop-blur-sm text-center">
-              {autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
+              {routeStatus.arrived
                 ? 'You have arrived'
-                : (route.instructions[0]?.text ?? 'Follow route')}
+                : (routeStatus.route.instructions[routeStatus.legIndex]?.text ??
+                  routeStatus.route.instructions[0]?.text ??
+                  'Follow route')}
             </div>
           </div>
 
           <div className="hidden sm:block absolute bottom-3 right-3 z-30">
             <RoutePanel
-              route={route}
-              currentNodeId={nodeId}
-              playing={autoWalk.playing}
-              arrived={
-                autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
-              }
+              route={routeStatus.route}
+              currentNodeId={nodeSnap.nodeId}
+              playing={routeStatus.playing}
+              arrived={routeStatus.arrived}
               onTogglePlay={() => {
-                if (autoWalk.nodes.length === 0) return
-                if (autoWalk.index >= autoWalk.nodes.length - 1 && !autoWalk.playing) {
-                  setAutoWalk({ playing: true, index: 0 })
-                  void stepToNode(autoWalk.nodes[0], undefined, true)
+                if (routeStatus.playing) globalEngine.pause()
+                else if (routeStatus.arrived && routeStatus.route) {
+                  void globalEngine.playRoute(routeStatus.route, routeStatus.speedMultiplier)
                 } else {
-                  setAutoWalk({ playing: !autoWalk.playing })
+                  globalEngine.resume()
                 }
               }}
-              onSelectStep={(id) => void stepToNode(id, 1)}
-              onClear={() => setRoute(null, [])}
+              onSelectStep={(id) => {
+                globalEngine.pause()
+                void globalEngine.goTo(id, 1)
+              }}
+              onClear={() => globalEngine.clearRoute()}
             />
           </div>
 
           <div className="sm:hidden absolute top-28 right-3 z-30">
             <RoutePanel
-              route={route}
-              currentNodeId={nodeId}
-              playing={autoWalk.playing}
-              arrived={
-                autoWalk.nodes.length > 0 && nodeId === autoWalk.nodes[autoWalk.nodes.length - 1]
-              }
+              route={routeStatus.route}
+              currentNodeId={nodeSnap.nodeId}
+              playing={routeStatus.playing}
+              arrived={routeStatus.arrived}
               onTogglePlay={() => {
-                if (autoWalk.nodes.length === 0) return
-                if (autoWalk.index >= autoWalk.nodes.length - 1 && !autoWalk.playing) {
-                  setAutoWalk({ playing: true, index: 0 })
-                  void stepToNode(autoWalk.nodes[0], undefined, true)
+                if (routeStatus.playing) globalEngine.pause()
+                else if (routeStatus.arrived && routeStatus.route) {
+                  void globalEngine.playRoute(routeStatus.route, routeStatus.speedMultiplier)
                 } else {
-                  setAutoWalk({ playing: !autoWalk.playing })
+                  globalEngine.resume()
                 }
               }}
-              onSelectStep={(id) => void stepToNode(id, 1)}
-              onClear={() => setRoute(null, [])}
+              onSelectStep={(id) => {
+                globalEngine.pause()
+                void globalEngine.goTo(id, 1)
+              }}
+              onClear={() => globalEngine.clearRoute()}
             />
           </div>
         </>
@@ -362,16 +259,16 @@ export function StreetViewPage() {
       <MiniMap
         currentLevel={currentLevel}
         currentPath={currentPath}
-        nodeX={Number(currentNode[1])}
-        nodeY={Number(currentNode[2])}
-        heading={heading}
+        nodeX={nodeSnap.x}
+        nodeY={nodeSnap.y}
+        heading={nodeSnap.heading}
         expanded={mapOpen}
         onToggleExpand={() => setMapOpen((v) => !v)}
         onJumpToNode={(id) => {
           setMapOpen(false)
-          void stepToNode(id, 1)
+          void globalEngine.goTo(id, 1)
         }}
-        route={route}
+        route={routeStatus.route}
         levels={levels}
       />
     </div>

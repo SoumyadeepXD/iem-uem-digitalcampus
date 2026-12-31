@@ -263,7 +263,10 @@ export function MiniMap({
     }
 
     if (!expanded) {
-      map.panTo(ll, { animate: false })
+      const innerBounds = map.getBounds().pad(-0.2)
+      if (!innerBounds.contains(ll)) {
+        map.panTo(ll, { animate: false })
+      }
     }
   }, [activeLevel, currentLevel?.id, nodeX, nodeY, heading, minimapMode, expanded])
 

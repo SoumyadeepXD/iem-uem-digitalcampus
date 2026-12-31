@@ -1,12 +1,24 @@
 services:
   campustwin:
     build: .
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     environment:
       - ADMIN_TOKEN=${ADMIN_TOKEN:-}
       - MEDIA_BASE_URL=${MEDIA_BASE_URL:-/media}
     volumes:
       - ./data:/app/data
       - ./raw:/app/raw
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/srv/media:ro
+    depends_on:
+      - campustwin
     restart: unless-stopped
