@@ -108,6 +108,44 @@ interface LevelsChipProps {
   onGoToLevel?: (level: LevelOut) => void
 }
 
+export function mergeVerticalMoves(moves: ComputedMove[]): ComputedMove[] {
+  const vertical = moves.filter(
+    (m) => m.k === 'lift' || m.k === 'stairs' || m.k === 'entrance',
+  )
+  const byTarget = new Map<string, ComputedMove[]>()
+  for (const m of vertical) {
+    const list = byTarget.get(m.to) ?? []
+    list.push(m)
+    byTarget.set(m.to, list)
+  }
+
+  const out: ComputedMove[] = []
+  for (const group of byTarget.values()) {
+    const hasLift = group.some((m) => m.k === 'lift')
+    const hasStairs = group.some((m) => m.k === 'stairs')
+    if (hasLift && hasStairs) {
+      const first = group[0]
+      const targetPath = first.to.split(':')[0] ?? ''
+      const lvl = levelIdFromPathId(targetPath)
+      const floorCode = lvl.includes('_') ? lvl.split('_').pop() ?? '' : ''
+      const floorLabel =
+        floorCode === 'g'
+          ? 'ground floor'
+          : floorCode.startsWith('f')
+            ? `floor ${floorCode.slice(1)}`
+            : first.label.replace(/^(Lift\/Stairs|Lift|Stairs)\s+to\s+/i, '').toLowerCase()
+      out.push({
+        ...first,
+        k: 'lift',
+        label: `Lift or stairs to ${floorLabel}`,
+      })
+    } else {
+      out.push(group[0])
+    }
+  }
+  return out
+}
+
 export function LevelsChip({
   moves,
   currentPath,
@@ -117,9 +155,7 @@ export function LevelsChip({
   onTakeMove,
   onGoToLevel,
 }: LevelsChipProps) {
-  const verticalMoves = moves.filter(
-    (m) => m.k === 'lift' || m.k === 'stairs' || m.k === 'entrance',
-  )
+  const verticalMoves = mergeVerticalMoves(moves)
   const hasStairsOrLift = moves.some((m) => m.k === 'lift' || m.k === 'stairs')
   const coveredBySibling = hasSiblingLobbyJunction(currentPath)
   const explicitTargetLevels = collectExplicitVerticalLevels(currentPath)

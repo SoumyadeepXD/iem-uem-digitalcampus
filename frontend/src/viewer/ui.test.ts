@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildFloorPlate } from '../ui/buildingColors'
-import { hasSiblingLobbyJunction, getEndFallbackFloors } from './LevelsChip'
+import { getEndFallbackFloors, hasSiblingLobbyJunction, mergeVerticalMoves } from './LevelsChip'
 import { decalXPercent, layoutDoorSigns } from './signLayout'
 
 describe('decalXPercent', () => {
@@ -111,5 +111,12 @@ describe('getEndFallbackFloors', () => {
         moves: { '0': [{ k: 'junction', to: 'block23_g_path01:0000', b: 0, label: 'Toward Lift', rw: false }] },
       }),
     ).toBe(true)
+
+    const merged = mergeVerticalMoves([
+      { k: 'stairs', to: 'block23_f1_path01:0000', b: 270, label: 'Lift/Stairs to Floor 1', rw: false, rel: 0, bucket: 'ahead' },
+      { k: 'lift', to: 'block23_f1_path01:0000', b: 270, label: 'Lift to Floor 1', rw: false, rel: 0, bucket: 'ahead' },
+    ])
+    expect(merged).toHaveLength(1)
+    expect(merged[0].label).toBe('Lift or stairs to floor 1')
   })
 })
