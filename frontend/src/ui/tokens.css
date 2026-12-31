@@ -1,0 +1,60 @@
+:root {
+  --ct-night-slate: #1D2A36;
+  --ct-plate-white: #F6F7F4;
+  --ct-b1-blue: #2F6FED;
+  --ct-b2-coral: #E4572E;
+  --ct-b3-saffron: #F2A71B;
+  --ct-route-teal: #0FA38F;
+  --ct-muted-dark: #A9B6C2;
+  --ct-muted-light: #566573;
+  --ct-danger: #D64545;
+  --ct-border: rgba(246, 247, 244, 0.16);
+  --ct-sign-edge: 0 2px 0 rgba(0, 0, 0, 0.35);
+
+  --ct-radius-plate: 10px;
+  --ct-radius-sign: 6px;
+  --ct-radius-button: 12px;
+  --ct-radius-minimap: 14px;
+  --ct-radius-chip: 9999px;
+
+  --ct-font-display: 'Barlow', system-ui, -apple-system, sans-serif;
+  --ct-font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+}
+
+.ct-display {
+  font-family: var(--ct-font-display);
+}
+
+.ct-body {
+  font-family: var(--ct-font-body);
+}
+
+.ct-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-sign-edge {
+  box-shadow: var(--ct-sign-edge);
+}
+
+.ct-focus-ring:focus-visible {
+  outline: 2px solid var(--ct-plate-white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ct-night-slate);
+}
+
+.ct-floor-decal {
+  transform: perspective(500px) rotateX(58deg);
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

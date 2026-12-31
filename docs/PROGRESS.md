@@ -11,12 +11,16 @@
   - Built unified `frontend/src/components/PlanMap.tsx` (`L.CRS.Simple`, `preferCanvas: true`, shared `L.canvas({ padding: 0.5 })`, `smoothFactor: 1.5`, `ResizeObserver` + `transitionend` + rAF `invalidateSize`, `key={level.id}`, `fitBounds` once per level, 1x1 transparent `errorTileUrl`, north-up only with rotating view cone, imperative marker updates panning only outside central 60%, scale bar in meters, north indicator, zoom-culled place labels, 18% fill / 2px outline building polygons).
   - Migrated `HomePage.tsx`, `MiniMap.tsx` (removed `heading_up` mode, non-interactive minimap, vertical right-edge level switcher, auto-level-switch), `AdminLevelsPage.tsx`, `AdminPathEditorPage.tsx`, `AdminLinksPage.tsx`, `AdminPlacesPage.tsx`, and `AdminBuildingsPage.tsx` to `PlanMap`.
   - Verified `geo.ts` unit tests (`7` in `lib.test.ts`), `make test` (`47` pytest, `22` vitest), `make lint`, `make build`, and Playwright `e2e/map.spec.ts` (`4 passed` on both real and fixture DBs).
+- Phase 12: UI redesign complete.
+  - Installed `lucide-react`, `@fontsource/barlow`, `@fontsource/atkinson-hyperlegible`, and `@axe-core/playwright`; created `frontend/src/ui/tokens.css`, `tailwind.config.ts`, and `src/ui/` signage primitives (`Plate.tsx`, `FloorPlate.tsx`, `buildingColors.ts`, `SignButton.tsx`, `Chip.tsx`, `Sheet.tsx`).
+  - Built `src/viewer/` (`ViewerPage.tsx`, `WalkPad.tsx`, `FloorDecals.tsx`, `DoorSigns.tsx`, `LevelsChip.tsx`, `FirstRunHint.tsx`, `HelpOverlay.tsx`, `signLayout.ts`), `src/home/` (`HomePage.tsx`, `BuildingSheet.tsx`, `ExteriorPlayer.tsx`), `src/search/` (`SearchBar.tsx`, `PlaceSheet.tsx`), and `src/route/` (`RouteSheet.tsx`, `RouteBanner.tsx`), and gated `PerfHUD.tsx` to `?perf=1`.
+  - Verified unit tests (`3` in `ui.test.ts`), `make test` (`47` pytest, `25` vitest), `make lint`, `make build`, and Playwright `e2e/ui_redesign.spec.ts` (`2 passed`: screenshots at `390x844`, `844x390`, `1440x900`, zero serious/critical axe-core violations, keyboard-only search/directions/walkthrough, and 4x CPU responsiveness).
 
 ## In progress
-- None (Phase 11 complete; awaiting user to proceed to Phase 12).
+- None (Phase 12 complete; awaiting user review).
 
 ## Next
-- Phase 12: UI redesign (campus wayfinding signage, `tokens.css`, FloorPlate, WalkPad, FloorDecals, DoorSigns, ExteriorPlayer, Sheets, axe-core + screenshot tests).
+- User review of Phase 12 screenshots and UI.
 
 ## Known issues
 - None.

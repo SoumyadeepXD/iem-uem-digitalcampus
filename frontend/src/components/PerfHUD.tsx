@@ -3,15 +3,21 @@ import { globalPerf, type PerfSnapshot } from '../engine/perf'
 
 export function PerfHUD() {
   const [snap, setSnap] = useState<PerfSnapshot>(() => globalPerf.snapshot())
+  const showHud =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('perf') === '1'
 
   useEffect(() => {
     globalPerf.publish()
     const id = window.setInterval(() => {
       globalPerf.publish()
-      setSnap(globalPerf.snapshot())
+      if (showHud) {
+        setSnap(globalPerf.snapshot())
+      }
     }, 200)
     return () => window.clearInterval(id)
-  }, [])
+  }, [showHud])
+
+  if (!showHud) return null
 
   return (
     <div
