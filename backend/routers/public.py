@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 import unicodedata
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query
@@ -16,6 +17,7 @@ from backend.models import Place, Setting
 from backend.routing import NoRouteError, compute_route
 from backend.schemas import (
     BuildingOut,
+    ExteriorVideoConfig,
     HealthOut,
     LevelOut,
     LevelOverview,
@@ -29,7 +31,7 @@ from backend.schemas import (
     RouteResponse,
     TilesInfo,
 )
-from pipeline.config import load_config
+from pipeline.config import REPO_ROOT, load_config
 
 router = APIRouter(prefix="/api", tags=["public"])
 
@@ -71,6 +73,7 @@ def _place_to_out(pl: Place, graph: GraphState) -> PlaceOut:
         y=pl.y,
         description=pl.description,
         node_id=graph.resolved_places.get(pl.id),
+        building_id=pl.building_id,
     )
 
 
@@ -102,6 +105,15 @@ def get_public_settings() -> dict[str, object]:
     with Session(get_engine()) as session:
         st = session.get(Setting, "start_node")
         return {"start_node": st.value if st else None, "viewer": cfg["viewer"]}
+
+
+@router.get("/exterior", response_model=Optional[ExteriorVideoConfig])
+def get_exterior_video() -> Optional[ExteriorVideoConfig]:
+    with Session(get_engine()) as session:
+        st = session.get(Setting, "exterior_video")
+        if not st or not st.value:
+            return None
+        return ExteriorVideoConfig.model_validate(st.value)
 
 
 @router.get("/levels", response_model=list[LevelOut])
@@ -200,6 +212,7 @@ def level_overview(level_id: str) -> LevelOverview:
             entrance_node_ids=_building_entrance_nodes(b.entrance_link_ids, graph),
             floors=list(b.floors),
             gallery=list(b.gallery),
+            color=b.color,
         )
         for b in graph.buildings.values()
         if b.level_id == level_id
@@ -227,6 +240,12 @@ def get_path(path_id: str) -> PathOut:
         for n in nodes
     ]
     moves_dict = {str(idx): mlist for idx, mlist in graph.moves.get(path_id, {}).items()}
+    tiers = list(p.qa.get("tiers", [])) if isinstance(p.qa, dict) and p.qa.get("tiers") else None
+    if tiers is None:
+        data_env = os.environ.get("CAMPUSTWIN_DATA_DIR")
+        data_dir = Path(data_env) if data_env else (REPO_ROOT / "data")
+        m_file = data_dir / "frames" / p.id / f"v{p.version}" / "0000_m.webp"
+        tiers = ["t", "m", "f"] if m_file.exists() else ["t", "f"]
 
     return PathOut(
         id=p.id,
@@ -240,6 +259,7 @@ def get_path(path_id: str) -> PathOut:
         spacing_m=p.spacing_m,
         node_count=len(nodes),
         frame_base=f"{base}/frames/{p.id}/v{p.version}/",
+        tiers=tiers,
         nodes=compact_nodes,
         twin_of=graph.twin_of.get(p.id),
         moves=moves_dict,
@@ -394,6 +414,7 @@ def list_buildings() -> list[BuildingOut]:
             entrance_node_ids=_building_entrance_nodes(b.entrance_link_ids, graph),
             floors=list(b.floors),
             gallery=list(b.gallery),
+            color=b.color,
         )
         for b in sorted(graph.buildings.values(), key=lambda x: x.name)
     ]

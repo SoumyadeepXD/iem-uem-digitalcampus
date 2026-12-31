@@ -83,6 +83,7 @@ class PathOut(BaseModel):
     spacing_m: float
     node_count: int
     frame_base: str
+    tiers: list[str] = Field(default_factory=lambda: ["t", "f"])
     nodes: list[list[float | int]]
     twin_of: Optional[str] = None
     moves: dict[str, list[MoveOut]] = Field(default_factory=dict)
@@ -201,6 +202,7 @@ class PlaceOut(BaseModel):
     y: float
     description: str = ""
     node_id: Optional[str] = None
+    building_id: Optional[str] = None
 
 
 class PlaceCreate(BaseModel):
@@ -232,6 +234,7 @@ class BuildingOut(BaseModel):
     entrance_node_ids: list[str] = Field(default_factory=list)
     floors: list[str] = Field(default_factory=list)
     gallery: list[str] = Field(default_factory=list)
+    color: Optional[str] = None
 
 
 class BuildingCreate(BaseModel):
@@ -241,6 +244,7 @@ class BuildingCreate(BaseModel):
     entrance_link_ids: list[str] = Field(default_factory=list)
     floors: list[str] = Field(default_factory=list)
     gallery: list[str] = Field(default_factory=list)
+    color: Optional[str] = None
 
 
 class BuildingUpdate(BaseModel):
@@ -249,6 +253,19 @@ class BuildingUpdate(BaseModel):
     entrance_link_ids: Optional[list[str]] = None
     floors: Optional[list[str]] = None
     gallery: Optional[list[str]] = None
+    color: Optional[str] = None
+
+
+class ExteriorChapter(BaseModel):
+    building_id: str
+    label: str
+    t_sec: float = Field(ge=0.0)
+
+
+class ExteriorVideoConfig(BaseModel):
+    url: str
+    poster: str = ""
+    chapters: list[ExteriorChapter] = Field(default_factory=list)
 
 
 class OverviewPath(BaseModel):
@@ -345,6 +362,7 @@ class NodesJson(BaseModel):
     spacing_m: float
     length_m: float
     source: Literal["clip", "fixture"]
+    tiers: list[str] = Field(default_factory=lambda: ["t", "f"])
     nodes: list[NodesJsonNode]
     qa: NodesJsonQA
 

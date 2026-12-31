@@ -81,6 +81,7 @@ class Place(SQLModel, table=True):
     x: float
     y: float
     description: str = ""
+    building_id: Optional[str] = None
 
 
 class Building(SQLModel, table=True):
@@ -91,6 +92,7 @@ class Building(SQLModel, table=True):
     entrance_link_ids: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     floors: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     gallery: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    color: Optional[str] = None
 
 
 class Job(SQLModel, table=True):

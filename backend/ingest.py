@@ -73,10 +73,25 @@ def ingest_path(
         path_rec.version = nj.version
         path_rec.spacing_m = nj.spacing_m
         path_rec.length_m = nj.length_m
-        path_rec.qa = nj.qa.model_dump()
+        qa_dict = nj.qa.model_dump()
+        qa_dict["tiers"] = list(nj.tiers)
+        path_rec.qa = qa_dict
         if path_rec.status != "published":
             path_rec.status = status
         session.add(path_rec)
+
+        # Populate Place.building_id from B1/B2/B3 prefix if unset
+        import re
+        from sqlmodel import select
+        from backend.models import Place
+
+        for pl in session.exec(select(Place).where(Place.path_id == path_id)).all():
+            if not pl.building_id:
+                m = re.match(r"^(B[123])\b", pl.name.strip(), re.IGNORECASE)
+                if m:
+                    pl.building_id = m.group(1).lower()
+                    session.add(pl)
+
         session.commit()
 
     return len(nj.nodes)

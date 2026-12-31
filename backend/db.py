@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from typing import Iterator
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, text
 from sqlmodel import Session, SQLModel, create_engine
 
 from pipeline.config import REPO_ROOT
@@ -30,6 +30,15 @@ def get_engine(db_path: str | Path | None = None) -> Engine:
 
 def init_db(engine: Engine) -> None:
     SQLModel.metadata.create_all(engine)
+    # Lightweight additive column migrations for existing SQLite DBs
+    with engine.begin() as conn:
+        for tbl, col, ddl in (
+            ("place", "building_id", "ALTER TABLE place ADD COLUMN building_id VARCHAR"),
+            ("building", "color", "ALTER TABLE building ADD COLUMN color VARCHAR"),
+        ):
+            cols = {row[1] for row in conn.execute(text(f"PRAGMA table_info({tbl})")).fetchall()}
+            if cols and col not in cols:
+                conn.execute(text(ddl))
 
 
 def get_session() -> Iterator[Session]:

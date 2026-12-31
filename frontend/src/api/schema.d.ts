@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exterior": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Exterior Video */
+        get: operations["get_exterior_video_api_exterior_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/levels": {
         parameters: {
             query?: never;
@@ -488,6 +505,23 @@ export interface paths {
         patch: operations["admin_update_building_api_admin_buildings__building_id__patch"];
         trace?: never;
     };
+    "/api/admin/exterior": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Admin Put Exterior */
+        put: operations["admin_put_exterior_api_admin_exterior_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/validate": {
         parameters: {
             query?: never;
@@ -573,6 +607,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{full_path}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve Spa */
+        get: operations["serve_spa__full_path__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -606,6 +657,8 @@ export interface components {
             floors?: string[];
             /** Gallery */
             gallery?: string[];
+            /** Color */
+            color?: string | null;
         };
         /** BuildingOut */
         BuildingOut: {
@@ -625,6 +678,8 @@ export interface components {
             floors?: string[];
             /** Gallery */
             gallery?: string[];
+            /** Color */
+            color?: string | null;
         };
         /** BuildingUpdate */
         BuildingUpdate: {
@@ -638,6 +693,8 @@ export interface components {
             floors?: string[] | null;
             /** Gallery */
             gallery?: string[] | null;
+            /** Color */
+            color?: string | null;
         };
         /** CalibrateRequest */
         CalibrateRequest: {
@@ -647,6 +704,27 @@ export interface components {
             p2: number[];
             /** Meters */
             meters: number;
+        };
+        /** ExteriorChapter */
+        ExteriorChapter: {
+            /** Building Id */
+            building_id: string;
+            /** Label */
+            label: string;
+            /** T Sec */
+            t_sec: number;
+        };
+        /** ExteriorVideoConfig */
+        ExteriorVideoConfig: {
+            /** Url */
+            url: string;
+            /**
+             * Poster
+             * @default
+             */
+            poster: string;
+            /** Chapters */
+            chapters?: components["schemas"]["ExteriorChapter"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -994,6 +1072,8 @@ export interface components {
             node_count: number;
             /** Frame Base */
             frame_base: string;
+            /** Tiers */
+            tiers?: string[];
             /** Nodes */
             nodes: (number)[][];
             /** Twin Of */
@@ -1099,6 +1179,8 @@ export interface components {
             description: string;
             /** Node Id */
             node_id?: string | null;
+            /** Building Id */
+            building_id?: string | null;
         };
         /** PlaceUpdate */
         PlaceUpdate: {
@@ -1260,6 +1342,26 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    get_exterior_video_api_exterior_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExteriorVideoConfig"] | null;
                 };
             };
         };
@@ -2393,6 +2495,41 @@ export interface operations {
             };
         };
     };
+    admin_put_exterior_api_admin_exterior_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExteriorVideoConfig"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExteriorVideoConfig"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     admin_validate_api_admin_validate_get: {
         parameters: {
             query?: never;
@@ -2532,6 +2669,37 @@ export interface operations {
             header?: never;
             path: {
                 file_path: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    serve_spa__full_path__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                full_path: string;
             };
             cookie?: never;
         };

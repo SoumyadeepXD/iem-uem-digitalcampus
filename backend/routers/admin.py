@@ -27,6 +27,7 @@ from backend.schemas import (
     BuildingOut,
     BuildingUpdate,
     CalibrateRequest,
+    ExteriorVideoConfig,
     JobOut,
     LevelCreate,
     LevelOut,
@@ -715,6 +716,11 @@ def admin_list_places() -> list[PlaceOut]:
     ]
 
 
+def _infer_building_id(name: str) -> Optional[str]:
+    m = re.match(r"^(B[123])\b", name.strip(), re.IGNORECASE)
+    return m.group(1).lower() if m else None
+
+
 @router.post("/places", response_model=PlaceOut)
 def admin_create_place(body: PlaceCreate) -> PlaceOut:
     with Session(get_engine()) as session:
@@ -737,6 +743,7 @@ def admin_create_place(body: PlaceCreate) -> PlaceOut:
             x=round(x, 2),
             y=round(y, 2),
             description=body.description,
+            building_id=_infer_building_id(body.name),
         )
         session.add(pl)
         session.commit()
@@ -754,6 +761,7 @@ def admin_create_place(body: PlaceCreate) -> PlaceOut:
         x=pl.x,
         y=pl.y,
         description=pl.description,
+        building_id=pl.building_id,
     )
 
 
@@ -817,6 +825,7 @@ def admin_list_buildings() -> list[BuildingOut]:
             entrance_link_ids=b.entrance_link_ids,
             floors=b.floors,
             gallery=b.gallery,
+            color=b.color,
         )
         for b in blds
     ]
@@ -834,6 +843,7 @@ def admin_create_building(body: BuildingCreate) -> BuildingOut:
             entrance_link_ids=body.entrance_link_ids,
             floors=body.floors,
             gallery=body.gallery,
+            color=body.color,
         )
         session.add(b)
         session.commit()
@@ -847,6 +857,7 @@ def admin_create_building(body: BuildingCreate) -> BuildingOut:
         entrance_link_ids=b.entrance_link_ids,
         floors=b.floors,
         gallery=b.gallery,
+        color=b.color,
     )
 
 
@@ -886,6 +897,19 @@ def admin_delete_building(building_id: str) -> dict[str, bool]:
 
 
 # --- Validate, Export Seed, Rebuild ---
+
+@router.put("/exterior", response_model=ExteriorVideoConfig)
+def admin_put_exterior(body: ExteriorVideoConfig) -> ExteriorVideoConfig:
+    with Session(get_engine()) as session:
+        st = session.get(Setting, "exterior_video")
+        if st is None:
+            st = Setting(key="exterior_video", value=body.model_dump())
+        else:
+            st.value = body.model_dump()
+        session.add(st)
+        session.commit()
+    return body
+
 
 @router.get("/validate", response_model=ValidationReport)
 def admin_validate() -> ValidationReport:
