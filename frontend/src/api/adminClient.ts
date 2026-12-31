@@ -87,6 +87,13 @@ export const adminApi = {
       { method: 'POST' },
     ),
   getJob: (id: string) => adminFetch<JobOut>(`/api/admin/jobs/${encodeURIComponent(id)}`),
+  listJobs: (kind?: string) =>
+    adminFetch<JobOut[]>(`/api/admin/jobs${kind ? `?kind=${encodeURIComponent(kind)}` : ''}`),
+  publishReadyOnLevel: (levelId: string) =>
+    adminFetch<{ published: string[]; count: number }>(
+      `/api/admin/levels/${encodeURIComponent(levelId)}/publish-ready`,
+      { method: 'POST' },
+    ),
 
   listLinks: () => adminFetch<LinkOut[]>('/api/admin/links'),
   proposeLinks: (levelId: string) =>

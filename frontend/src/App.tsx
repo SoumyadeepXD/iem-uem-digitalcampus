@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { AdminBuildingsPage } from './pages/admin/AdminBuildingsPage'
 import { AdminExteriorPage } from './pages/admin/AdminExteriorPage'
+import { AdminGeometryPage } from './pages/admin/AdminGeometryPage'
 import { AdminLayout } from './pages/admin/AdminLayout'
 import { AdminLevelsPage } from './pages/admin/AdminLevelsPage'
 import { AdminLinksPage } from './pages/admin/AdminLinksPage'
@@ -59,6 +60,7 @@ export default function App() {
           <Route index element={<Navigate to="/admin/levels" replace />} />
           <Route path="levels" element={<AdminLevelsPage />} />
           <Route path="scan" element={<AdminScanPage />} />
+          <Route path="geometry" element={<AdminGeometryPage />} />
           <Route path="paths/:pathId" element={<AdminPathEditorPage />} />
           <Route path="links" element={<AdminLinksPage />} />
           <Route path="places" element={<AdminPlacesPage />} />

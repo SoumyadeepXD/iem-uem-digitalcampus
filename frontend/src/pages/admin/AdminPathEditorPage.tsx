@@ -21,6 +21,16 @@ export function AdminPathEditorPage() {
   const [publicPath, setPublicPath] = useState<PathOut | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [videoDuration, setVideoDuration] = useState(0)
+  const [quickDoor, setQuickDoor] = useState<{
+    corridorId: string
+    sCorridor: number
+    xy: [number, number]
+  } | null>(null)
+
+  const isRoomPath = useMemo(() => {
+    const m = (pathId ?? '').match(/_path(\d{2})(?:_rev)?$/)
+    return m ? Number.parseInt(m[1], 10) >= 21 : false
+  }, [pathId])
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const shiftHeldRef = useRef(false)
@@ -75,28 +85,102 @@ export function AdminPathEditorPage() {
     void load()
   }, [pathId])
 
-  const handlePlanClick = useCallback((px0: number, py0: number) => {
-    let px = px0
-    let py = py0
-    for (const ov of otherVerticesRef.current) {
-      if (Math.hypot(ov[0] - px, ov[1] - py) <= 10) {
-        px = ov[0]
-        py = ov[1]
-        break
+  const handlePlanClick = useCallback(
+    async (px0: number, py0: number) => {
+      if (isRoomPath && level) {
+        if (!quickDoor) {
+          if (!level.m_per_px) {
+            setMsg('Calibrate level m_per_px first before room quick-draw')
+            return
+          }
+          // Snap Click 1 (door) to nearest corridor polyline (NN < 21) within 2 m
+          let best: { corridorId: string; sM: number; xy: [number, number]; distPx: number } | null = null
+          for (const op of allPaths) {
+            if (op.level_id !== level.id || op.polyline.length < 2) continue
+            const m = op.id.match(/_path(\d{2})(?:_rev)?$/)
+            if (m && Number.parseInt(m[1], 10) >= 21) continue
+            let accM = 0
+            for (let i = 1; i < op.polyline.length; i++) {
+              const ax = op.polyline[i - 1][0]
+              const ay = op.polyline[i - 1][1]
+              const bx = op.polyline[i][0]
+              const by = op.polyline[i][1]
+              const dx = bx - ax
+              const dy = by - ay
+              const len2 = dx * dx + dy * dy
+              const t = len2 > 0 ? Math.max(0, Math.min(1, ((px0 - ax) * dx + (py0 - ay) * dy) / len2)) : 0
+              const sx = ax + t * dx
+              const sy = ay + t * dy
+              const distPx = Math.hypot(px0 - sx, py0 - sy)
+              const segM = Math.hypot(dx, dy) * level.m_per_px
+              const sM = accM + t * segM
+              if (!best || distPx < best.distPx) {
+                best = {
+                  corridorId: op.id,
+                  sM: Math.round(sM * 100) / 100,
+                  xy: [Math.round(sx * 10) / 10, Math.round(sy * 10) / 10],
+                  distPx,
+                }
+              }
+              accM += segM
+            }
+          }
+          if (!best || best.distPx * level.m_per_px > 2.0) {
+            setMsg('Warning: no corridor within 2 m of clicked door point')
+            return
+          }
+          setQuickDoor({ corridorId: best.corridorId, sCorridor: best.sM, xy: best.xy })
+          setPoly([best.xy])
+          setMsg(`Door snapped to ${best.corridorId} @ ${best.sM.toFixed(1)} m — now click room point`)
+          return
+        }
+
+        // Click 2: room point -> 2-vertex polyline, save & create confirmed junction link
+        const roomXY: [number, number] = [Math.round(px0 * 10) / 10, Math.round(py0 * 10) / 10]
+        const nextPoly: [number, number][] = [quickDoor.xy, roomXY]
+        setPoly(nextPoly)
+        setAnchors([])
+        setQuickDoor(null)
+        if (path) {
+          await adminApi.updatePath(path.id, { polyline: nextPoly, anchors: [] })
+          await adminApi.createLink({
+            kind: 'junction',
+            path_a: quickDoor.corridorId,
+            s_a: quickDoor.sCorridor,
+            path_b: path.id,
+            s_b: 0.0,
+            status: 'confirmed',
+            label: path.label_end || path.id,
+          })
+          setMsg(`Room saved (${nextPoly.length} pts), junction linked to ${quickDoor.corridorId}, reprocess queued`)
+          await load()
+        }
+        return
       }
-    }
-    setPoly((prev) => {
-      if (shiftHeldRef.current && prev.length > 0) {
-        const last = prev[prev.length - 1]
-        if (Math.abs(px - last[0]) >= Math.abs(py - last[1])) {
-          py = last[1]
-        } else {
-          px = last[0]
+
+      let px = px0
+      let py = py0
+      for (const ov of otherVerticesRef.current) {
+        if (Math.hypot(ov[0] - px, ov[1] - py) <= 10) {
+          px = ov[0]
+          py = ov[1]
+          break
         }
       }
-      return [...prev, [Math.round(px * 10) / 10, Math.round(py * 10) / 10]]
-    })
-  }, [])
+      setPoly((prev) => {
+        if (shiftHeldRef.current && prev.length > 0) {
+          const last = prev[prev.length - 1]
+          if (Math.abs(px - last[0]) >= Math.abs(py - last[1])) {
+            py = last[1]
+          } else {
+            px = last[0]
+          }
+        }
+        return [...prev, [Math.round(px * 10) / 10, Math.round(py * 10) / 10]]
+      })
+    },
+    [isRoomPath, level, quickDoor, allPaths, path, pathId],
+  )
 
   const handleCustomLayer = useCallback(
     ({ layer, level: lvl }: CustomLayerContext) => {
@@ -253,7 +337,9 @@ export function AdminPathEditorPage() {
         {/* Polyline editor */}
         <div className="space-y-2">
           <div className="text-xs text-neutral-400">
-            Click plan to add vertex (hold Shift = orthogonal snap; snaps to nearby vertices ≤ 10 px). Drag markers to adjust.
+            {isRoomPath
+              ? 'Room quick-draw (2 clicks): Click 1 = door on corridor (<= 2 m), Click 2 = room point.'
+              : 'Click plan to add vertex (hold Shift = orthogonal snap; snaps to nearby vertices <= 10 px). Drag markers to adjust.'}
           </div>
           {level?.plan_url ? (
             <div className="h-[400px] rounded-xl overflow-hidden border border-white/10">

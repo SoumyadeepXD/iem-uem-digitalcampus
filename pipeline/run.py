@@ -112,7 +112,7 @@ def process_clip(
     clip_path: str | Path,
     spacing_override: Optional[float] = None,
     reprocess: bool = False,
-    from_step: Literal["analyze", "select"] = "analyze",
+    from_step: Literal["analyze", "distance", "select"] = "analyze",
     engine: Engine | None = None,
     data_dir: Path | None = None,
     cfg: dict[str, Any] | None = None,
@@ -151,7 +151,7 @@ def process_clip(
         frames_dir = data_dir / "frames" / parsed.path_id / f"v{cur_version}"
         analysis_file = data_dir / "work" / parsed.path_id / "analysis.json"
 
-        if from_step == "select" and analysis_file.exists():
+        if from_step in ("select", "distance") and analysis_file.exists():
             analysis = json.loads(analysis_file.read_text(encoding="utf-8"))
         else:
             analysis = analyze_clip(
@@ -256,7 +256,7 @@ def process_clip(
 
 def run_all_paths(
     reprocess: bool = False,
-    from_step: Literal["analyze", "select"] = "analyze",
+    from_step: Literal["analyze", "distance", "select"] = "analyze",
     spacing_override: Optional[float] = None,
     raw_dir: Path | None = None,
     data_dir: Path | None = None,
@@ -305,7 +305,7 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Process all paths in DB with video_file")
     parser.add_argument("--spacing", type=float, default=None, help="Override spacing_m")
     parser.add_argument("--reprocess", action="store_true", help="Force re-export and bump version")
-    parser.add_argument("--from", dest="from_step", choices=["analyze", "select"], default="analyze")
+    parser.add_argument("--from", dest="from_step", choices=["analyze", "distance", "select"], default="analyze")
     args = parser.parse_args()
 
     if args.all:

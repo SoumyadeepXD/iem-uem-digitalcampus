@@ -86,6 +86,15 @@ def validate_campus(
             lift_or_stairs_paths.add(lnk.path_b)
 
     for p in paths:
+        if bool((p.params or {}).get("needs_geometry")) or len(p.polyline) < 2:
+            issues.append(
+                ValidationIssue(
+                    kind="needs_geometry",
+                    entity_id=p.id,
+                    message=f"Path '{p.id}' needs geometry",
+                    editor_path=f"/admin/paths/{p.id}",
+                )
+            )
         is_linked = p.id in linked_paths or (p.reverse_of in linked_paths if p.reverse_of else False)
         if not is_linked:
             issues.append(

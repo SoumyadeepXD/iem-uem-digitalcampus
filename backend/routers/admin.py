@@ -230,11 +230,25 @@ async def admin_upload_plan(level_id: str, file: UploadFile = File(...)) -> dict
         lvl.plan_file = plan_rel
         lvl.plan_w = w
         lvl.plan_h = h
+        lvl.m_per_px = None
         if max(w, h) <= 4096:
             lvl.tiles_max_zoom = None
         session.add(lvl)
+
+        level_paths = list(session.exec(select(PathRecord).where(PathRecord.level_id == level_id)).all())
+        for lp in level_paths:
+            lp.status = "draft"
+            lp.polyline = []
+            lp.length_m = 0.0
+            params = dict(lp.params or {})
+            params["needs_geometry"] = True
+            lp.params = params
+            session.add(lp)
+
         session.commit()
         session.refresh(lvl)
+
+    rebuild_graph(engine=engine)
 
     job_id: Optional[str] = None
     if max(w, h) > 4096:
@@ -446,35 +460,25 @@ def admin_list_paths(include_draft: int = Query(1)) -> list[PathAdminOut]:
     return [_path_to_admin_out(p) for p in paths]
 
 
-@router.patch("/paths/{path_id}", response_model=PathAdminOut)
-def admin_update_path(path_id: str, body: PathUpdate) -> PathAdminOut:
-    with Session(get_engine()) as session:
-        p = session.get(PathRecord, path_id)
-        if p is None:
-            raise HTTPException(status_code=404, detail="path not found")
-        lvl = session.get(Level, p.level_id)
-
-        updates = body.model_dump(exclude_unset=True)
-        if "anchors" in updates and updates["anchors"] is not None:
-            updates["anchors"] = [
-                a.model_dump() if hasattr(a, "model_dump") else a for a in updates["anchors"]
-            ]
-        for field, val in updates.items():
-            setattr(p, field, val)
-
-        if len(p.polyline) >= 2 and lvl and lvl.m_per_px:
-            p.length_m = round(total_len(p.polyline, lvl.m_per_px), 4)
-
-        session.add(p)
-        session.commit()
-        session.refresh(p)
-
-    rebuild_graph(engine=get_engine())
-    return _path_to_admin_out(p)
+def _job_to_out(j: Job) -> JobOut:
+    return JobOut(
+        id=j.id,
+        kind=j.kind,
+        target=j.target,
+        status=j.status,  # type: ignore[arg-type]
+        progress=j.progress,
+        message=j.message,
+        log="\n".join(j.log.splitlines()[-40:]),
+        started=j.started,
+        finished=j.finished,
+    )
 
 
-@router.post("/paths/{path_id}/process", response_model=JobOut)
-def admin_process_path(path_id: str, reprocess: bool = Query(True)) -> JobOut:
+def _enqueue_process_job(
+    path_id: str,
+    reprocess: bool = True,
+    from_step: Literal["analyze", "distance", "select"] = "analyze",
+) -> JobOut:
     engine = get_engine()
     raw_root = _raw_dir()
     data_dir = _data_dir()
@@ -489,6 +493,17 @@ def admin_process_path(path_id: str, reprocess: bool = Query(True)) -> JobOut:
         if not clip_abs.exists():
             raise HTTPException(status_code=404, detail=f"video file not found: {p.video_file}")
 
+        # Never run two jobs for the same path at once
+        active = session.exec(
+            select(Job).where(
+                Job.kind == "process_path",
+                Job.target == path_id,
+                Job.status.in_(["queued", "running"]),  # type: ignore[attr-defined]
+            )
+        ).first()
+        if active is not None:
+            return _job_to_out(active)
+
         job_id = f"proc_{uuid.uuid4().hex[:8]}"
         job = Job(
             id=job_id,
@@ -496,7 +511,7 @@ def admin_process_path(path_id: str, reprocess: bool = Query(True)) -> JobOut:
             target=path_id,
             status="queued",
             progress=0.0,
-            message="Queued processing",
+            message=f"Queued ({from_step})",
             log="",
             started=_now_iso(),
         )
@@ -527,6 +542,7 @@ def admin_process_path(path_id: str, reprocess: bool = Query(True)) -> JobOut:
             res = process_clip(
                 clip_abs,
                 reprocess=reprocess,
+                from_step=from_step,
                 engine=eng,
                 data_dir=data_dir,
                 on_progress=_prog,
@@ -552,17 +568,107 @@ def admin_process_path(path_id: str, reprocess: bool = Query(True)) -> JobOut:
                     s.commit()
 
     threading.Thread(target=_run_proc, daemon=True).start()
-    return JobOut(
-        id=job.id,
-        kind=job.kind,
-        target=job.target,
-        status=job.status,  # type: ignore[arg-type]
-        progress=job.progress,
-        message=job.message,
-        log=job.log,
-        started=job.started,
-        finished=job.finished,
-    )
+    return _job_to_out(job)
+
+
+@router.patch("/paths/{path_id}", response_model=PathAdminOut)
+def admin_update_path(path_id: str, body: PathUpdate) -> PathAdminOut:
+    should_reprocess = False
+    with Session(get_engine()) as session:
+        p = session.get(PathRecord, path_id)
+        if p is None:
+            raise HTTPException(status_code=404, detail="path not found")
+        lvl = session.get(Level, p.level_id)
+
+        updates = body.model_dump(exclude_unset=True)
+        if "anchors" in updates and updates["anchors"] is not None:
+            updates["anchors"] = [
+                a.model_dump() if hasattr(a, "model_dump") else a for a in updates["anchors"]
+            ]
+
+        geom_changed = "polyline" in updates or "anchors" in updates
+
+        if "polyline" in updates and updates["polyline"] is not None:
+            params = dict(p.params or {})
+            if len(updates["polyline"]) >= 2:
+                params["needs_geometry"] = False
+                params["polyline_source"] = "hand_drawn"
+            else:
+                params["needs_geometry"] = True
+            p.params = params
+
+        if updates.get("status") == "published":
+            if lvl is None or lvl.m_per_px is None or lvl.m_per_px <= 0:
+                raise HTTPException(status_code=400, detail="level m_per_px must be calibrated before publishing")
+            poly_candidate = updates.get("polyline", p.polyline)
+            params_now = dict(p.params or {})
+            if len(poly_candidate) < 2 or bool(params_now.get("needs_geometry")) or params_now.get("polyline_source") == "auto_generated":
+                raise HTTPException(status_code=400, detail="path polyline must be hand-drawn before publishing")
+
+        for field, val in updates.items():
+            setattr(p, field, val)
+
+        if len(p.polyline) >= 2 and lvl and lvl.m_per_px:
+            p.length_m = round(total_len(p.polyline, lvl.m_per_px), 4)
+
+        if geom_changed and p.video_file and len(p.polyline) >= 2 and lvl and lvl.m_per_px:
+            if (_raw_dir() / p.video_file).exists():
+                should_reprocess = True
+
+        session.add(p)
+        session.commit()
+        session.refresh(p)
+
+    rebuild_graph(engine=get_engine())
+    if should_reprocess:
+        _enqueue_process_job(path_id, reprocess=True, from_step="distance")
+    return _path_to_admin_out(p)
+
+
+@router.post("/levels/{level_id}/publish-ready")
+def admin_publish_ready_on_level(level_id: str) -> dict[str, Any]:
+    engine = get_engine()
+    published: list[str] = []
+    with Session(engine) as session:
+        lvl = session.get(Level, level_id)
+        if lvl is None:
+            raise HTTPException(status_code=404, detail="level not found")
+        if lvl.m_per_px is None or lvl.m_per_px <= 0:
+            raise HTTPException(status_code=400, detail="level m_per_px must be calibrated before publishing")
+        paths = list(session.exec(select(PathRecord).where(PathRecord.level_id == level_id)).all())
+        for p in paths:
+            params = dict(p.params or {})
+            if (
+                len(p.polyline) >= 2
+                and not bool(params.get("needs_geometry"))
+                and params.get("polyline_source") != "auto_generated"
+            ):
+                p.status = "published"
+                session.add(p)
+                published.append(p.id)
+        session.commit()
+
+    rebuild_graph(engine=engine)
+    return {"published": published, "count": len(published)}
+
+
+@router.post("/paths/{path_id}/process", response_model=JobOut)
+def admin_process_path(
+    path_id: str,
+    reprocess: bool = Query(True),
+    from_step: Literal["analyze", "distance", "select"] = Query("analyze"),
+) -> JobOut:
+    return _enqueue_process_job(path_id, reprocess=reprocess, from_step=from_step)
+
+
+@router.get("/jobs", response_model=list[JobOut])
+def admin_list_jobs(kind: Optional[str] = Query(None), limit: int = Query(50)) -> list[JobOut]:
+    with Session(get_engine()) as session:
+        stmt = select(Job)
+        if kind:
+            stmt = stmt.where(Job.kind == kind)
+        jobs = session.exec(stmt.order_by(Job.started.desc()).limit(limit)).all()  # type: ignore[attr-defined]
+        return [_job_to_out(j) for j in jobs]
 
 
 @router.get("/jobs/{job_id}", response_model=JobOut)

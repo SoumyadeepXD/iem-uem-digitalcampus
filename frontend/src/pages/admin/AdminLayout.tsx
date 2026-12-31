@@ -82,6 +82,9 @@ export function AdminLayout() {
             <NavLink to="/admin/scan" className={navClass}>
               Scan & Paths
             </NavLink>
+            <NavLink to="/admin/geometry" className={navClass}>
+              Geometry queue
+            </NavLink>
             <NavLink to="/admin/links" className={navClass}>
               Links
             </NavLink>
