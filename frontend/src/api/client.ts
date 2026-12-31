@@ -24,6 +24,7 @@ export interface ViewerConfig {
   full_res_cache_count: number
   thumb_window_nodes: number
   crossfade_ms: number
+  blend_zoom: number
   hud_hz: number
   url_sync_ms: number
   nearest_place_m: number
@@ -44,6 +45,7 @@ export const DEFAULT_VIEWER_CONFIG: ViewerConfig = {
   full_res_cache_count: 4,
   thumb_window_nodes: 40,
   crossfade_ms: 150,
+  blend_zoom: 0.08,
   hud_hz: 10,
   url_sync_ms: 1000,
   nearest_place_m: 10,

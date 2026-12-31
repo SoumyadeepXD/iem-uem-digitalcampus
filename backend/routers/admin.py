@@ -56,7 +56,7 @@ Image.MAX_IMAGE_PIXELS = None
 
 
 def _data_dir() -> Path:
-    env = os.environ.get("CAMPUSTWIN_DATA_DIR")
+    env = os.environ.get("CAMPUS_DATA_DIR") or os.environ.get("CAMPUSTWIN_DATA_DIR")
     return Path(env) if env else (REPO_ROOT / "data")
 
 
@@ -624,6 +624,78 @@ def admin_propose_links(level: str = Query(...)) -> dict[str, Any]:
             for l in res.created
         ],
         "warnings": res.warnings,
+    }
+
+
+@router.post("/links/propose-lifts")
+def admin_propose_lift_links() -> dict[str, Any]:
+    pairs = [
+        ("block23_g", "block23_f1", "Floor 1"),
+        ("block23_f1", "block23_f2", "Floor 2"),
+        ("block23_f2", "block23_f3", "Floor 3"),
+        ("block23_f3", "block23_f4", "Floor 4"),
+        ("block23_f4", "block3_f5", "Floor 5 (Block 3)"),
+        ("block3_f5", "block3_f6", "Floor 6 (Block 3)"),
+    ]
+    created: list[Link] = []
+    warnings: list[str] = []
+    with Session(get_engine()) as session:
+        paths_by_id = {p.id: p for p in session.exec(select(PathRecord)).all()}
+        existing_links = list(session.exec(select(Link)).all())
+
+        def lobby_path(lvl_id: str) -> str | None:
+            for nn in ("01", "11"):
+                pid = f"{lvl_id}_path{nn}"
+                if pid in paths_by_id:
+                    return pid
+            return None
+
+        for lvl_a, lvl_b, label_b in pairs:
+            pa = lobby_path(lvl_a)
+            pb = lobby_path(lvl_b)
+            if not pa or not pb:
+                warnings.append(f"Missing lobby path for {lvl_a} <-> {lvl_b}")
+                continue
+            already = any(
+                lnk.kind == "lift"
+                and {lnk.path_a, lnk.path_b} == {pa, pb}
+                for lnk in existing_links
+            )
+            if already:
+                continue
+            lnk = Link(
+                id=f"lift_{pa}_{pb}",
+                kind="lift",
+                path_a=pa,
+                s_a=0.0,
+                path_b=pb,
+                s_b=0.0,
+                status="proposed",
+                label=f"Lift to {label_b}",
+            )
+            session.add(lnk)
+            existing_links.append(lnk)
+            created.append(lnk)
+        session.commit()
+        for l in created:
+            session.refresh(l)
+
+    rebuild_graph(engine=get_engine())
+    return {
+        "created": [
+            LinkOut(
+                id=l.id,
+                kind=l.kind,  # type: ignore[arg-type]
+                path_a=l.path_a,
+                s_a=l.s_a,
+                path_b=l.path_b,
+                s_b=l.s_b,
+                status=l.status,  # type: ignore[arg-type]
+                label=l.label,
+            ).model_dump()
+            for l in created
+        ],
+        "warnings": warnings,
     }
 
 

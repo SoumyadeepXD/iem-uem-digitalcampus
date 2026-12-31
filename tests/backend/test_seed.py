@@ -11,10 +11,11 @@ from pipeline.config import REPO_ROOT
 def test_seed_is_idempotent(tmp_path: Path):
     db_path = tmp_path / "test_campus.db"
     engine = get_engine(db_path)
-    seed_file = REPO_ROOT / "data" / "seed" / "campus_seed.json"
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    seed_file = fixtures_dir / "seed" / "campus_seed.json"
 
-    c1 = seed_database(seed_file, engine=engine)
-    c2 = seed_database(seed_file, engine=engine)
+    c1 = seed_database(seed_file, engine=engine, data_dir=fixtures_dir)
+    c2 = seed_database(seed_file, engine=engine, data_dir=fixtures_dir)
 
     assert c1 == c2
     assert c1["levels"] == 4
@@ -22,7 +23,7 @@ def test_seed_is_idempotent(tmp_path: Path):
     assert c1["links"] == 8
     assert c1["places"] == 5
     assert c1["buildings"] == 2
-    assert c1["nodes"] > 1000
+    assert c1["nodes"] > 500
 
     with Session(engine) as s:
         assert len(s.exec(select(Level)).all()) == 4

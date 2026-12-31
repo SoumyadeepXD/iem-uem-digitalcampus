@@ -13,7 +13,8 @@ from pipeline.config import REPO_ROOT
 def fixture_graph(tmp_path: Path):
     db_path = tmp_path / "route_test.db"
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
     return rebuild_graph(engine=engine)
 
 
@@ -74,7 +75,7 @@ def test_route_uses_twin_instead_of_reverse_walk(fixture_graph):
     # Traveling east-to-west on outdoor_na_path01 uses outdoor_na_path01_rev (step == 1), never step == -1
     route = compute_route(
         fixture_graph,
-        "outdoor_na_path01:0200",
+        "outdoor_na_path01:0150",
         "outdoor_na_path01:0050",
     )
     assert all(s.step == 1 for s in route.segments)

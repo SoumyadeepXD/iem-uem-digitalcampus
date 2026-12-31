@@ -44,7 +44,8 @@ def test_path_tiers_and_exterior_api(tmp_path: Path, monkeypatch):
     monkeypatch.setenv("CAMPUSTWIN_DB", str(db_path))
     monkeypatch.setenv("ADMIN_TOKEN", "exttoken")
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
     rebuild_graph(engine=engine)
 
     with TestClient(app) as c:

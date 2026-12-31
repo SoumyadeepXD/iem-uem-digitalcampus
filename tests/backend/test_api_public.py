@@ -17,9 +17,11 @@ from pipeline.config import REPO_ROOT
 @pytest.fixture
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     db_path = tmp_path / "api_test.db"
-    monkeypatch.setenv("CAMPUSTWIN_DB", str(db_path))
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    monkeypatch.setenv("CAMPUS_DB", str(db_path))
+    monkeypatch.setenv("CAMPUS_DATA_DIR", str(fixtures_dir))
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
     rebuild_graph(engine=engine)
     with TestClient(app) as c:
         yield c
@@ -83,9 +85,11 @@ def test_node_nearest_building_route_and_media_headers(client: TestClient):
 
 def test_places_ranking_prefix_beats_substring_and_alias(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     db_path = tmp_path / "places_rank.db"
-    monkeypatch.setenv("CAMPUSTWIN_DB", str(db_path))
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    monkeypatch.setenv("CAMPUS_DB", str(db_path))
+    monkeypatch.setenv("CAMPUS_DATA_DIR", str(fixtures_dir))
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
 
     with Session(engine) as s:
         s.add(

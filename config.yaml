@@ -48,6 +48,7 @@ viewer:
   full_res_cache_count: 4
   thumb_window_nodes: 40
   crossfade_ms: 150             # discrete moves only, never during continuous walking
+  blend_zoom: 0.08
   hud_hz: 10
   url_sync_ms: 1000
   nearest_place_m: 10

@@ -160,6 +160,7 @@ def process_clip(
                 cfg=cfg,
                 data_dir=data_dir,
                 force=False,
+                allow_low_res=int(parsed.num) >= int(cfg.get("selection", {}).get("room_path_min_nn", 21)),
                 on_progress=(lambda f, m: on_progress(0.4 * f, m)) if on_progress else None,
             )
 

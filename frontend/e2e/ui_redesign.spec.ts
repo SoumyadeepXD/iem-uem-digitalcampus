@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const SHOT_DIR = '/tmp/phase12_screenshots'
+const SHOT_DIR = path.resolve(process.cwd(), '../docs/screenshots')
 fs.mkdirSync(SHOT_DIR, { recursive: true })
 
 test.describe('Phase 12 UI redesign & accessibility', () => {
-  test('screenshots across viewports and axe-core checks', async ({ page }) => {
+  test('screenshots across 390x844, 844x390, 1440x900 and axe-core checks', async ({ page }) => {
     const viewports = [
       { name: '390x844', width: 390, height: 844 },
       { name: '844x390', width: 844, height: 390 },
@@ -16,56 +16,91 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
 
     for (const vp of viewports) {
       await page.setViewportSize({ width: vp.width, height: vp.height })
+
+      // 1. Home map
       await page.goto('/')
       await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
       await page.waitForTimeout(250)
-      await page.screenshot({ path: path.join(SHOT_DIR, `home_${vp.name}.png`) })
+      await page.screenshot({ path: path.join(SHOT_DIR, `home_map_${vp.name}.png`) })
 
       if (vp.name === '1440x900') {
-        const homeAxe = await new AxeBuilder({ page })
-          .exclude('.leaflet-container')
-          .analyze()
-        const serious = homeAxe.violations.filter(
-          (v) => v.impact === 'serious' || v.impact === 'critical',
-        )
-        expect(serious).toEqual([])
+        const homeAxe = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze()
+        expect(
+          homeAxe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+        ).toEqual([])
       }
 
-      // Open viewer
-      await page.getByRole('button', { name: 'Start walking' }).click()
+      // 2. Building sheet (click first building polygon center on map)
+      const buildings = await page.request.get('/api/buildings').then((r) => r.json())
+      if (buildings.length > 0) {
+        const pt = await page.evaluate(async (bId: string) => {
+          const el = document.querySelector('[data-testid="home-plan-map"] .leaflet-container') as any
+          if (!el?.__leafletMap) return null
+          const b = await fetch(`/api/buildings/${bId}`).then((r) => r.json())
+          if (!b.polygon?.length) return null
+          const cx = b.polygon.reduce((s: number, p: number[]) => s + p[0], 0) / b.polygon.length
+          const cy = b.polygon.reduce((s: number, p: number[]) => s + p[1], 0) / b.polygon.length
+          const cp = el.__leafletMap.latLngToContainerPoint([-cy, cx])
+          const rect = el.getBoundingClientRect()
+          return { x: rect.left + cp.x, y: rect.top + cp.y }
+        }, buildings[0].id)
+        if (pt) {
+          await page.mouse.click(pt.x, pt.y)
+          await page.waitForSelector('[data-testid="building-sheet"]', { timeout: 3000 }).catch(() => {})
+        }
+        await page.screenshot({ path: path.join(SHOT_DIR, `building_sheet_${vp.name}.png`) })
+      }
+
+      // 3. Viewer + lift chips (block23_f4_path11:0000 has lift/stairs chips)
+      await page.goto('/v/block23_f4_path11:0000')
       await page.waitForSelector('[data-testid="floor-plate"]')
       await page.waitForTimeout(300)
-      await page.screenshot({ path: path.join(SHOT_DIR, `viewer_${vp.name}.png`) })
+      await page.screenshot({ path: path.join(SHOT_DIR, `viewer_lift_chips_${vp.name}.png`) })
+
+      // 4. Junction with door signs (block23_g_path01:0000 or path01 junction)
+      await page.goto('/v/block23_g_path01:0000')
+      await page.waitForSelector('[data-testid="floor-plate"]')
+      await page.waitForTimeout(300)
+      await page.screenshot({ path: path.join(SHOT_DIR, `viewer_junction_${vp.name}.png`) })
 
       if (vp.name === '1440x900') {
-        const viewerAxe = await new AxeBuilder({ page })
-          .exclude('.leaflet-container')
-          .analyze()
-        const serious = viewerAxe.violations.filter(
-          (v) => v.impact === 'serious' || v.impact === 'critical',
-        )
-        expect(serious).toEqual([])
+        const viewerAxe = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze()
+        expect(
+          viewerAxe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+        ).toEqual([])
+      }
 
-        // Help overlay
-        await page.getByTestId('viewer-help-btn').click()
-        await page.waitForSelector('[data-testid="help-overlay"]')
-        await page.screenshot({ path: path.join(SHOT_DIR, `help_${vp.name}.png`) })
-        const helpAxe = await new AxeBuilder({ page })
-          .exclude('.leaflet-container')
-          .analyze()
+      // 5. Help overlay
+      await page.getByTestId('viewer-help-btn').click()
+      await page.waitForSelector('[data-testid="help-overlay"]')
+      await page.screenshot({ path: path.join(SHOT_DIR, `help_overlay_${vp.name}.png`) })
+      if (vp.name === '1440x900') {
+        const helpAxe = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze()
         expect(
           helpAxe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
         ).toEqual([])
-        await page.keyboard.press('Escape')
-
-        // Search empty state
-        await page.getByTestId('viewer-search-btn').click()
-        await page.waitForSelector('[data-testid="search-sheet"]')
-        await page.locator('[data-testid="search-bar"] input').fill('zzzzzz_nonexistent')
-        await page.waitForSelector('[data-testid="search-empty"]')
-        await page.screenshot({ path: path.join(SHOT_DIR, `search_empty_${vp.name}.png`) })
-        await page.keyboard.press('Escape')
       }
+      await page.keyboard.press('Escape')
+
+      // 6. Search empty state
+      await page.getByTestId('viewer-search-btn').click()
+      await page.waitForSelector('[data-testid="search-sheet"]')
+      await page.locator('[data-testid="search-bar"] input').fill('zzzzzz_nonexistent')
+      await page.waitForSelector('[data-testid="search-empty"]')
+      await page.screenshot({ path: path.join(SHOT_DIR, `search_empty_${vp.name}.png`) })
+      await page.keyboard.press('Escape')
+
+      // 7. Place sheet & Directions sheet
+      await page.getByTestId('viewer-search-btn').click()
+      await page.locator('[data-testid="search-bar"] input').fill('BLOCK23')
+      await page.waitForSelector('[data-testid="search-results"] button')
+      await page.locator('[data-testid="search-results"] button').first().click()
+      await page.waitForSelector('[data-testid="place-sheet"]')
+      await page.screenshot({ path: path.join(SHOT_DIR, `place_sheet_${vp.name}.png`) })
+
+      await page.getByRole('button', { name: 'Directions' }).click()
+      await page.waitForSelector('[data-testid="route-sheet"]')
+      await page.screenshot({ path: path.join(SHOT_DIR, `directions_sheet_${vp.name}.png`) })
     }
   })
 
@@ -92,28 +127,21 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
     await page.waitForSelector('[data-testid="search-results"] button')
     await page.keyboard.press('Enter')
     await page.waitForSelector('[data-testid="place-sheet"]')
-    await page.screenshot({ path: path.join(SHOT_DIR, 'place_sheet_1440x900.png') })
 
-    const placeAxe = await new AxeBuilder({ page })
-      .exclude('.leaflet-container')
-      .analyze()
+    const placeAxe = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze()
     expect(
       placeAxe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
     ).toEqual([])
 
     await page.getByRole('button', { name: 'Directions' }).click()
     await page.waitForSelector('[data-testid="route-sheet"]')
-    await page.screenshot({ path: path.join(SHOT_DIR, 'directions_sheet_1440x900.png') })
 
-    const routeAxe = await new AxeBuilder({ page })
-      .exclude('.leaflet-container')
-      .analyze()
+    const routeAxe = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze()
     expect(
       routeAxe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
     ).toEqual([])
 
     await page.getByRole('button', { name: 'Start walkthrough' }).click()
     await page.waitForSelector('[data-testid="route-banner"]')
-    await page.screenshot({ path: path.join(SHOT_DIR, 'autowalk_banner_1440x900.png') })
   })
 })

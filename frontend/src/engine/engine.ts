@@ -8,6 +8,7 @@ import {
 import { getMoves, type ComputedMove } from '../lib/moves'
 import { formatNodeId, parseNodeId } from '../store/useViewerStore'
 import { BitmapLRUCache, type DecodedFrame, type FrameTier } from './cache'
+import { blendParams } from './blend'
 import { globalPerf } from './perf'
 import { CanvasRenderer } from './renderer'
 import {
@@ -194,6 +195,16 @@ export class WalkthroughEngine {
     if (parsed.idx >= path.node_count) throw new Error(`Node ${nodeId} not found`)
 
     const dir = dirOverride ?? (this.walker.state.pathId === path.id ? this.walker.state.dir : 1)
+    const targetNodeId = formatNodeId(path.id, parsed.idx)
+    if (discrete) {
+      const warm = Boolean(
+        this.cache.get(`${targetNodeId}:f`) ||
+          this.cache.get(`${targetNodeId}:m`) ||
+          this.cache.get(`${targetNodeId}:t`),
+      )
+      globalPerf.markTapStart(warm)
+    }
+    globalPerf.setNominalFramesPerSec(this.cfg.walk_speed_mps / Math.max(0.1, path.spacing_m))
     this.walker.setPath(path, parsed.idx, dir)
     this.renderer.resetZoomPan()
     this.pendingDiscreteFade = discrete
@@ -214,6 +225,14 @@ export class WalkthroughEngine {
     const prevIdx = this.walker.state.targetIdx
     const nextIdx = this.walker.step(path, dir)
     if (nextIdx === prevIdx) return
+
+    const nextNodeId = formatNodeId(path.id, nextIdx)
+    const warm = Boolean(
+      this.cache.get(`${nextNodeId}:f`) ||
+        this.cache.get(`${nextNodeId}:m`) ||
+        this.cache.get(`${nextNodeId}:t`),
+    )
+    globalPerf.markTapStart(warm)
 
     this.renderer.resetZoomPan()
     this.pendingDiscreteFade = true
@@ -324,6 +343,7 @@ export class WalkthroughEngine {
     if (this.rafId !== null) return
     this.lastTickTs = performance.now()
     const loop = (now: number) => {
+      this.rafId = requestAnimationFrame(loop)
       const dt = Math.min(0.1, Math.max(0, (now - this.lastTickTs) / 1000))
       this.lastTickTs = now
 
@@ -360,8 +380,6 @@ export class WalkthroughEngine {
           }
         }
       }
-
-      this.rafId = requestAnimationFrame(loop)
     }
     this.rafId = requestAnimationFrame(loop)
   }
@@ -451,12 +469,62 @@ export class WalkthroughEngine {
 
   private tryDrawBest(): void {
     const path = this.pathCache.get(this.walker.state.pathId)
-    if (!path) return
+    if (!path || path.nodes.length === 0) return
+
+    const mode = this.walker.state.mode
+    const dir = this.walker.state.dir
+    if (mode === 'walking' || mode === 'autowalk') {
+      const s = this.walker.state.s
+      const nodes = path.nodes
+      let fromIdx = this.walker.state.targetIdx
+      let toIdx = fromIdx
+      if (dir === 1) {
+        let i = 0
+        while (i + 1 < nodes.length && Number(nodes[i + 1][3]) <= s) i++
+        fromIdx = i
+        toIdx = Math.min(nodes.length - 1, i + 1)
+      } else {
+        let i = nodes.length - 1
+        while (i - 1 >= 0 && Number(nodes[i - 1][3]) >= s) i--
+        fromIdx = i
+        toIdx = Math.max(0, i - 1)
+      }
+
+      const fromReady = bestReady(path, fromIdx, dir, mode, this.settled, this.cache)
+      if (!fromReady) return
+      const fromKey = `${fromReady.nodeId}:${fromReady.tier}`
+      const fromEntry = this.cache.get(fromKey)
+      if (!fromEntry) return
+
+      const toNodeId = formatNodeId(path.id, toIdx)
+      const toEntry =
+        toIdx !== fromIdx
+          ? this.cache.get(`${toNodeId}:f`) ?? this.cache.get(`${toNodeId}:m`) ?? null
+          : null
+
+      const sFrom = Number(nodes[fromIdx][3])
+      const sTo = Number(nodes[toIdx][3])
+      const bp = toEntry
+        ? blendParams(sFrom, sTo, s, dir, this.cfg.blend_zoom)
+        : { u: 0, fromScale: 1, fromAlpha: 1, toScale: 1, toAlpha: 0 }
+
+      this.lastRenderedKey = fromKey
+      this.renderer.setMotionBlend({
+        fromFrame: fromEntry.bitmap,
+        toFrame: toEntry ? toEntry.bitmap : null,
+        fromScale: bp.fromScale,
+        toScale: bp.toScale,
+        toAlpha: bp.toAlpha,
+      })
+      globalPerf.recordWalkRender(fromKey, Boolean(toEntry && bp.u > 0 && bp.u < 1), true)
+      return
+    }
+
     const ready = bestReady(
       path,
       this.walker.state.targetIdx,
-      this.walker.state.dir,
-      this.walker.state.mode,
+      dir,
+      mode,
       this.settled,
       this.cache,
     )
@@ -468,7 +536,8 @@ export class WalkthroughEngine {
     this.lastRenderedKey = key
     const fade = this.pendingDiscreteFade ? this.cfg.crossfade_ms : 0
     this.pendingDiscreteFade = false
-    this.renderer.draw(entry.bitmap, fade)
+    globalPerf.recordWalkRender(key, false, false)
+    this.renderer.draw(entry.bitmap, fade, fade > 0 ? this.cfg.blend_zoom : 0)
   }
 
   private dispatchLoad(item: ScheduledItem): void {

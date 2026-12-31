@@ -129,6 +129,12 @@ export function AdminLinksPage() {
     await refresh()
   }
 
+  const handleProposeLifts = async () => {
+    const res = await adminApi.proposeLiftLinks()
+    setWarnings(res.warnings)
+    await refresh()
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -146,13 +152,22 @@ export function AdminLinksPage() {
             ))}
           </select>
         </div>
-        <button
-          type="button"
-          onClick={() => void handlePropose()}
-          className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-medium text-white"
-        >
-          Propose junctions on level
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handlePropose()}
+            className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-medium text-white"
+          >
+            Propose junctions on level
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleProposeLifts()}
+            className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-medium text-white"
+          >
+            Propose lift links
+          </button>
+        </div>
       </div>
 
       {warnings.length > 0 && (

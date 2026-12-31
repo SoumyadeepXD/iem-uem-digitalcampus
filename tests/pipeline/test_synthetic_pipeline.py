@@ -20,7 +20,8 @@ def test_synthetic_clip_end_to_end(tmp_path: Path):
 
     # Seed DB into temp data_dir/db
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
 
     # Reset blockA_g_path01 version=0 and remove existing junction link so hint proposes it
     with Session(engine) as s:

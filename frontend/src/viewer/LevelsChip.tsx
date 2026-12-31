@@ -1,5 +1,5 @@
 import { ArrowUpDown, DoorOpen, Footprints } from 'lucide-react'
-import type { LevelOut } from '../api/client'
+import type { LevelOut, PathOut } from '../api/client'
 import type { ComputedMove } from '../lib/moves'
 import { Chip } from '../ui/Chip'
 import { formatFloorNumeral } from '../ui/buildingColors'
@@ -10,13 +10,23 @@ export interface FallbackFloorTarget {
   label: string
 }
 
+const LOBBY_PATH_RE = /_path(?:01|11)(?:_rev)?$/
+
 export function getEndFallbackFloors(
+  pathId: string,
   currentLevel: LevelOut | undefined,
   allLevels: LevelOut[],
   isAtEnd: boolean,
   hasVerticalMove: boolean,
+  explicitTargetLevels: Set<string> = new Set(),
 ): FallbackFloorTarget[] {
-  if (!isAtEnd || hasVerticalMove || !currentLevel || currentLevel.kind !== 'floor') {
+  if (
+    !isAtEnd ||
+    hasVerticalMove ||
+    !currentLevel ||
+    currentLevel.kind !== 'floor' ||
+    !LOBBY_PATH_RE.test(pathId)
+  ) {
     return []
   }
 
@@ -32,7 +42,7 @@ export function getEndFallbackFloors(
   const down = [...candidates].reverse().find((l) => l.order < currentLevel.order)
 
   const out: FallbackFloorTarget[] = []
-  if (up) {
+  if (up && !explicitTargetLevels.has(up.id)) {
     const fl = formatFloorNumeral(up.floor, up.zone)
     out.push({
       level: up,
@@ -40,7 +50,7 @@ export function getEndFallbackFloors(
       label: `Stairs / Lift to ${fl.numeral === 'Out' ? 'Grounds' : `Floor ${fl.numeral}`}`,
     })
   }
-  if (down) {
+  if (down && !explicitTargetLevels.has(down.id)) {
     const fl = formatFloorNumeral(down.floor, down.zone)
     out.push({
       level: down,
@@ -51,8 +61,29 @@ export function getEndFallbackFloors(
   return out
 }
 
+function levelIdFromPathId(pathId: string): string {
+  const m = pathId.match(/^([A-Za-z][A-Za-z0-9]*_(?:g|f\d{1,2}|b\d|na))_path/)
+  return m ? m[1] : ''
+}
+
+export function collectExplicitVerticalLevels(currentPath?: PathOut | null): Set<string> {
+  const out = new Set<string>()
+  if (!currentPath?.moves) return out
+  for (const list of Object.values(currentPath.moves)) {
+    for (const m of list) {
+      if (m.k === 'lift' || m.k === 'stairs') {
+        const targetPath = m.to.split(':')[0] ?? ''
+        const lvl = levelIdFromPathId(targetPath)
+        if (lvl) out.add(lvl)
+      }
+    }
+  }
+  return out
+}
+
 interface LevelsChipProps {
   moves: ComputedMove[]
+  currentPath?: PathOut | null
   currentLevel?: LevelOut
   allLevels?: LevelOut[]
   isAtEnd?: boolean
@@ -62,6 +93,7 @@ interface LevelsChipProps {
 
 export function LevelsChip({
   moves,
+  currentPath,
   currentLevel,
   allLevels = [],
   isAtEnd = false,
@@ -72,9 +104,18 @@ export function LevelsChip({
     (m) => m.k === 'lift' || m.k === 'stairs' || m.k === 'entrance',
   )
   const hasStairsOrLift = moves.some((m) => m.k === 'lift' || m.k === 'stairs')
-  const fallbacks = onGoToLevel
-    ? getEndFallbackFloors(currentLevel, allLevels, isAtEnd, hasStairsOrLift)
-    : []
+  const explicitTargetLevels = collectExplicitVerticalLevels(currentPath)
+  const fallbacks =
+    onGoToLevel && currentPath
+      ? getEndFallbackFloors(
+          currentPath.id,
+          currentLevel,
+          allLevels,
+          isAtEnd,
+          hasStairsOrLift,
+          explicitTargetLevels,
+        )
+      : []
 
   if (verticalMoves.length === 0 && fallbacks.length === 0) return null
 
@@ -85,11 +126,7 @@ export function LevelsChip({
       data-testid="levels-chip-row"
     >
       {verticalMoves.map((m) => (
-        <Chip
-          key={`${m.k}:${m.to}`}
-          bandColor="#0FA38F"
-          onClick={() => onTakeMove(m)}
-        >
+        <Chip key={`${m.k}:${m.to}`} bandColor="#0FA38F" onClick={() => onTakeMove(m)}>
           {m.k === 'lift' && <ArrowUpDown className="w-4 h-4 shrink-0" aria-hidden="true" />}
           {m.k === 'stairs' && <Footprints className="w-4 h-4 shrink-0" aria-hidden="true" />}
           {m.k === 'entrance' && <DoorOpen className="w-4 h-4 shrink-0" aria-hidden="true" />}

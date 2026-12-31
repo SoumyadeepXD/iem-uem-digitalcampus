@@ -441,6 +441,7 @@ export function ViewerPage() {
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
             <LevelsChip
               moves={moves}
+              currentPath={currentPath}
               currentLevel={currentLevel}
               allLevels={levels}
               isAtEnd={isAtEnd}

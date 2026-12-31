@@ -305,6 +305,31 @@ function PlanMapInner({
           onBuildingClickRef.current?.(b)
         })
       }
+
+      // Persistent building name plate (Plate White, Night Slate text, 4 px building-color band)
+      const cx = b.polygon.reduce((acc, pt) => acc + pt[0], 0) / b.polygon.length
+      const cy = b.polygon.reduce((acc, pt) => acc + pt[1], 0) / b.polygon.length
+      const shortName =
+        b.id === 'block-1' || b.name === 'Block 1'
+          ? 'B1'
+          : b.id === 'block-23' || b.name === 'Block 2 & 3'
+            ? 'B2 and B3'
+            : b.name
+      const plateMarker = L.marker(toLatLng(level, cx, cy), {
+        interactive: interactive && Boolean(onBuildingClickRef.current),
+        icon: L.divIcon({
+          className: 'ct-building-plate',
+          html: `<div style="transform:translate(-50%,-50%);display:inline-flex;align-items:stretch;overflow:hidden;border-radius:6px;background:#F6F7F4;color:#1D2A36;border:1px solid rgba(29,42,54,0.22);box-shadow:0 2px 0 rgba(0,0,0,0.35);font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;"><span style="width:4px;background:${color};flex-shrink:0;"></span><span style="padding:4px 10px;">${shortName.replace(/</g, '&lt;')}</span></div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+        }),
+      }).addTo(group)
+      if (interactive && onBuildingClickRef.current) {
+        plateMarker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e)
+          onBuildingClickRef.current?.(b)
+        })
+      }
     }
 
     // Paths: non-interactive, smoothFactor 1.5, shared canvas

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict, deque
 from pathlib import Path
+import re
 
 from sqlalchemy import Engine
 from sqlmodel import Session, select
@@ -78,6 +79,12 @@ def validate_campus(
                 )
 
     # 3. Orphan paths (no links and not a twin of a linked path) & dead ends
+    lift_or_stairs_paths: set[str] = set()
+    for lnk in links:
+        if lnk.kind in ("lift", "stairs"):
+            lift_or_stairs_paths.add(lnk.path_a)
+            lift_or_stairs_paths.add(lnk.path_b)
+
     for p in paths:
         is_linked = p.id in linked_paths or (p.reverse_of in linked_paths if p.reverse_of else False)
         if not is_linked:
@@ -87,6 +94,15 @@ def validate_campus(
                     entity_id=p.id,
                     message=f"Path '{p.id}' has no links",
                     editor_path=f"/admin/paths/{p.id}",
+                )
+            )
+        if re.search(r"_path(?:01|11)(?:_rev)?$", p.id) and p.id not in lift_or_stairs_paths:
+            issues.append(
+                ValidationIssue(
+                    kind="implicit_lift_link",
+                    entity_id=p.id,
+                    message=f"implicit lift link: Path '{p.id}' uses fallback lift/stairs chip without an explicit lift link",
+                    editor_path="/admin/links",
                 )
             )
 

@@ -15,7 +15,7 @@ fixtures:
 	$(PY) -m tools.make_fixtures
 
 seed:
-	$(PY) -m backend.seed data/seed/campus_seed.json
+	CAMPUS_DB=data/fixtures/campus.db CAMPUS_DATA_DIR=data/fixtures $(PY) -m backend.seed data/fixtures/seed/campus_seed.json
 
 dev:
 	@trap 'kill 0' EXIT; \

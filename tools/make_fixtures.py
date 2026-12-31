@@ -16,7 +16,7 @@ from pipeline.export import write_frame
 from pipeline.geometry import heading_at, sample, total_len
 from tools.fixture_renderer import render_perspective_frame
 
-DATA_DIR = REPO_ROOT / "data"
+DATA_DIR = REPO_ROOT / "data" / "fixtures"
 
 
 def _draw_plan_image(

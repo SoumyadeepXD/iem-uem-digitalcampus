@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -23,7 +24,8 @@ def seed_database(
     if engine is None:
         engine = get_engine()
     if data_dir is None:
-        data_dir = REPO_ROOT / "data"
+        env_data = os.environ.get("CAMPUS_DATA_DIR") or os.environ.get("CAMPUSTWIN_DATA_DIR")
+        data_dir = Path(env_data) if env_data else (REPO_ROOT / "data")
 
     init_db(engine)
     seed_file = Path(seed_path)

@@ -20,7 +20,7 @@ from pipeline.config import REPO_ROOT
 
 
 def _data_dir() -> Path:
-    env = os.environ.get("CAMPUSTWIN_DATA_DIR")
+    env = os.environ.get("CAMPUS_DATA_DIR") or os.environ.get("CAMPUSTWIN_DATA_DIR")
     return Path(env) if env else (REPO_ROOT / "data")
 
 

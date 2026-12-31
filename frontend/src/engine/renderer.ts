@@ -7,9 +7,17 @@ function frameDims(img: DecodedFrame): { w: number; h: number } {
   return { w: img.width || 1, h: img.height || 1 }
 }
 
-function prefersReducedMotion(): boolean {
+export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+interface MotionBlendState {
+  fromFrame: DecodedFrame
+  toFrame: DecodedFrame | null
+  fromScale: number
+  toScale: number
+  toAlpha: number
 }
 
 export class CanvasRenderer {
@@ -19,6 +27,8 @@ export class CanvasRenderer {
   private prevFrame: DecodedFrame | null = null
   private fadeStart = 0
   private fadeMs = 0
+  private fadeBlendZoom = 0
+  private motionBlend: MotionBlendState | null = null
   private zoom = 1
   private panX = 0
   private panY = 0
@@ -31,7 +41,7 @@ export class CanvasRenderer {
 
   attach(canvas: HTMLCanvasElement | null): void {
     this.canvas = canvas
-    this.ctx = canvas ? canvas.getContext('2d') : null
+    this.ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null
     if (canvas) {
       this.resize()
       this.renderNow()
@@ -65,19 +75,36 @@ export class CanvasRenderer {
     this.panY = 0
   }
 
-  draw(frame: DecodedFrame, crossfadeMs = 0): void {
+  setMotionBlend(state: MotionBlendState | null): void {
+    this.motionBlend = state
+    if (state) {
+      this.prevFrame = null
+      this.fadeMs = 0
+      this.currentFrame = state.fromFrame
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId)
+        this.rafId = null
+      }
+    }
+  }
+
+  draw(frame: DecodedFrame, crossfadeMs = 0, blendZoom = 0): void {
+    this.motionBlend = null
     if (frame === this.currentFrame) return
-    const useFade = crossfadeMs > 0 && this.currentFrame !== null && !prefersReducedMotion()
+    const reduced = prefersReducedMotion()
+    const useFade = crossfadeMs > 0 && this.currentFrame !== null && !reduced
     if (useFade) {
       this.prevFrame = this.currentFrame
       this.currentFrame = frame
       this.fadeStart = performance.now()
       this.fadeMs = crossfadeMs
+      this.fadeBlendZoom = blendZoom
       this.startFadeLoop()
     } else {
       this.prevFrame = null
       this.currentFrame = frame
       this.fadeMs = 0
+      this.fadeBlendZoom = 0
       this.renderNow()
     }
   }
@@ -91,6 +118,7 @@ export class CanvasRenderer {
       } else {
         this.prevFrame = null
         this.fadeMs = 0
+        this.fadeBlendZoom = 0
         this.rafId = null
         this.renderNow()
       }
@@ -98,15 +126,31 @@ export class CanvasRenderer {
     this.rafId = requestAnimationFrame(step)
   }
 
-  private drawCover(ctx: CanvasRenderingContext2D, img: DecodedFrame, cw: number, ch: number, alpha: number): void {
+  private drawCoverScaled(
+    ctx: CanvasRenderingContext2D,
+    img: DecodedFrame,
+    cw: number,
+    ch: number,
+    alpha: number,
+    zoomScale: number,
+  ): void {
     const { w: iw, h: ih } = frameDims(img)
-    const scale = Math.max(cw / iw, ch / ih)
-    const dw = iw * scale
-    const dh = ih * scale
+    const coverScale = Math.max(cw / iw, ch / ih)
+    const dw = iw * coverScale
+    const dh = ih * coverScale
     const dx = (cw - dw) / 2
     const dy = (ch - dh) / 2
+
+    const ax = cw * 0.5
+    const ay = ch * 0.45
+    const sdx = zoomScale === 1 ? dx : ax + (dx - ax) * zoomScale
+    const sdy = zoomScale === 1 ? dy : ay + (dy - ay) * zoomScale
+    const sdw = dw * zoomScale
+    const sdh = dh * zoomScale
+
     ctx.globalAlpha = alpha
-    ctx.drawImage(img as CanvasImageSource, dx, dy, dw, dh)
+    ctx.drawImage(img as CanvasImageSource, sdx, sdy, sdw, sdh)
+    ctx.globalAlpha = 1
   }
 
   renderNow(): void {
@@ -115,9 +159,10 @@ export class CanvasRenderer {
     const cw = this.canvas.width
     const ch = this.canvas.height
     ctx.save()
-    ctx.clearRect(0, 0, cw, ch)
-    ctx.fillStyle = '#000000'
-    ctx.fillRect(0, 0, cw, ch)
+    if (!this.currentFrame && !this.motionBlend) {
+      ctx.fillStyle = '#000000'
+      ctx.fillRect(0, 0, cw, ch)
+    }
 
     if (this.zoom !== 1 || this.panX !== 0 || this.panY !== 0) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -126,18 +171,28 @@ export class CanvasRenderer {
       ctx.translate(-cw / 2, -ch / 2)
     }
 
-    if (this.prevFrame && this.fadeMs > 0) {
+    const reduced = prefersReducedMotion()
+    if (this.motionBlend) {
+      const mb = this.motionBlend
+      const fromScale = reduced ? 1 : mb.fromScale
+      const toScale = reduced ? 1 : mb.toScale
+      this.drawCoverScaled(ctx, mb.fromFrame, cw, ch, 1, fromScale)
+      if (mb.toFrame && mb.toAlpha > 0) {
+        this.drawCoverScaled(ctx, mb.toFrame, cw, ch, mb.toAlpha, toScale)
+      }
+    } else if (this.prevFrame && this.fadeMs > 0) {
       const t = Math.min(1, (performance.now() - this.fadeStart) / this.fadeMs)
-      this.drawCover(ctx, this.prevFrame, cw, ch, 1)
+      const z = reduced ? 0 : this.fadeBlendZoom
+      this.drawCoverScaled(ctx, this.prevFrame, cw, ch, 1, 1 + z * t)
       if (this.currentFrame) {
-        this.drawCover(ctx, this.currentFrame, cw, ch, t)
+        this.drawCoverScaled(ctx, this.currentFrame, cw, ch, t, 1 - z * (1 - t))
       }
     } else if (this.currentFrame) {
-      this.drawCover(ctx, this.currentFrame, cw, ch, 1)
+      this.drawCoverScaled(ctx, this.currentFrame, cw, ch, 1, 1)
     }
 
     ctx.restore()
-    if (this.currentFrame) {
+    if (this.currentFrame || this.motionBlend) {
       this.onDrawCb?.()
     }
   }
@@ -148,5 +203,6 @@ export class CanvasRenderer {
     this.ctx = null
     this.currentFrame = null
     this.prevFrame = null
+    this.motionBlend = null
   }
 }

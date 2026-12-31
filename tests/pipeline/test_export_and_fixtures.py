@@ -20,7 +20,7 @@ def test_write_frame_creates_webp_and_thumb(tmp_path: Path):
 
 
 def test_fixtures_contract_outputs():
-    data_dir = REPO_ROOT / "data"
+    data_dir = REPO_ROOT / "data" / "fixtures"
     seed_path = data_dir / "seed" / "campus_seed.json"
     assert seed_path.exists()
     seed = CampusSeed.model_validate_json(seed_path.read_text(encoding="utf-8"))

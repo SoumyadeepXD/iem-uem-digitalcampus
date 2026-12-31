@@ -94,6 +94,10 @@ export const adminApi = {
       `/api/admin/links/propose?level=${encodeURIComponent(levelId)}`,
       { method: 'POST' },
     ),
+  proposeLiftLinks: () =>
+    adminFetch<{ created: LinkOut[]; warnings: string[] }>('/api/admin/links/propose-lifts', {
+      method: 'POST',
+    }),
   createLink: (body: components['schemas']['LinkCreate']) =>
     adminFetch<LinkOut>('/api/admin/links', { method: 'POST', body: JSON.stringify(body) }),
   updateLink: (id: string, body: components['schemas']['LinkUpdate']) =>

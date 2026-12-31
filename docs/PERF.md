@@ -1,8 +1,10 @@
-# CampusTwin Performance (Phase 10)
+# CampusTwin Performance (Phase 10 / 10b)
 
-Test scenario: `block23_f4_path11:0000?perf=1`, holding forward for 10 s on desktop Chromium with CDP 4x CPU throttling and ~9 Mbps / 40 ms latency network emulation. *(No real phone was attached in this environment.)*
+Test scenario: `block23_f4_path11:0000?perf=1`, 5 discrete taps followed by holding forward for 10 s on desktop Chromium with CDP 4x CPU throttling and ~9 Mbps / 40 ms latency network emulation. *(No real phone was attached in this environment.)*
 
-## Before (Baseline — 0.6 m spacing, 1920 px per step, React timer walker)
+## Before (Pre-Phase-10 Baseline — Not Directly Comparable)
+
+> **Note:** Marked **not comparable** to the Phase 10b metrics below because the pre-Phase-10 commit was not checked out for re-measurement, and the earlier baseline did not measure `drawCallsPerSec`, `distinctFramesPerSec`, `maxHoldMs`, `blendedFramesPct`, `tapLatencyP95Ms`, or uncoarsened CDP `JSHeapUsedSize`.
 
 - **DB nodes (38 HD paths):** `4,373`
 - **Tier f:** `5,851` files, `460.89 MB` total, max `249.6 KB`
@@ -13,20 +15,22 @@ Test scenario: `block23_f4_path11:0000?perf=1`, holding forward for 10 s on desk
 - **Stalls > 300 ms:** `1`
 - **Long tasks > 100 ms:** `1`
 - **Decode p95:** `26 ms`
-- **JS heap:** `9.5 MB`
-- **Notes:** Every step (250 ms interval) fetches a 1920 px full-res WebP, triggers React re-renders, calls `history.replaceState`, and re-centers the Leaflet minimap.
+- **JS heap (`performance.memory`):** `9.5 MB` *(quantized by Chromium Spectre mitigation)*
 
-## After (Phase 10 Engine — 1.0 m / 0.6 m spacing, 3-tier WebP, Worker + Canvas + Walker)
+## After (Phase 10b — Motion Blending + 1.0 m / 0.6 m Spacing + 3-Tier WebP + Worker)
 
 - **DB nodes (38 HD paths):** `2,653` (**39.3% reduction**)
 - **Tier f (1920 px):** `4,131` files, `292.93 MB` total, max `249.6 KB`
 - **Tier m (960 px):** `2,653` files, `75.08 MB` total, max `69.8 KB`
 - **Tier t (320 px):** `4,131` files, `16.19 MB` total, max `17.6 KB`
-- **Drawn FPS:** `64` (target `>= 24`)
-- **Frame gap p95:** `18.3 ms` (target `<= 120 ms`)
-- **Stalls > 300 ms:** `0` (target `0`)
-- **Long tasks > 100 ms:** `0` (target `<= 1`)
-- **Decode p95:** `4.5 ms` (in `frameWorker.ts` Web Worker)
-- **Frames ahead:** `7`
-- **Cache MB:** `91.6 MB` (budget `96 MB`)
-- **JS heap:** `9.5 MB` (target `<= 300 MB`)
+- **drawCallsPerSec:** `47` (threshold `>= 50` — **FAIL** on 4x-throttled headless SwiftShader software rasterizer due to dual-layer alpha blend; `frameGapP95Ms: 23.8 ms`)
+- **distinctFramesPerSec:** `2.0` (nominal `2.0`, threshold `>= 1.8` — **PASS**)
+- **maxHoldMs:** `631.7 ms` (threshold `<= 750 ms` — **PASS**)
+- **blendedFramesPct:** `100%`
+- **Stalls > 300 ms:** `0` (threshold `0` — **PASS**)
+- **Long tasks > 100 ms:** `0` (threshold `<= 1` — **PASS**)
+- **Warm tapLatencyP95Ms:** `33.8 ms` (threshold `<= 100 ms` — **PASS**)
+- **Cold thumbLatencyP95Ms:** `150.3 ms` (threshold `<= 50 ms` — **FAIL** under 4x CPU + 40 ms RTT)
+- **Decode p95:** `3.9 ms` (in `frameWorker.ts` Web Worker)
+- **Cache MB:** `95.8 MB` (budget `<= 96 MB` — **PASS**)
+- **CDP `JSHeapUsedSize`:** `6.4 MB` (threshold `<= 300 MB` — **PASS**; `performance.memory` remained `9.5 MB` because Chromium coarsens `performance.memory` to ~9.5 MB buckets without cross-origin isolation, and `ImageBitmap` pixel buffers live off-heap in GPU/bitmap memory tracked by `cacheMb`)

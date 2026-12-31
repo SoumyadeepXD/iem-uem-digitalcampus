@@ -15,7 +15,7 @@ DEFAULT_DB_PATH = REPO_ROOT / "data" / "campus.db"
 
 
 def get_db_path() -> Path:
-    env = os.environ.get("CAMPUSTWIN_DB")
+    env = os.environ.get("CAMPUS_DB") or os.environ.get("CAMPUSTWIN_DB")
     return Path(env) if env else DEFAULT_DB_PATH
 
 

@@ -12,7 +12,8 @@ from pipeline.config import REPO_ROOT
 def _seed_temp_db(tmp_path: Path):
     db_path = tmp_path / "graph_test.db"
     engine = get_engine(db_path)
-    seed_database(REPO_ROOT / "data" / "seed" / "campus_seed.json", engine=engine)
+    fixtures_dir = REPO_ROOT / "data" / "fixtures"
+    seed_database(fixtures_dir / "seed" / "campus_seed.json", engine=engine, data_dir=fixtures_dir)
     return engine
 
 
