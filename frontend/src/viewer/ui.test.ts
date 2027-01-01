@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildFloorPlate } from '../ui/buildingColors'
 import { getEndFallbackFloors, hasSiblingLobbyJunction, mergeVerticalMoves } from './LevelsChip'
 import { decalXPercent, layoutDoorSigns } from './signLayout'
+import { findRoomExitTarget, isRoomPath } from './roomExit'
 
 describe('decalXPercent', () => {
   it('maps rel angles [-90, 90] to [10%, 90%] and clamps extremes', () => {
@@ -118,5 +119,52 @@ describe('getEndFallbackFloors', () => {
     ])
     expect(merged).toHaveLength(1)
     expect(merged[0].label).toBe('Lift or stairs to floor 1')
+  })
+})
+
+describe('room exit helpers', () => {
+  it('identifies room paths (>= 21) and finds corridor exit target', () => {
+    expect(isRoomPath('block23_f4_path21')).toBe(true)
+    expect(isRoomPath('block23_g_path24')).toBe(true)
+    expect(isRoomPath('block23_g_path01')).toBe(false)
+    expect(isRoomPath('block23_f4_path11_rev')).toBe(false)
+
+    expect(
+      findRoomExitTarget({
+        id: 'block23_f4_path21',
+        level_id: 'block23_f4',
+        zone: 'block23',
+        floor: 'f4',
+        label_start: 'Door',
+        label_end: 'Lab',
+        length_m: 6,
+        version: 1,
+        spacing_m: 0.6,
+        node_count: 1,
+        frame_base: '',
+        nodes: [[0, 0, 0, 0, 0, 0]],
+        moves: {
+          '0': [{ k: 'junction', to: 'block23_f4_path11:0012', b: 90, label: 'Corridor', rw: false }],
+        },
+      }),
+    ).toBe('block23_f4_path11:0012')
+
+    expect(
+      findRoomExitTarget({
+        id: 'block23_f4_path21',
+        level_id: 'block23_f4',
+        zone: 'block23',
+        floor: 'f4',
+        label_start: 'Door',
+        label_end: 'Lab',
+        length_m: 6,
+        version: 1,
+        spacing_m: 0.6,
+        node_count: 1,
+        frame_base: '',
+        nodes: [[0, 0, 0, 0, 0, 0]],
+        moves: {},
+      }),
+    ).toBeNull()
   })
 })

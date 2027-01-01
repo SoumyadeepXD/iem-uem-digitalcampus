@@ -1,4 +1,4 @@
-import { ArrowLeft, HelpCircle, Search } from 'lucide-react'
+import { ArrowLeft, DoorOpen, HelpCircle, Search } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -40,6 +40,7 @@ import {
   type VerticalDirectionOption,
 } from './lift/liftLogic'
 import { unlockLiftAudio } from './lift/liftSound'
+import { findRoomExitTarget, isRoomPath } from './roomExit'
 import { WalkPad } from './WalkPad'
 
 function readSessionFlag(key: string): boolean {
@@ -498,6 +499,27 @@ export function ViewerPage() {
   const hasForward = moves.some((m) => m.k === 'forward')
   const hasBack = moves.some((m) => m.k === 'back')
   const turnMove = moves.find((m) => m.k === 'turn') ?? null
+  const inRoom = Boolean(currentPath && isRoomPath(currentPath.id))
+
+  const handleExitRoom = useCallback(async () => {
+    if (!currentPath) return
+    dismissHint()
+    setCruise(false)
+    const directTarget = findRoomExitTarget(currentPath)
+    if (directTarget) {
+      void globalEngine.goTo(directTarget, 1, true)
+      return
+    }
+    try {
+      const ov = await fetchLevelOverview(currentPath.level_id)
+      const corridor = ov.paths.find((p) => !isRoomPath(p.id))
+      if (corridor) {
+        void globalEngine.goTo(`${corridor.id}:0000`, 1, true)
+      }
+    } catch {
+      // ignore
+    }
+  }, [currentPath, dismissHint])
 
   if (error) {
     return (
@@ -633,9 +655,21 @@ export function ViewerPage() {
             />
           </div>
 
-          {/* Bottom-right WalkPad + LiftCallPlate + FirstRunHint */}
+          {/* Bottom-right WalkPad + LiftCallPlate + Exit room + FirstRunHint */}
           <div className="absolute bottom-4 right-3.5 z-30 flex flex-col items-end gap-2.5">
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
+            {inRoom && (
+              <button
+                type="button"
+                onClick={() => void handleExitRoom()}
+                data-testid="exit-room-btn"
+                aria-label="Exit room to corridor"
+                className="ct-display ct-focus-ring ct-sign-edge min-h-[48px] px-4 rounded-[12px] bg-[#1D2A36] border border-[#0FA38F] text-[#F6F7F4] text-[14px] font-semibold flex items-center gap-2 hover:bg-[#253646] cursor-pointer"
+              >
+                <DoorOpen className="w-4 h-4 text-[#0FA38F]" aria-hidden="true" />
+                <span>Exit room</span>
+              </button>
+            )}
             <LiftCallPlate
               options={liftOpts}
               reachableFloors={reachableFloors}
