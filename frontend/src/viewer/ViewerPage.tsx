@@ -529,6 +529,10 @@ export function ViewerPage() {
           setRouteSheetOpen(false)
           void globalEngine.playRoute(previewRoute, speedMultiplier)
         }}
+        onWalkHere={(nid) => {
+          setRouteSheetOpen(false)
+          void globalEngine.goTo(nid, 1)
+        }}
         onJumpToStep={(nid) => {
           setRouteSheetOpen(false)
           void globalEngine.goTo(nid, 1)

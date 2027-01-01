@@ -1,195 +1,195 @@
 {
   "levels": [
     {
-      "kind": "outdoor",
-      "id": "outdoor_na",
       "zone": "outdoor",
+      "id": "outdoor_na",
       "order": 0,
       "plan_w": 2000,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Campus Grounds (Placeholder)",
       "floor_code": "na",
+      "name": "Campus Grounds (Placeholder)",
+      "kind": "outdoor",
       "plan_file": "plans/outdoor_na.png",
       "plan_h": 1400,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block1_g",
       "zone": "block1",
+      "id": "block1_g",
       "order": 0,
       "plan_w": 1600,
       "m_per_px": 0.06,
       "georef": null,
-      "name": "Block 1 \u2014 Ground",
       "floor_code": "g",
+      "name": "Block 1 \u2014 Ground",
+      "kind": "floor",
       "plan_file": "plans/block1_g.png",
       "plan_h": 900,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block1_f1",
       "zone": "block1",
+      "id": "block1_f1",
       "order": 1,
       "plan_w": 1600,
       "m_per_px": 0.06,
       "georef": null,
-      "name": "Block 1 \u2014 Floor 1",
       "floor_code": "f1",
+      "name": "Block 1 \u2014 Floor 1",
+      "kind": "floor",
       "plan_file": "plans/block1_f1.png",
       "plan_h": 900,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block1_f2",
       "zone": "block1",
+      "id": "block1_f2",
       "order": 2,
       "plan_w": 1600,
       "m_per_px": 0.06,
       "georef": null,
-      "name": "Block 1 \u2014 Floor 2",
       "floor_code": "f2",
+      "name": "Block 1 \u2014 Floor 2",
+      "kind": "floor",
       "plan_file": "plans/block1_f2.png",
       "plan_h": 900,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block1_f3",
       "zone": "block1",
+      "id": "block1_f3",
       "order": 3,
       "plan_w": 1600,
       "m_per_px": 0.06,
       "georef": null,
-      "name": "Block 1 \u2014 Floor 3",
       "floor_code": "f3",
+      "name": "Block 1 \u2014 Floor 3",
+      "kind": "floor",
       "plan_file": "plans/block1_f3.png",
       "plan_h": 900,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block1_f4",
       "zone": "block1",
+      "id": "block1_f4",
       "order": 4,
       "plan_w": 1600,
       "m_per_px": 0.06,
       "georef": null,
-      "name": "Block 1 \u2014 Floor 4",
       "floor_code": "f4",
+      "name": "Block 1 \u2014 Floor 4",
+      "kind": "floor",
       "plan_file": "plans/block1_f4.png",
       "plan_h": 900,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block23_g",
       "zone": "block23",
+      "id": "block23_g",
       "order": 0,
       "plan_w": 2400,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Block 2/3 \u2014 Ground",
       "floor_code": "g",
+      "name": "Block 2/3 \u2014 Ground",
+      "kind": "floor",
       "plan_file": "plans/block23_g.png",
       "plan_h": 1200,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block23_f1",
       "zone": "block23",
+      "id": "block23_f1",
       "order": 1,
       "plan_w": 2400,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Block 2/3 \u2014 Floor 1",
       "floor_code": "f1",
+      "name": "Block 2/3 \u2014 Floor 1",
+      "kind": "floor",
       "plan_file": "plans/block23_f1.png",
       "plan_h": 1200,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block23_f2",
       "zone": "block23",
+      "id": "block23_f2",
       "order": 2,
       "plan_w": 2400,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Block 2/3 \u2014 Floor 2",
       "floor_code": "f2",
+      "name": "Block 2/3 \u2014 Floor 2",
+      "kind": "floor",
       "plan_file": "plans/block23_f2.png",
       "plan_h": 1200,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block23_f3",
       "zone": "block23",
+      "id": "block23_f3",
       "order": 3,
       "plan_w": 2400,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Block 2/3 \u2014 Floor 3",
       "floor_code": "f3",
+      "name": "Block 2/3 \u2014 Floor 3",
+      "kind": "floor",
       "plan_file": "plans/block23_f3.png",
       "plan_h": 1200,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block23_f4",
       "zone": "block23",
+      "id": "block23_f4",
       "order": 4,
       "plan_w": 2400,
       "m_per_px": 0.15,
       "georef": null,
-      "name": "Block 2/3 \u2014 Floor 4",
       "floor_code": "f4",
+      "name": "Block 2/3 \u2014 Floor 4",
+      "kind": "floor",
       "plan_file": "plans/block23_f4.png",
       "plan_h": 1200,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block3_f5",
       "zone": "block3",
+      "id": "block3_f5",
       "order": 5,
       "plan_w": 2000,
       "m_per_px": 0.1,
       "georef": null,
-      "name": "Block 3 \u2014 Floor 5 (Terrace)",
       "floor_code": "f5",
+      "name": "Block 3 \u2014 Floor 5 (Terrace)",
+      "kind": "floor",
       "plan_file": "plans/block3_f5.png",
       "plan_h": 1000,
       "tiles_max_zoom": null,
       "schematic": true
     },
     {
-      "kind": "floor",
-      "id": "block3_f6",
       "zone": "block3",
+      "id": "block3_f6",
       "order": 6,
       "plan_w": 2000,
       "m_per_px": 0.1,
       "georef": null,
-      "name": "Block 3 \u2014 Floor 6 (Terrace)",
       "floor_code": "f6",
+      "name": "Block 3 \u2014 Floor 6 (Terrace)",
+      "kind": "floor",
       "plan_file": "plans/block3_f6.png",
       "plan_h": 1000,
       "tiles_max_zoom": null,
@@ -198,7 +198,7 @@
   ],
   "paths": [
     {
-      "id": "block1_f1_path01",
+      "zone": "block1",
       "level_id": "block1_f1",
       "label_start": "Lift lobby",
       "polyline": [
@@ -218,13 +218,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f1",
-      "zone": "block1",
-      "label_end": "Left wing",
-      "length_m": 56.85,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f1_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 58,
         "mean_spacing_m": 0.9944,
@@ -242,10 +235,17 @@
           "f"
         ],
         "cache_key": "1331d203f3d8116e6f86408120596f9d5bf589cccbf2fbf1210d1b0947d49b90"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block1_f1_path01",
+      "label_end": "Left wing",
+      "length_m": 56.85,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f1_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f2_path01",
+      "zone": "block1",
       "level_id": "block1_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -265,13 +265,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block1",
-      "label_end": "Left wing",
-      "length_m": 8.8398,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f2_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 10,
         "mean_spacing_m": 0.9637,
@@ -287,10 +280,17 @@
           "f"
         ],
         "cache_key": "2f6706ada7aecc9c0edab1196b19b197c02da0e33d8bedf58c6490eefd5ffdb9"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block1_f2_path01",
+      "label_end": "Left wing",
+      "length_m": 8.8398,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f2_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f2_path02",
+      "zone": "block1",
       "level_id": "block1_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -310,13 +310,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 43.5102,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f2_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 45,
         "mean_spacing_m": 0.9848,
@@ -334,10 +327,17 @@
           "f"
         ],
         "cache_key": "d2dcf168e4b9fdcfbc8b8974ec77fcf6ad0714e5be5746fe9f7e7dbee7e06556"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block1_f2_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 43.5102,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f2_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f3_path01",
+      "zone": "block1",
       "level_id": "block1_f3",
       "label_start": "Lift lobby",
       "polyline": [
@@ -357,13 +357,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f3",
-      "zone": "block1",
-      "label_end": "Left wing",
-      "length_m": 58.7898,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f3_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 60,
         "mean_spacing_m": 0.9936,
@@ -381,10 +374,17 @@
           "f"
         ],
         "cache_key": "34789f1ba34ae49777bda388dd4d2f28306a34b809148221e9a4f58326389a16"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block1_f3_path01",
+      "label_end": "Left wing",
+      "length_m": 58.7898,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f3_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f4_path01",
+      "zone": "block1",
       "level_id": "block1_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -404,13 +404,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block1",
-      "label_end": "Left wing",
-      "length_m": 5.67,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f4_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 7,
         "mean_spacing_m": 0.9172,
@@ -426,10 +419,17 @@
           "f"
         ],
         "cache_key": "8d1f1c3d84f212763d8326958af011097e5a88587b165b75ff60383f9df38a8c"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block1_f4_path01",
+      "label_end": "Left wing",
+      "length_m": 5.67,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f4_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f4_path02",
+      "zone": "block1",
       "level_id": "block1_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -449,13 +449,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 17.1798,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f4_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 19,
         "mean_spacing_m": 0.9452,
@@ -471,10 +464,17 @@
           "f"
         ],
         "cache_key": "9dd6d8df6a0e6f0dff26c8960935085b309e90af165b3708fd570bce2f49fd72"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block1_f4_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 17.1798,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f4_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f4_path03",
+      "zone": "block1",
       "level_id": "block1_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -494,13 +494,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 3",
-      "length_m": 11.1702,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f4_path03.mp4",
-      "status": "published",
       "qa": {
         "node_count": 12,
         "mean_spacing_m": 0.9851,
@@ -518,10 +511,17 @@
           "f"
         ],
         "cache_key": "7199c0b14eb05387967c90ae3a2b9906331af777a75e34898ec0d07462756f31"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block1_f4_path03",
+      "label_end": "Left wing, corridor 3",
+      "length_m": 11.1702,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f4_path03.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_f4_path04",
+      "zone": "block1",
       "level_id": "block1_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -545,13 +545,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 4",
-      "length_m": 29.16,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_f4_path04.mp4",
-      "status": "published",
       "qa": {
         "node_count": 30,
         "mean_spacing_m": 0.9883,
@@ -569,10 +562,17 @@
           "f"
         ],
         "cache_key": "60b17bb67a168beb056260cd96c22a575dc6c12df8e95c6d7ddf0b56d303b54c"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block1_f4_path04",
+      "label_end": "Left wing, corridor 4",
+      "length_m": 29.16,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_f4_path04.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_g_path01",
+      "zone": "block1",
       "level_id": "block1_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -592,13 +592,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block1",
-      "label_end": "Left wing",
-      "length_m": 57.1902,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_g_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 56,
         "mean_spacing_m": 1.0368,
@@ -616,10 +609,17 @@
           "f"
         ],
         "cache_key": "eecb01269152196c99b6f3f6e1c253b17e6737288aa4dbde37a7d00746c34061"
-      }
+      },
+      "floor_code": "g",
+      "id": "block1_g_path01",
+      "label_end": "Left wing",
+      "length_m": 57.1902,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_g_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_g_path02",
+      "zone": "block1",
       "level_id": "block1_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -639,13 +639,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 28.2,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_g_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 30,
         "mean_spacing_m": 0.9609,
@@ -661,10 +654,17 @@
           "f"
         ],
         "cache_key": "6171aa90c16d79169bde65db8ac5cbfe5bc40c793ab40eee49aeda2ec1d83743"
-      }
+      },
+      "floor_code": "g",
+      "id": "block1_g_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 28.2,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_g_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block1_g_path03",
+      "zone": "block1",
       "level_id": "block1_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -684,13 +684,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block1",
-      "label_end": "Left wing, corridor 3",
-      "length_m": 19.5102,
-      "spacing_m": 1.0,
-      "video_file": "block1/block1_g_path03.mp4",
-      "status": "published",
       "qa": {
         "node_count": 21,
         "mean_spacing_m": 0.9672,
@@ -708,10 +701,17 @@
           "f"
         ],
         "cache_key": "5caad84011c6c989442b02c89c93a43fc0f6b8b075009c97326edf7236e7d579"
-      }
+      },
+      "floor_code": "g",
+      "id": "block1_g_path03",
+      "label_end": "Left wing, corridor 3",
+      "length_m": 19.5102,
+      "spacing_m": 1.0,
+      "video_file": "block1/block1_g_path03.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path01",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Lift lobby",
       "polyline": [
@@ -731,13 +731,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Left wing end",
-      "length_m": 19.6995,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f1_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 21,
         "mean_spacing_m": 0.9766,
@@ -755,10 +748,17 @@
           "f"
         ],
         "cache_key": "58f89c9cde4a84064182d7aa61500ff5422c46c75a4a7af8a1b20c13007ea7c5"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path01",
+      "label_end": "Left wing end",
+      "length_m": 19.6995,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f1_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path02",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Lift lobby",
       "polyline": [
@@ -782,13 +782,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 181.551,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f1_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 183,
         "mean_spacing_m": 0.9966,
@@ -806,10 +799,17 @@
           "f"
         ],
         "cache_key": "b7c631fa91e977f603f602666b42fd231859bc699f549546847a2b78ac68625f"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 181.551,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f1_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path11",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Lift lobby",
       "polyline": [
@@ -829,13 +829,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Right wing end",
-      "length_m": 77.7495,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f1_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 79,
         "mean_spacing_m": 0.9925,
@@ -853,10 +846,17 @@
           "f"
         ],
         "cache_key": "0e8b4e64b3e2d88099f8ba8d7fbe2390a8028f22e9bee08d66101cd7b59a6c4b"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path11",
+      "label_end": "Right wing end",
+      "length_m": 77.7495,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f1_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path12",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Lift lobby",
       "polyline": [
@@ -880,13 +880,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 171.54,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f1_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 172,
         "mean_spacing_m": 1.0022,
@@ -904,10 +897,17 @@
           "f"
         ],
         "cache_key": "479e20a1115fa5132a2a81f92f6c166469414848ec60628890b4948ba661765c"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 171.54,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f1_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path01",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -927,13 +927,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Left wing end",
-      "length_m": 67.9395,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f2_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 68,
         "mean_spacing_m": 1.009,
@@ -951,10 +944,17 @@
           "f"
         ],
         "cache_key": "926b770091728baf0c1add252e41016da3748015799de9138e24be272e472a59"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path01",
+      "label_end": "Left wing end",
+      "length_m": 67.9395,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f2_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path02",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -978,13 +978,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 145.68,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f2_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 147,
         "mean_spacing_m": 0.9967,
@@ -1002,10 +995,17 @@
           "f"
         ],
         "cache_key": "1c66238bf90a05477c807d3d58a21bc4cd3b76155e2fcac294263df274a917b5"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 145.68,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f2_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path11",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1025,13 +1025,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Right wing end",
-      "length_m": 131.49,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f2_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 133,
         "mean_spacing_m": 0.9911,
@@ -1049,10 +1042,17 @@
           "f"
         ],
         "cache_key": "767e55404afc19a44c65abc99a2f7a73058f7b48cb9f824e4b684f21f50c28bd"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path11",
+      "label_end": "Right wing end",
+      "length_m": 131.49,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f2_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path12",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1076,13 +1076,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 142.509,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f2_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 144,
         "mean_spacing_m": 0.9954,
@@ -1100,10 +1093,17 @@
           "f"
         ],
         "cache_key": "31f2f6246ba52d7eecd5dcca152e51952bae4d34d108485fcbfa0264ef03663a"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 142.509,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f2_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path01",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1123,13 +1123,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Left wing end",
-      "length_m": 13.3395,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f3_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 15,
         "mean_spacing_m": 0.9409,
@@ -1147,10 +1140,17 @@
           "f"
         ],
         "cache_key": "caacc0e10b80fd34ec15c021b90272ee228ca069c98c24910304c72d4e70ee69"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path01",
+      "label_end": "Left wing end",
+      "length_m": 13.3395,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f3_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path11",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1170,13 +1170,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Right wing end",
-      "length_m": 221.1,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f3_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 220,
         "mean_spacing_m": 1.0088,
@@ -1194,10 +1187,17 @@
           "f"
         ],
         "cache_key": "4392aaffeced1022e5721d796d1852390056bbe2a7c470752d9e57416e8ac291"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path11",
+      "label_end": "Right wing end",
+      "length_m": 221.1,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f3_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path12",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1221,13 +1221,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 51.57,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f3_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 53,
         "mean_spacing_m": 0.9885,
@@ -1245,10 +1238,17 @@
           "f"
         ],
         "cache_key": "72761cd03706d37e36a062d3929e6707486d2cb19a51c1990fbcd2e6c8b6dd62"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 51.57,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f3_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path11",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1268,13 +1268,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Right wing end",
-      "length_m": 271.4895,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f4_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 272,
         "mean_spacing_m": 1.0012,
@@ -1292,10 +1285,17 @@
           "f"
         ],
         "cache_key": "38069c11d1eadf8ab65d09ef46431e9c40c0541f2872f04f4635e6f9b9f400d4"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path11",
+      "label_end": "Right wing end",
+      "length_m": 271.4895,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f4_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path12",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1319,13 +1319,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 62.91,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_f4_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 64,
         "mean_spacing_m": 0.9959,
@@ -1343,10 +1336,17 @@
           "f"
         ],
         "cache_key": "f7a1bff923570347e251a9185f74f05b4a65dd5a47c156067171951ed61cb829"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 62.91,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_f4_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path01",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1366,13 +1366,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Left wing end",
-      "length_m": 119.64,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_g_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 121,
         "mean_spacing_m": 0.9956,
@@ -1392,10 +1385,17 @@
           "f"
         ],
         "cache_key": "2dadfdb061419257b7fa350c499c6872638f768af8644c1472835570fc71693a"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path01",
+      "label_end": "Left wing end",
+      "length_m": 119.64,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_g_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path02",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1419,13 +1419,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 71.1,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_g_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 73,
         "mean_spacing_m": 0.9829,
@@ -1443,10 +1436,17 @@
           "f"
         ],
         "cache_key": "05584fbbbee1841123291169c5c83db8dd0b99ae2da7335e632253323b281b2c"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 71.1,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_g_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path11",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1466,13 +1466,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Right wing end",
-      "length_m": 136.1595,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_g_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 137,
         "mean_spacing_m": 0.9987,
@@ -1490,10 +1483,17 @@
           "f"
         ],
         "cache_key": "8e64403dcdd68bed642e3c708db20c5de01c3eb50fb3b2c02229f0b6470480a5"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path11",
+      "label_end": "Right wing end",
+      "length_m": 136.1595,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_g_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path12",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1517,13 +1517,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 211.431,
-      "spacing_m": 1.0,
-      "video_file": "block23/block23_g_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 210,
         "mean_spacing_m": 1.0108,
@@ -1541,10 +1534,17 @@
           "f"
         ],
         "cache_key": "5593dfc7033128dcd9ad96fae96aaec30690a5aa6cdd4e21c57275fae2e6501b"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 211.431,
+      "spacing_m": 1.0,
+      "video_file": "block23/block23_g_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f5_path01",
+      "zone": "block3",
       "level_id": "block3_f5",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1564,13 +1564,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f5",
-      "zone": "block3",
-      "label_end": "Left wing end",
-      "length_m": 27.16,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f5_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 29,
         "mean_spacing_m": 0.964,
@@ -1586,10 +1579,17 @@
           "f"
         ],
         "cache_key": "cd7f15a946ba0a145c3a40a21f24227076936cc42bf276020d9da359bfd2f65e"
-      }
+      },
+      "floor_code": "f5",
+      "id": "block3_f5_path01",
+      "label_end": "Left wing end",
+      "length_m": 27.16,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f5_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f5_path02",
+      "zone": "block3",
       "level_id": "block3_f5",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1609,13 +1609,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f5",
-      "zone": "block3",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 10.7,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f5_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 12,
         "mean_spacing_m": 0.9423,
@@ -1633,10 +1626,17 @@
           "f"
         ],
         "cache_key": "e50f262b421bc075e839e18c2008cdd730f15952683b99cf76b9cd515985b053"
-      }
+      },
+      "floor_code": "f5",
+      "id": "block3_f5_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 10.7,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f5_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f5_path03",
+      "zone": "block3",
       "level_id": "block3_f5",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1656,13 +1656,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f5",
-      "zone": "block3",
-      "label_end": "Left wing, corridor 3",
-      "length_m": 16.5,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f5_path03.mp4",
-      "status": "published",
       "qa": {
         "node_count": 18,
         "mean_spacing_m": 0.9608,
@@ -1678,10 +1671,17 @@
           "f"
         ],
         "cache_key": "a7dc5ab35c2348b7e4e86c4dcae4f501f26d0ee5fc17eb677228ba634272b2d4"
-      }
+      },
+      "floor_code": "f5",
+      "id": "block3_f5_path03",
+      "label_end": "Left wing, corridor 3",
+      "length_m": 16.5,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f5_path03.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f5_path11",
+      "zone": "block3",
       "level_id": "block3_f5",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1701,13 +1701,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f5",
-      "zone": "block3",
-      "label_end": "Right wing end",
-      "length_m": 139.0,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f5_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 139,
         "mean_spacing_m": 1.006,
@@ -1725,10 +1718,17 @@
           "f"
         ],
         "cache_key": "91531d00c688a2020271a4757514891b7c3af8b4b5c58f6e5b9f812a5f94532d"
-      }
+      },
+      "floor_code": "f5",
+      "id": "block3_f5_path11",
+      "label_end": "Right wing end",
+      "length_m": 139.0,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f5_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f5_path12",
+      "zone": "block3",
       "level_id": "block3_f5",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1748,13 +1748,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f5",
-      "zone": "block3",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 66.08,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f5_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 68,
         "mean_spacing_m": 0.9838,
@@ -1772,10 +1765,17 @@
           "f"
         ],
         "cache_key": "eee7012d6bfe5ce6ef3877ebadd4310eaf2c24b5b55c638155084173c74073ce"
-      }
+      },
+      "floor_code": "f5",
+      "id": "block3_f5_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 66.08,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f5_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f6_path01",
+      "zone": "block3",
       "level_id": "block3_f6",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1795,13 +1795,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f6",
-      "zone": "block3",
-      "label_end": "Left wing end",
-      "length_m": 24.0,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f6_path01.mp4",
-      "status": "published",
       "qa": {
         "node_count": 25,
         "mean_spacing_m": 0.9931,
@@ -1817,10 +1810,17 @@
           "f"
         ],
         "cache_key": "b90f82a54eff2db98da036c677dffa6af32cac617245ad5483f6b2e842aa9970"
-      }
+      },
+      "floor_code": "f6",
+      "id": "block3_f6_path01",
+      "label_end": "Left wing end",
+      "length_m": 24.0,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f6_path01.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f6_path02",
+      "zone": "block3",
       "level_id": "block3_f6",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1840,13 +1840,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f6",
-      "zone": "block3",
-      "label_end": "Left wing, corridor 2",
-      "length_m": 14.0,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f6_path02.mp4",
-      "status": "published",
       "qa": {
         "node_count": 15,
         "mean_spacing_m": 0.9881,
@@ -1862,10 +1855,17 @@
           "f"
         ],
         "cache_key": "d4b1c055cf719f15d945377555d4938868792834146cc7972795c454f51541af"
-      }
+      },
+      "floor_code": "f6",
+      "id": "block3_f6_path02",
+      "label_end": "Left wing, corridor 2",
+      "length_m": 14.0,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f6_path02.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f6_path03",
+      "zone": "block3",
       "level_id": "block3_f6",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1885,13 +1885,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f6",
-      "zone": "block3",
-      "label_end": "Left wing, corridor 3",
-      "length_m": 10.67,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f6_path03.mp4",
-      "status": "published",
       "qa": {
         "node_count": 12,
         "mean_spacing_m": 0.9548,
@@ -1909,10 +1902,17 @@
           "f"
         ],
         "cache_key": "2489c0a8cc8306fc1a380f8d3f5350a451b89bd7bd8a1eb0c40bcab0e5e421fb"
-      }
+      },
+      "floor_code": "f6",
+      "id": "block3_f6_path03",
+      "label_end": "Left wing, corridor 3",
+      "length_m": 10.67,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f6_path03.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f6_path11",
+      "zone": "block3",
       "level_id": "block3_f6",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1932,13 +1932,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f6",
-      "zone": "block3",
-      "label_end": "Right wing end",
-      "length_m": 129.99,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f6_path11.mp4",
-      "status": "published",
       "qa": {
         "node_count": 131,
         "mean_spacing_m": 0.9986,
@@ -1956,10 +1949,17 @@
           "f"
         ],
         "cache_key": "bd48f3ff76bad36709d24e19acc53482d5f6e05e4ce424ffa530206ce0640895"
-      }
+      },
+      "floor_code": "f6",
+      "id": "block3_f6_path11",
+      "label_end": "Right wing end",
+      "length_m": 129.99,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f6_path11.mp4",
+      "status": "published"
     },
     {
-      "id": "block3_f6_path12",
+      "zone": "block3",
       "level_id": "block3_f6",
       "label_start": "Lift lobby",
       "polyline": [
@@ -1979,13 +1979,6 @@
         "needs_geometry": false,
         "polyline_source": "auto_generated"
       },
-      "floor_code": "f6",
-      "zone": "block3",
-      "label_end": "Right wing, corridor 2",
-      "length_m": 35.38,
-      "spacing_m": 1.0,
-      "video_file": "block3/block3_f6_path12.mp4",
-      "status": "published",
       "qa": {
         "node_count": 36,
         "mean_spacing_m": 1.0061,
@@ -2003,10 +1996,17 @@
           "f"
         ],
         "cache_key": "7c5210ed4bd7a21809279a0c4f3f48ea12782061c287772385cdfd00edf4cdef"
-      }
+      },
+      "floor_code": "f6",
+      "id": "block3_f6_path12",
+      "label_end": "Right wing, corridor 2",
+      "length_m": 35.38,
+      "spacing_m": 1.0,
+      "video_file": "block3/block3_f6_path12.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path21",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Corridor door",
       "polyline": [
@@ -2023,13 +2023,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 15.7,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f1_path21.mp4",
-      "status": "published",
       "qa": {
         "node_count": 27,
         "mean_spacing_m": 0.5987,
@@ -2046,10 +2039,17 @@
           "f"
         ],
         "cache_key": "4924e5a90862132504145e2a344a99b3171baa5ef58cf98e97193f5b6fd73565"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path21",
+      "label_end": "Biotechnology Lab",
+      "length_m": 15.7,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f1_path21.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path22",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Corridor door",
       "polyline": [
@@ -2066,13 +2066,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 9.4,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f1_path22.mp4",
-      "status": "published",
       "qa": {
         "node_count": 17,
         "mean_spacing_m": 0.5791,
@@ -2089,10 +2082,17 @@
           "f"
         ],
         "cache_key": "d9b368e0e698fafdc17c4cc541049f96c34e730a7ccad0d17151bf1158d874a5"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path22",
+      "label_end": "Biotechnology Lab",
+      "length_m": 9.4,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f1_path22.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path23",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Corridor door",
       "polyline": [
@@ -2109,13 +2109,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 8.1,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f1_path23.mp4",
-      "status": "published",
       "qa": {
         "node_count": 15,
         "mean_spacing_m": 0.5593,
@@ -2132,10 +2125,17 @@
           "f"
         ],
         "cache_key": "3445da722f79b33f7cd7c8d695f04588a130dc0e48542305264c97f3e02333c8"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path23",
+      "label_end": "Computer Lab",
+      "length_m": 8.1,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f1_path23.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f1_path24",
+      "zone": "block23",
       "level_id": "block23_f1",
       "label_start": "Corridor door",
       "polyline": [
@@ -2152,13 +2152,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f1",
-      "zone": "block23",
-      "label_end": "Moot Court",
-      "length_m": 12.3,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f1_path24.mp4",
-      "status": "published",
       "qa": {
         "node_count": 22,
         "mean_spacing_m": 0.573,
@@ -2175,10 +2168,17 @@
           "f"
         ],
         "cache_key": "c6c9168cf01e8764d7f73df07a8b664329f3d8a189b8915312abbf9afc25ea83"
-      }
+      },
+      "floor_code": "f1",
+      "id": "block23_f1_path24",
+      "label_end": "Moot Court",
+      "length_m": 12.3,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f1_path24.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path21",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Corridor door",
       "polyline": [
@@ -2195,13 +2195,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 7.7,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f2_path21.mp4",
-      "status": "published",
       "qa": {
         "node_count": 14,
         "mean_spacing_m": 0.5715,
@@ -2218,10 +2211,17 @@
           "f"
         ],
         "cache_key": "b875da9a5cc084d76f878ccd2f536a84360218cb38a199096dfdb307380f5281"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path21",
+      "label_end": "Biotechnology Lab",
+      "length_m": 7.7,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f2_path21.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path22",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Corridor door",
       "polyline": [
@@ -2238,13 +2238,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 10.3,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f2_path22.mp4",
-      "status": "published",
       "qa": {
         "node_count": 19,
         "mean_spacing_m": 0.557,
@@ -2261,10 +2254,17 @@
           "f"
         ],
         "cache_key": "162970233e1149cd3aa481506a68d3568eb94cb71c6a148f9b5ef4fde8b906cd"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path22",
+      "label_end": "Biotechnology Lab",
+      "length_m": 10.3,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f2_path22.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path23",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Corridor door",
       "polyline": [
@@ -2281,13 +2281,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 12.8,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f2_path23.mp4",
-      "status": "published",
       "qa": {
         "node_count": 23,
         "mean_spacing_m": 0.5757,
@@ -2304,10 +2297,17 @@
           "f"
         ],
         "cache_key": "6501f1539bcc3a3528068cce1a39227b1cef8110ea84fe9dac58e4572d8a99ea"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path23",
+      "label_end": "Computer Lab",
+      "length_m": 12.8,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f2_path23.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path24",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Corridor door",
       "polyline": [
@@ -2324,13 +2324,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 9.2,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f2_path24.mp4",
-      "status": "published",
       "qa": {
         "node_count": 16,
         "mean_spacing_m": 0.6043,
@@ -2347,10 +2340,17 @@
           "f"
         ],
         "cache_key": "47ab3bf5e58736833d4a4596a472b9468341749b8f82c192a1457a190bfad104"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path24",
+      "label_end": "Biotechnology Lab",
+      "length_m": 9.2,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f2_path24.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f2_path25",
+      "zone": "block23",
       "level_id": "block23_f2",
       "label_start": "Corridor door",
       "polyline": [
@@ -2367,13 +2367,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f2",
-      "zone": "block23",
-      "label_end": "Biotechnology Lab",
-      "length_m": 8.6,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f2_path25.mp4",
-      "status": "published",
       "qa": {
         "node_count": 15,
         "mean_spacing_m": 0.6047,
@@ -2390,10 +2383,17 @@
           "f"
         ],
         "cache_key": "9aaeaeff6546c5478cd47687a51d6ec0fdd159eeef42d4b39f637a3329eee02d"
-      }
+      },
+      "floor_code": "f2",
+      "id": "block23_f2_path25",
+      "label_end": "Biotechnology Lab",
+      "length_m": 8.6,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f2_path25.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path21",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2410,13 +2410,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Chemistry Lab 1",
-      "length_m": 9.8,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path21.mp4",
-      "status": "published",
       "qa": {
         "node_count": 18,
         "mean_spacing_m": 0.5607,
@@ -2433,10 +2426,17 @@
           "f"
         ],
         "cache_key": "8ad226ba954f3f253dc5242e4da567fa8f7be29a508cb15b758f40082871ca4c"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path21",
+      "label_end": "Chemistry Lab 1",
+      "length_m": 9.8,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path21.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path22",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2453,13 +2453,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Chemistry Lab 2",
-      "length_m": 5.6,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path22.mp4",
-      "status": "published",
       "qa": {
         "node_count": 11,
         "mean_spacing_m": 0.5333,
@@ -2477,10 +2470,17 @@
           "f"
         ],
         "cache_key": "3620e4ce374e60a8b36134a37cab960ee320b83730e898da19235303d160115f"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path22",
+      "label_end": "Chemistry Lab 2",
+      "length_m": 5.6,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path22.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path23",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2497,13 +2497,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Basic Electrical And Basic Electronics Lab",
-      "length_m": 9.0,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path23.mp4",
-      "status": "published",
       "qa": {
         "node_count": 16,
         "mean_spacing_m": 0.591,
@@ -2520,10 +2513,17 @@
           "f"
         ],
         "cache_key": "2501506dadb3d4ba698cfe78b3cbbc6bb1e924f5f65fed2dd0fb8f73baa5314b"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path23",
+      "label_end": "Basic Electrical And Basic Electronics Lab",
+      "length_m": 9.0,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path23.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path24",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2540,13 +2540,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Robotics And Ai Lab",
-      "length_m": 7.3,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path24.mp4",
-      "status": "published",
       "qa": {
         "node_count": 13,
         "mean_spacing_m": 0.5862,
@@ -2564,10 +2557,17 @@
           "f"
         ],
         "cache_key": "1243fe34a2cb839107138a2b9005c45f36ac8061e3a60f00d85406cd1bc0e185"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path24",
+      "label_end": "Robotics And Ai Lab",
+      "length_m": 7.3,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path24.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path25",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2584,13 +2584,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 5.8,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path25.mp4",
-      "status": "published",
       "qa": {
         "node_count": 11,
         "mean_spacing_m": 0.5665,
@@ -2607,10 +2600,17 @@
           "f"
         ],
         "cache_key": "34c3834a95385f00b6e873c1a3a4608badbf0e58b919ee8a7d683ef86bf9b941"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path25",
+      "label_end": "Computer Lab",
+      "length_m": 5.8,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path25.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path26",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2627,13 +2627,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 9.6,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path26.mp4",
-      "status": "published",
       "qa": {
         "node_count": 17,
         "mean_spacing_m": 0.5833,
@@ -2650,10 +2643,17 @@
           "f"
         ],
         "cache_key": "0ed070509b95b83e259b7836b0a1a8e8db522425fdb46315bcfddea82e44cfd9"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path26",
+      "label_end": "Computer Lab",
+      "length_m": 9.6,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path26.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f3_path27",
+      "zone": "block23",
       "level_id": "block23_f3",
       "label_start": "Corridor door",
       "polyline": [
@@ -2670,13 +2670,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f3",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 5.2,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f3_path27.mp4",
-      "status": "published",
       "qa": {
         "node_count": 9,
         "mean_spacing_m": 0.5987,
@@ -2693,10 +2686,17 @@
           "f"
         ],
         "cache_key": "fd58baf9a81ac6caec52fbd29da71c34bd64bb23a4802568427926e492a7360e"
-      }
+      },
+      "floor_code": "f3",
+      "id": "block23_f3_path27",
+      "label_end": "Computer Lab",
+      "length_m": 5.2,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f3_path27.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path21",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2713,13 +2713,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Electrical Lab",
-      "length_m": 5.5,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path21.mp4",
-      "status": "published",
       "qa": {
         "node_count": 10,
         "mean_spacing_m": 0.5962,
@@ -2737,10 +2730,17 @@
           "f"
         ],
         "cache_key": "dd3f522992312e5c0869d20a402042177abb3727ebfaa648d3081a8e7123bdc5"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path21",
+      "label_end": "Electrical Lab",
+      "length_m": 5.5,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path21.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path22",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2757,13 +2757,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Electrical Lab",
-      "length_m": 7.5,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path22.mp4",
-      "status": "published",
       "qa": {
         "node_count": 14,
         "mean_spacing_m": 0.5666,
@@ -2780,10 +2773,17 @@
           "f"
         ],
         "cache_key": "a351de2a6fb197869472065cfcc24677cd6adc8be08676fd8b10ad2778181dc5"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path22",
+      "label_end": "Electrical Lab",
+      "length_m": 7.5,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path22.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path23",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2800,13 +2800,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Bio Lab",
-      "length_m": 8.9,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path23.mp4",
-      "status": "published",
       "qa": {
         "node_count": 16,
         "mean_spacing_m": 0.5843,
@@ -2823,10 +2816,17 @@
           "f"
         ],
         "cache_key": "d27897cd43d00117d38cb288d6e7b7f93210d277293431cf4475f1bdc9a11b32"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path23",
+      "label_end": "Bio Lab",
+      "length_m": 8.9,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path23.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path24",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2843,13 +2843,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Dark Room Physics Lab",
-      "length_m": 10.8,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path24.mp4",
-      "status": "published",
       "qa": {
         "node_count": 19,
         "mean_spacing_m": 0.5852,
@@ -2866,10 +2859,17 @@
           "f"
         ],
         "cache_key": "23f73b210685ed4c8e382b69a8565fb721d63fe56f9b8481877c482f1e7640c8"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path24",
+      "label_end": "Dark Room Physics Lab",
+      "length_m": 10.8,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path24.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path25",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2886,13 +2886,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Physics Lab",
-      "length_m": 6.9,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path25.mp4",
-      "status": "published",
       "qa": {
         "node_count": 12,
         "mean_spacing_m": 0.6152,
@@ -2910,10 +2903,17 @@
           "f"
         ],
         "cache_key": "f121c1a95061b215a786cfb398d643c864419e7d16dbf2ea92b4d80972ed03a6"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path25",
+      "label_end": "Physics Lab",
+      "length_m": 6.9,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path25.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path26",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2930,13 +2930,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 4.9,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path26.mp4",
-      "status": "published",
       "qa": {
         "node_count": 10,
         "mean_spacing_m": 0.5293,
@@ -2953,10 +2946,17 @@
           "f"
         ],
         "cache_key": "0529fa77fa3d0605fe5572a56ae7684ff0cc16c2882d060a35e035f0e89743c3"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path26",
+      "label_end": "Computer Lab",
+      "length_m": 4.9,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path26.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path27",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -2973,13 +2973,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 8.9,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path27.mp4",
-      "status": "published",
       "qa": {
         "node_count": 16,
         "mean_spacing_m": 0.5843,
@@ -2996,10 +2989,17 @@
           "f"
         ],
         "cache_key": "888000aa541c502f5492e54bbd961a55d46877b080b0bc97b06e9770099e386b"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path27",
+      "label_end": "Computer Lab",
+      "length_m": 8.9,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path27.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_f4_path28",
+      "zone": "block23",
       "level_id": "block23_f4",
       "label_start": "Corridor door",
       "polyline": [
@@ -3016,13 +3016,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "f4",
-      "zone": "block23",
-      "label_end": "Language Lab",
-      "length_m": 10.6,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_f4_path28.mp4",
-      "status": "published",
       "qa": {
         "node_count": 19,
         "mean_spacing_m": 0.5814,
@@ -3040,10 +3033,17 @@
           "f"
         ],
         "cache_key": "3544fba5f4528e0adc3e554b8997ef39a54f4239a8e9f70ac0704e7b67a93ac1"
-      }
+      },
+      "floor_code": "f4",
+      "id": "block23_f4_path28",
+      "label_end": "Language Lab",
+      "length_m": 10.6,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_f4_path28.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path21",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Corridor door",
       "polyline": [
@@ -3060,13 +3060,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 6.7,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_g_path21.mp4",
-      "status": "published",
       "qa": {
         "node_count": 12,
         "mean_spacing_m": 0.5969,
@@ -3084,10 +3077,17 @@
           "f"
         ],
         "cache_key": "e2c17ba15e078892c88dc7a9f8adc6c58322de556f2655d2da39f86b69250c3c"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path21",
+      "label_end": "Computer Lab",
+      "length_m": 6.7,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_g_path21.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path22",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Corridor door",
       "polyline": [
@@ -3104,13 +3104,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 5.3,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_g_path22.mp4",
-      "status": "published",
       "qa": {
         "node_count": 10,
         "mean_spacing_m": 0.5587,
@@ -3127,10 +3120,17 @@
           "f"
         ],
         "cache_key": "272abee49ddf617e8efdfb1411b921cbfc959cfe6caa5e9f068b4c52290f6de2"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path22",
+      "label_end": "Computer Lab",
+      "length_m": 5.3,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_g_path22.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path23",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Corridor door",
       "polyline": [
@@ -3147,13 +3147,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Computer Lab",
-      "length_m": 5.5,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_g_path23.mp4",
-      "status": "published",
       "qa": {
         "node_count": 10,
         "mean_spacing_m": 0.5962,
@@ -3170,10 +3163,17 @@
           "f"
         ],
         "cache_key": "5ce8d850985b4970edd5bb1d506735cf3f705d682858f91a5beb4b3b012efbcc"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path23",
+      "label_end": "Computer Lab",
+      "length_m": 5.5,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_g_path23.mp4",
+      "status": "published"
     },
     {
-      "id": "block23_g_path24",
+      "zone": "block23",
       "level_id": "block23_g",
       "label_start": "Corridor door",
       "polyline": [
@@ -3190,13 +3190,6 @@
       "reverse_of": null,
       "version": 1,
       "params": {},
-      "floor_code": "g",
-      "zone": "block23",
-      "label_end": "Board Room",
-      "length_m": 11.5,
-      "spacing_m": 0.6,
-      "video_file": "raw/block23/block23_g_path24.mp4",
-      "status": "published",
       "qa": {
         "node_count": 21,
         "mean_spacing_m": 0.5683,
@@ -3213,1565 +3206,1508 @@
           "f"
         ],
         "cache_key": "1c2d7d4f27527f85bb1a83aab74b13beb108566e391394b43d65dadd285826f3"
-      }
+      },
+      "floor_code": "g",
+      "id": "block23_g_path24",
+      "label_end": "Board Room",
+      "length_m": 11.5,
+      "spacing_m": 0.6,
+      "video_file": "raw/block23/block23_g_path24.mp4",
+      "status": "published"
     }
   ],
   "links": [
     {
-      "path_b": "block23_f1_path11",
-      "kind": "junction",
-      "path_a": "block23_f1_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_a82033c634",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f1_path11",
+      "kind": "junction",
+      "path_a": "block23_f1_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path11",
-      "kind": "junction",
-      "path_a": "block23_f2_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_724188d0c9",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f2_path11",
+      "kind": "junction",
+      "path_a": "block23_f2_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f3_path11",
-      "kind": "junction",
-      "path_a": "block23_f3_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_8b022af768",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f3_path11",
+      "kind": "junction",
+      "path_a": "block23_f3_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_g_path11",
-      "kind": "junction",
-      "path_a": "block23_g_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_f0ea45b560",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_g_path11",
+      "kind": "junction",
+      "path_a": "block23_g_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path11",
-      "kind": "junction",
-      "path_a": "block3_f5_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_a2a08646d6",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block3_f5_path11",
+      "kind": "junction",
+      "path_a": "block3_f5_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path11",
-      "kind": "junction",
-      "path_a": "block3_f6_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "hint_0ba0ba9fe1",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block3_f6_path11",
+      "kind": "junction",
+      "path_a": "block3_f6_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block1_g_path02",
-      "kind": "junction",
-      "path_a": "block1_g_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_951debd7e2",
       "s_b": 0.0,
-      "label": null
-    },
-    {
-      "path_b": "block1_g_path03",
+      "label": null,
+      "path_b": "block1_g_path02",
       "kind": "junction",
       "path_a": "block1_g_path01",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "prop_ce3e854863",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block1_g_path03",
+      "kind": "junction",
+      "path_a": "block1_g_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block1_f2_path02",
-      "kind": "junction",
-      "path_a": "block1_f2_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_21c05cf4b3",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block1_f2_path02",
+      "kind": "junction",
+      "path_a": "block1_f2_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block1_f4_path02",
-      "kind": "junction",
-      "path_a": "block1_f4_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_0af686d6ea",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block1_f4_path02",
+      "kind": "junction",
+      "path_a": "block1_f4_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_g_path02",
-      "kind": "junction",
-      "path_a": "block23_g_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_bf8bc88373",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_g_path02",
+      "kind": "junction",
+      "path_a": "block23_g_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_g_path12",
-      "kind": "junction",
-      "path_a": "block23_g_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_bed5d95bf3",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_g_path12",
+      "kind": "junction",
+      "path_a": "block23_g_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f1_path02",
-      "kind": "junction",
-      "path_a": "block23_f1_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_f64b57e222",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f1_path02",
+      "kind": "junction",
+      "path_a": "block23_f1_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f1_path12",
-      "kind": "junction",
-      "path_a": "block23_f1_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_269fb350ca",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f1_path12",
+      "kind": "junction",
+      "path_a": "block23_f1_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path02",
-      "kind": "junction",
-      "path_a": "block23_f2_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_ece4fa7186",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f2_path02",
+      "kind": "junction",
+      "path_a": "block23_f2_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path12",
-      "kind": "junction",
-      "path_a": "block23_f2_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_ff80483ff3",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f2_path12",
+      "kind": "junction",
+      "path_a": "block23_f2_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f3_path12",
-      "kind": "junction",
-      "path_a": "block23_f3_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_448f75a719",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f3_path12",
+      "kind": "junction",
+      "path_a": "block23_f3_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f4_path12",
-      "kind": "junction",
-      "path_a": "block23_f4_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_b9a2a659c5",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block23_f4_path12",
+      "kind": "junction",
+      "path_a": "block23_f4_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path02",
-      "kind": "junction",
-      "path_a": "block3_f5_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_8ae1ad9b88",
       "s_b": 0.0,
-      "label": null
-    },
-    {
-      "path_b": "block3_f5_path03",
+      "label": null,
+      "path_b": "block3_f5_path02",
       "kind": "junction",
       "path_a": "block3_f5_path01",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "prop_dfbabf1064",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block3_f5_path03",
+      "kind": "junction",
+      "path_a": "block3_f5_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path12",
-      "kind": "junction",
-      "path_a": "block3_f5_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_e731fae7a8",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block3_f5_path12",
+      "kind": "junction",
+      "path_a": "block3_f5_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path02",
-      "kind": "junction",
-      "path_a": "block3_f6_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_74e52579b4",
       "s_b": 0.0,
-      "label": null
-    },
-    {
-      "path_b": "block3_f6_path03",
+      "label": null,
+      "path_b": "block3_f6_path02",
       "kind": "junction",
       "path_a": "block3_f6_path01",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "prop_942864441f",
       "s_b": 0.0,
-      "label": null
+      "label": null,
+      "path_b": "block3_f6_path03",
+      "kind": "junction",
+      "path_a": "block3_f6_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path12",
-      "kind": "junction",
-      "path_a": "block3_f6_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "prop_926564b15d",
       "s_b": 0.0,
-      "label": null
-    },
-    {
-      "path_b": "block1_f1_path01",
-      "kind": "stairs",
-      "path_a": "block1_g_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block1_g_path01_block1_f1_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 1"
-    },
-    {
-      "path_b": "block1_f2_path01",
-      "kind": "stairs",
-      "path_a": "block1_f1_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block1_f1_path01_block1_f2_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 2"
-    },
-    {
-      "path_b": "block1_f3_path01",
-      "kind": "stairs",
-      "path_a": "block1_f2_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block1_f2_path01_block1_f3_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 3"
-    },
-    {
-      "path_b": "block1_f4_path01",
-      "kind": "stairs",
-      "path_a": "block1_f3_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block1_f3_path01_block1_f4_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 4"
-    },
-    {
-      "path_b": "block23_f1_path01",
-      "kind": "stairs",
-      "path_a": "block23_g_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block23_g_path01_block23_f1_path01",
-      "s_b": 0.0,
-      "label": "Lift/Stairs to Floor 1"
-    },
-    {
-      "path_b": "block23_f2_path01",
-      "kind": "stairs",
-      "path_a": "block23_f1_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block23_f1_path01_block23_f2_path01",
-      "s_b": 0.0,
-      "label": "Lift/Stairs to Floor 2"
-    },
-    {
-      "path_b": "block23_f3_path01",
-      "kind": "stairs",
-      "path_a": "block23_f2_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block23_f2_path01_block23_f3_path01",
-      "s_b": 0.0,
-      "label": "Lift/Stairs to Floor 3"
-    },
-    {
-      "path_b": "block23_f4_path11",
-      "kind": "stairs",
-      "path_a": "block23_f3_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block23_f3_path01_block23_f4_path11",
-      "s_b": 0.0,
-      "label": "Lift/Stairs to Floor 4"
-    },
-    {
-      "path_b": "block3_f5_path01",
-      "kind": "stairs",
-      "path_a": "block23_f4_path11",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block23_f4_path11_block3_f5_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 5 (Block 3)"
-    },
-    {
-      "path_b": "block3_f6_path01",
-      "kind": "stairs",
-      "path_a": "block3_f5_path01",
-      "status": "confirmed",
-      "s_a": 0.0,
-      "id": "stairs_block3_f5_path01_block3_f6_path01",
-      "s_b": 0.0,
-      "label": "Stairs to Floor 6 (Block 3)"
-    },
-    {
-      "path_b": "block1_f4_path03",
+      "label": null,
+      "path_b": "block3_f6_path12",
       "kind": "junction",
-      "path_a": "block1_f4_path01",
-      "status": "confirmed",
+      "path_a": "block3_f6_path11",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "j_b1f4_01_03",
       "s_b": 0.0,
-      "label": "Floor 4 Branch 3"
-    },
-    {
-      "path_b": "block1_f4_path04",
+      "label": "Floor 4 Branch 3",
+      "path_b": "block1_f4_path03",
       "kind": "junction",
       "path_a": "block1_f4_path01",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "j_b1f4_01_04",
       "s_b": 0.0,
-      "label": "Floor 4 Branch 4"
+      "label": "Floor 4 Branch 4",
+      "path_b": "block1_f4_path04",
+      "kind": "junction",
+      "path_a": "block1_f4_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f1_path01",
-      "kind": "lift",
-      "path_a": "block23_g_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block23_g_path01_block23_f1_path01",
       "s_b": 0.0,
-      "label": "Lift to Floor 1"
+      "label": "Lift to Floor 1",
+      "path_b": "block23_f1_path01",
+      "kind": "lift",
+      "path_a": "block23_g_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path01",
-      "kind": "lift",
-      "path_a": "block23_f1_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block23_f1_path01_block23_f2_path01",
       "s_b": 0.0,
-      "label": "Lift to Floor 2"
+      "label": "Lift to Floor 2",
+      "path_b": "block23_f2_path01",
+      "kind": "lift",
+      "path_a": "block23_f1_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f3_path01",
-      "kind": "lift",
-      "path_a": "block23_f2_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block23_f2_path01_block23_f3_path01",
       "s_b": 0.0,
-      "label": "Lift to Floor 3"
+      "label": "Lift to Floor 3",
+      "path_b": "block23_f3_path01",
+      "kind": "lift",
+      "path_a": "block23_f2_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f4_path11",
-      "kind": "lift",
-      "path_a": "block23_f3_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block23_f3_path01_block23_f4_path11",
       "s_b": 0.0,
-      "label": "Lift to Floor 4"
+      "label": "Lift to Floor 4",
+      "path_b": "block23_f4_path11",
+      "kind": "lift",
+      "path_a": "block23_f3_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path01",
-      "kind": "lift",
-      "path_a": "block23_f4_path11",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block23_f4_path11_block3_f5_path01",
       "s_b": 0.0,
-      "label": "Lift to Floor 5 (Block 3)"
+      "label": "Lift to Floor 5 (Block 3)",
+      "path_b": "block3_f5_path01",
+      "kind": "lift",
+      "path_a": "block23_f4_path11",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path01",
-      "kind": "lift",
-      "path_a": "block3_f5_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lift_block3_f5_path01_block3_f6_path01",
       "s_b": 0.0,
-      "label": "Lift to Floor 6 (Block 3)"
+      "label": "Lift to Floor 6 (Block 3)",
+      "path_b": "block3_f6_path01",
+      "kind": "lift",
+      "path_a": "block3_f5_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_g_path12",
-      "kind": "junction",
-      "path_a": "block23_g_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_g_path01_block23_g_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_g_path12",
+      "kind": "junction",
+      "path_a": "block23_g_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_g_path11",
-      "kind": "junction",
-      "path_a": "block23_g_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_g_path02_block23_g_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block23_g_path12",
+      "label": "Lobby junction",
+      "path_b": "block23_g_path11",
       "kind": "junction",
       "path_a": "block23_g_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block23_g_path02_block23_g_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_g_path12",
+      "kind": "junction",
+      "path_a": "block23_g_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f1_path12",
-      "kind": "junction",
-      "path_a": "block23_f1_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_f1_path01_block23_f1_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_f1_path12",
+      "kind": "junction",
+      "path_a": "block23_f1_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f1_path11",
-      "kind": "junction",
-      "path_a": "block23_f1_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_f1_path02_block23_f1_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block23_f1_path12",
+      "label": "Lobby junction",
+      "path_b": "block23_f1_path11",
       "kind": "junction",
       "path_a": "block23_f1_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block23_f1_path02_block23_f1_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_f1_path12",
+      "kind": "junction",
+      "path_a": "block23_f1_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path12",
-      "kind": "junction",
-      "path_a": "block23_f2_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_f2_path01_block23_f2_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_f2_path12",
+      "kind": "junction",
+      "path_a": "block23_f2_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f2_path11",
-      "kind": "junction",
-      "path_a": "block23_f2_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_f2_path02_block23_f2_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block23_f2_path12",
+      "label": "Lobby junction",
+      "path_b": "block23_f2_path11",
       "kind": "junction",
       "path_a": "block23_f2_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block23_f2_path02_block23_f2_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_f2_path12",
+      "kind": "junction",
+      "path_a": "block23_f2_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block23_f3_path12",
-      "kind": "junction",
-      "path_a": "block23_f3_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block23_f3_path01_block23_f3_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block23_f3_path12",
+      "kind": "junction",
+      "path_a": "block23_f3_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path12",
-      "kind": "junction",
-      "path_a": "block3_f5_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f5_path01_block3_f5_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path12",
+      "kind": "junction",
+      "path_a": "block3_f5_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path11",
-      "kind": "junction",
-      "path_a": "block3_f5_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f5_path02_block3_f5_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block3_f5_path12",
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path11",
       "kind": "junction",
       "path_a": "block3_f5_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block3_f5_path02_block3_f5_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path12",
+      "kind": "junction",
+      "path_a": "block3_f5_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path12",
-      "kind": "junction",
-      "path_a": "block3_f6_path01",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f6_path01_block3_f6_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path12",
+      "kind": "junction",
+      "path_a": "block3_f6_path01",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path11",
-      "kind": "junction",
-      "path_a": "block3_f6_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f6_path02_block3_f6_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block3_f6_path12",
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path11",
       "kind": "junction",
       "path_a": "block3_f6_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block3_f6_path02_block3_f6_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path12",
+      "kind": "junction",
+      "path_a": "block3_f6_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block1_f4_path03",
-      "kind": "junction",
-      "path_a": "block1_f4_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block1_f4_path02_block1_f4_path03",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block1_f4_path04",
+      "label": "Lobby junction",
+      "path_b": "block1_f4_path03",
       "kind": "junction",
       "path_a": "block1_f4_path02",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block1_f4_path02_block1_f4_path04",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
+      "label": "Lobby junction",
       "path_b": "block1_f4_path04",
       "kind": "junction",
-      "path_a": "block1_f4_path03",
-      "status": "confirmed",
+      "path_a": "block1_f4_path02",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block1_f4_path03_block1_f4_path04",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block1_f4_path04",
+      "kind": "junction",
+      "path_a": "block1_f4_path03",
+      "status": "confirmed"
     },
     {
-      "path_b": "block1_g_path03",
-      "kind": "junction",
-      "path_a": "block1_g_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block1_g_path02_block1_g_path03",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block1_g_path03",
+      "kind": "junction",
+      "path_a": "block1_g_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path03",
-      "kind": "junction",
-      "path_a": "block3_f5_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f5_path02_block3_f5_path03",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path03",
+      "kind": "junction",
+      "path_a": "block3_f5_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f5_path11",
-      "kind": "junction",
-      "path_a": "block3_f5_path03",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f5_path03_block3_f5_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block3_f5_path12",
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path11",
       "kind": "junction",
       "path_a": "block3_f5_path03",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block3_f5_path03_block3_f5_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f5_path12",
+      "kind": "junction",
+      "path_a": "block3_f5_path03",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path03",
-      "kind": "junction",
-      "path_a": "block3_f6_path02",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f6_path02_block3_f6_path03",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path03",
+      "kind": "junction",
+      "path_a": "block3_f6_path02",
+      "status": "confirmed"
     },
     {
-      "path_b": "block3_f6_path11",
-      "kind": "junction",
-      "path_a": "block3_f6_path03",
-      "status": "confirmed",
       "s_a": 0.0,
       "id": "lobby_block3_f6_path03_block3_f6_path11",
       "s_b": 0.0,
-      "label": "Lobby junction"
-    },
-    {
-      "path_b": "block3_f6_path12",
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path11",
       "kind": "junction",
       "path_a": "block3_f6_path03",
-      "status": "confirmed",
+      "status": "confirmed"
+    },
+    {
       "s_a": 0.0,
       "id": "lobby_block3_f6_path03_block3_f6_path12",
       "s_b": 0.0,
-      "label": "Lobby junction"
+      "label": "Lobby junction",
+      "path_b": "block3_f6_path12",
+      "kind": "junction",
+      "path_a": "block3_f6_path03",
+      "status": "confirmed"
+    },
+    {
+      "s_a": 0.0,
+      "id": "stairs_block1_f1_path01_block1_f2_path01",
+      "s_b": 0.0,
+      "label": "Stairs to Floor 2",
+      "path_b": "block1_f2_path01",
+      "kind": "stairs",
+      "path_a": "block1_f1_path01",
+      "status": "confirmed"
+    },
+    {
+      "s_a": 0.0,
+      "id": "stairs_block1_f2_path01_block1_f3_path01",
+      "s_b": 0.0,
+      "label": "Stairs to Floor 3",
+      "path_b": "block1_f3_path01",
+      "kind": "stairs",
+      "path_a": "block1_f2_path01",
+      "status": "confirmed"
+    },
+    {
+      "s_a": 0.0,
+      "id": "stairs_block1_f3_path01_block1_f4_path01",
+      "s_b": 0.0,
+      "label": "Stairs to Floor 4",
+      "path_b": "block1_f4_path01",
+      "kind": "stairs",
+      "path_a": "block1_f3_path01",
+      "status": "confirmed"
+    },
+    {
+      "s_a": 0.0,
+      "id": "stairs_block1_g_path01_block1_f1_path01",
+      "s_b": 0.0,
+      "label": "Stairs to Floor 1",
+      "path_b": "block1_f1_path01",
+      "kind": "stairs",
+      "path_a": "block1_g_path01",
+      "status": "confirmed"
     }
   ],
   "places": [
     {
-      "tags": [
-        "block1",
-        "f1"
-      ],
-      "name": "BLOCK1 F1 (Main)",
-      "aliases": [],
-      "s_m": 0.0,
-      "x": 200.0,
-      "description": "Auto-onboarded block1_f1_path01",
       "id": "block1_f1-01",
       "category": "hall",
       "path_id": "block1_f1_path01",
       "level_id": "block1_f1",
       "y": 450.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK1 F1 (Main)",
+      "aliases": [],
       "tags": [
         "block1",
-        "f2"
+        "f1"
       ],
-      "name": "BLOCK1 F2 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
-      "description": "Auto-onboarded block1_f2_path01",
+      "description": "Auto-onboarded block1_f1_path01"
+    },
+    {
       "id": "block1_f2-01",
       "category": "hall",
       "path_id": "block1_f2_path01",
       "level_id": "block1_f2",
       "y": 450.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK1 F2 (Main)",
+      "aliases": [],
       "tags": [
         "block1",
-        "f3"
+        "f2"
       ],
-      "name": "BLOCK1 F3 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
-      "description": "Auto-onboarded block1_f3_path01",
+      "description": "Auto-onboarded block1_f2_path01"
+    },
+    {
       "id": "block1_f3-01",
       "category": "hall",
       "path_id": "block1_f3_path01",
       "level_id": "block1_f3",
       "y": 450.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK1 F3 (Main)",
+      "aliases": [],
       "tags": [
         "block1",
-        "f4"
+        "f3"
       ],
-      "name": "BLOCK1 F4 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
-      "description": "Auto-onboarded block1_f4_path01",
+      "description": "Auto-onboarded block1_f3_path01"
+    },
+    {
       "id": "block1_f4-01",
       "category": "hall",
       "path_id": "block1_f4_path01",
       "level_id": "block1_f4",
       "y": 450.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK1 F4 (Main)",
+      "aliases": [],
       "tags": [
         "block1",
-        "g"
+        "f4"
       ],
-      "name": "BLOCK1 G (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
-      "description": "Auto-onboarded block1_g_path01",
+      "description": "Auto-onboarded block1_f4_path01"
+    },
+    {
       "id": "block1_g-01",
       "category": "hall",
       "path_id": "block1_g_path01",
       "level_id": "block1_g",
       "y": 450.0,
-      "building_id": null
+      "building_id": null,
+      "name": "BLOCK1 G (Main)",
+      "aliases": [],
+      "tags": [
+        "block1",
+        "g"
+      ],
+      "s_m": 0.0,
+      "x": 200.0,
+      "description": "Auto-onboarded block1_g_path01"
     },
     {
-      "tags": [
-        "block23",
-        "f1"
-      ],
-      "name": "BLOCK23 F1 (Main)",
-      "aliases": [],
-      "s_m": 0.0,
-      "x": 1200.0,
-      "description": "Auto-onboarded block23_f1_path01",
       "id": "block23_f1-01",
       "category": "hall",
       "path_id": "block23_f1_path01",
       "level_id": "block23_f1",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F1 (Main)",
+      "aliases": [],
       "tags": [
         "block23",
         "f1"
       ],
-      "name": "BLOCK23 F1 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f1_path11",
+      "description": "Auto-onboarded block23_f1_path01"
+    },
+    {
       "id": "block23_f1-11",
       "category": "hall",
       "path_id": "block23_f1_path11",
       "level_id": "block23_f1",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F1 (Right)",
+      "aliases": [],
       "tags": [
         "block23",
-        "f2"
+        "f1"
       ],
-      "name": "BLOCK23 F2 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f2_path01",
+      "description": "Auto-onboarded block23_f1_path11"
+    },
+    {
       "id": "block23_f2-01",
       "category": "hall",
       "path_id": "block23_f2_path01",
       "level_id": "block23_f2",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F2 (Main)",
+      "aliases": [],
       "tags": [
         "block23",
         "f2"
       ],
-      "name": "BLOCK23 F2 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f2_path11",
+      "description": "Auto-onboarded block23_f2_path01"
+    },
+    {
       "id": "block23_f2-11",
       "category": "hall",
       "path_id": "block23_f2_path11",
       "level_id": "block23_f2",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F2 (Right)",
+      "aliases": [],
       "tags": [
         "block23",
-        "f3"
+        "f2"
       ],
-      "name": "BLOCK23 F3 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f3_path01",
+      "description": "Auto-onboarded block23_f2_path11"
+    },
+    {
       "id": "block23_f3-01",
       "category": "hall",
       "path_id": "block23_f3_path01",
       "level_id": "block23_f3",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F3 (Main)",
+      "aliases": [],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "BLOCK23 F3 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f3_path11",
+      "description": "Auto-onboarded block23_f3_path01"
+    },
+    {
       "id": "block23_f3-11",
       "category": "hall",
       "path_id": "block23_f3_path11",
       "level_id": "block23_f3",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F3 (Right)",
+      "aliases": [],
       "tags": [
         "block23",
-        "f4"
+        "f3"
       ],
-      "name": "BLOCK23 F4 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_f4_path11",
+      "description": "Auto-onboarded block23_f3_path11"
+    },
+    {
       "id": "block23_f4-11",
       "category": "hall",
       "path_id": "block23_f4_path11",
       "level_id": "block23_f4",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 F4 (Right)",
+      "aliases": [],
       "tags": [
         "block23",
-        "g"
+        "f4"
       ],
-      "name": "BLOCK23 G (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_g_path01",
+      "description": "Auto-onboarded block23_f4_path11"
+    },
+    {
       "id": "block23_g-01",
       "category": "hall",
       "path_id": "block23_g_path01",
       "level_id": "block23_g",
       "y": 600.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK23 G (Main)",
+      "aliases": [],
       "tags": [
         "block23",
         "g"
       ],
-      "name": "BLOCK23 G (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
-      "description": "Auto-onboarded block23_g_path11",
+      "description": "Auto-onboarded block23_g_path01"
+    },
+    {
       "id": "block23_g-11",
       "category": "hall",
       "path_id": "block23_g_path11",
       "level_id": "block23_g",
       "y": 600.0,
-      "building_id": null
+      "building_id": null,
+      "name": "BLOCK23 G (Right)",
+      "aliases": [],
+      "tags": [
+        "block23",
+        "g"
+      ],
+      "s_m": 0.0,
+      "x": 1200.0,
+      "description": "Auto-onboarded block23_g_path11"
     },
     {
-      "tags": [
-        "block3",
-        "f5"
-      ],
-      "name": "BLOCK3 F5 (Main)",
-      "aliases": [],
-      "s_m": 0.0,
-      "x": 1000.0,
-      "description": "Auto-onboarded block3_f5_path01",
       "id": "block3_f5-01",
       "category": "hall",
       "path_id": "block3_f5_path01",
       "level_id": "block3_f5",
       "y": 500.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK3 F5 (Main)",
+      "aliases": [],
       "tags": [
         "block3",
         "f5"
       ],
-      "name": "BLOCK3 F5 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
-      "description": "Auto-onboarded block3_f5_path11",
+      "description": "Auto-onboarded block3_f5_path01"
+    },
+    {
       "id": "block3_f5-11",
       "category": "hall",
       "path_id": "block3_f5_path11",
       "level_id": "block3_f5",
       "y": 500.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK3 F5 (Right)",
+      "aliases": [],
       "tags": [
         "block3",
-        "f6"
+        "f5"
       ],
-      "name": "BLOCK3 F6 (Main)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
-      "description": "Auto-onboarded block3_f6_path01",
+      "description": "Auto-onboarded block3_f5_path11"
+    },
+    {
       "id": "block3_f6-01",
       "category": "hall",
       "path_id": "block3_f6_path01",
       "level_id": "block3_f6",
       "y": 500.0,
-      "building_id": null
-    },
-    {
+      "building_id": null,
+      "name": "BLOCK3 F6 (Main)",
+      "aliases": [],
       "tags": [
         "block3",
         "f6"
       ],
-      "name": "BLOCK3 F6 (Right)",
-      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
-      "description": "Auto-onboarded block3_f6_path11",
+      "description": "Auto-onboarded block3_f6_path01"
+    },
+    {
       "id": "block3_f6-11",
       "category": "hall",
       "path_id": "block3_f6_path11",
       "level_id": "block3_f6",
       "y": 500.0,
-      "building_id": null
+      "building_id": null,
+      "name": "BLOCK3 F6 (Right)",
+      "aliases": [],
+      "tags": [
+        "block3",
+        "f6"
+      ],
+      "s_m": 0.0,
+      "x": 1000.0,
+      "description": "Auto-onboarded block3_f6_path11"
     },
     {
-      "tags": [
-        "block23",
-        "f1"
-      ],
-      "name": "B2 1.4 Biotechnology Lab",
-      "aliases": [
-        "1.4",
-        "Biotechnology Lab"
-      ],
-      "s_m": 15.7,
-      "x": 880.0,
-      "description": "",
       "id": "b2-1-4-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f1_path21",
       "level_id": "block23_f1",
       "y": 704.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 1.4 Biotechnology Lab",
+      "aliases": [
+        "1.4",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
         "f1"
       ],
-      "name": "B2 1.5 Biotechnology Lab",
-      "aliases": [
-        "1.5",
-        "Biotechnology Lab"
-      ],
-      "s_m": 9.4,
-      "x": 1040.0,
-      "description": "",
+      "s_m": 15.7,
+      "x": 880.0,
+      "description": ""
+    },
+    {
       "id": "b2-1-5-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f1_path22",
       "level_id": "block23_f1",
       "y": 662.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 1.5 Biotechnology Lab",
+      "aliases": [
+        "1.5",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
         "f1"
       ],
-      "name": "B3 1.5 Computer Lab",
-      "aliases": [
-        "1.5",
-        "Computer Lab"
-      ],
-      "s_m": 8.1,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 9.4,
+      "x": 1040.0,
+      "description": ""
+    },
+    {
       "id": "b3-1-5-computer-lab",
       "category": "lab",
       "path_id": "block23_f1_path23",
       "level_id": "block23_f1",
       "y": 654.0,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 1.5 Computer Lab",
+      "aliases": [
+        "1.5",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f1"
       ],
-      "name": "B3 1.10 Moot Court",
-      "aliases": [
-        "1.10",
-        "Moot Court"
-      ],
-      "s_m": 12.3,
-      "x": 400.0,
-      "description": "",
+      "s_m": 8.1,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b3-1-10-moot-court",
       "category": "room",
       "path_id": "block23_f1_path24",
       "level_id": "block23_f1",
       "y": 682.0,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 1.10 Moot Court",
+      "aliases": [
+        "1.10",
+        "Moot Court"
+      ],
       "tags": [
         "block23",
-        "f2"
+        "f1"
       ],
-      "name": "B3 2.5 Biotechnology Lab",
-      "aliases": [
-        "2.5",
-        "Biotechnology Lab"
-      ],
-      "s_m": 7.7,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 12.3,
+      "x": 400.0,
+      "description": ""
+    },
+    {
       "id": "b3-2-5-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f2_path21",
       "level_id": "block23_f2",
       "y": 651.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 2.5 Biotechnology Lab",
+      "aliases": [
+        "2.5",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
         "f2"
       ],
-      "name": "B3 2.6 Biotechnology Lab",
-      "aliases": [
-        "2.6",
-        "Biotechnology Lab"
-      ],
-      "s_m": 10.3,
-      "x": 400.0,
-      "description": "",
+      "s_m": 7.7,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b3-2-6-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f2_path22",
       "level_id": "block23_f2",
       "y": 668.6666666666666,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 2.6 Biotechnology Lab",
+      "aliases": [
+        "2.6",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
         "f2"
       ],
-      "name": "B3 2.7 Computer Lab",
-      "aliases": [
-        "2.7",
-        "Computer Lab"
-      ],
-      "s_m": 12.8,
-      "x": 560.0,
-      "description": "",
+      "s_m": 10.3,
+      "x": 400.0,
+      "description": ""
+    },
+    {
       "id": "b3-2-7-computer-lab",
       "category": "lab",
       "path_id": "block23_f2_path23",
       "level_id": "block23_f2",
       "y": 685.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 2.7 Computer Lab",
+      "aliases": [
+        "2.7",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f2"
       ],
-      "name": "B3 2.10 A Biotechnology Lab",
-      "aliases": [
-        "2.10 A",
-        "Biotechnology Lab"
-      ],
-      "s_m": 9.2,
-      "x": 720.0,
-      "description": "",
+      "s_m": 12.8,
+      "x": 560.0,
+      "description": ""
+    },
+    {
       "id": "b3-2-10-a-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f2_path24",
       "level_id": "block23_f2",
       "y": 661.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 2.10 A Biotechnology Lab",
+      "aliases": [
+        "2.10 A",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
         "f2"
       ],
-      "name": "B3 2.10 B Biotechnology Lab",
-      "aliases": [
-        "2.10 B",
-        "Biotechnology Lab"
-      ],
-      "s_m": 8.6,
-      "x": 880.0,
-      "description": "",
+      "s_m": 9.2,
+      "x": 720.0,
+      "description": ""
+    },
+    {
       "id": "b3-2-10-b-biotechnology-lab",
       "category": "lab",
       "path_id": "block23_f2_path25",
       "level_id": "block23_f2",
       "y": 657.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 2.10 B Biotechnology Lab",
+      "aliases": [
+        "2.10 B",
+        "Biotechnology Lab"
+      ],
       "tags": [
         "block23",
-        "f3"
+        "f2"
       ],
-      "name": "B2 3.1 Chemistry Lab 1",
-      "aliases": [
-        "3.1",
-        "Chemistry Lab 1"
-      ],
-      "s_m": 9.8,
-      "x": 560.0,
-      "description": "",
+      "s_m": 8.6,
+      "x": 880.0,
+      "description": ""
+    },
+    {
       "id": "b2-3-1-chemistry-lab-1",
       "category": "lab",
       "path_id": "block23_f3_path21",
       "level_id": "block23_f3",
       "y": 665.3333333333334,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 3.1 Chemistry Lab 1",
+      "aliases": [
+        "3.1",
+        "Chemistry Lab 1"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B2 3.2 Chemistry Lab 2",
-      "aliases": [
-        "3.2",
-        "Chemistry Lab 2"
-      ],
-      "s_m": 5.6,
-      "x": 720.0,
-      "description": "",
+      "s_m": 9.8,
+      "x": 560.0,
+      "description": ""
+    },
+    {
       "id": "b2-3-2-chemistry-lab-2",
       "category": "lab",
       "path_id": "block23_f3_path22",
       "level_id": "block23_f3",
       "y": 637.3333333333334,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 3.2 Chemistry Lab 2",
+      "aliases": [
+        "3.2",
+        "Chemistry Lab 2"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B2 3.3 Basic Electrical And Basic Electronics Lab",
-      "aliases": [
-        "3.3",
-        "Basic Electrical And Basic Electronics Lab"
-      ],
-      "s_m": 9.0,
-      "x": 880.0,
-      "description": "",
+      "s_m": 5.6,
+      "x": 720.0,
+      "description": ""
+    },
+    {
       "id": "b2-3-3-basic-electrical-and-basic-electronics-lab",
       "category": "lab",
       "path_id": "block23_f3_path23",
       "level_id": "block23_f3",
       "y": 660.0,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 3.3 Basic Electrical And Basic Electronics Lab",
+      "aliases": [
+        "3.3",
+        "Basic Electrical And Basic Electronics Lab"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B2 3.4 Robotics And Ai Lab",
-      "aliases": [
-        "3.4",
-        "Robotics And Ai Lab"
-      ],
-      "s_m": 7.3,
-      "x": 1040.0,
-      "description": "",
+      "s_m": 9.0,
+      "x": 880.0,
+      "description": ""
+    },
+    {
       "id": "b2-3-4-robotics-and-ai-lab",
       "category": "lab",
       "path_id": "block23_f3_path24",
       "level_id": "block23_f3",
       "y": 648.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 3.4 Robotics And Ai Lab",
+      "aliases": [
+        "3.4",
+        "Robotics And Ai Lab"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B2 3.7 Computer Lab",
-      "aliases": [
-        "3.7",
-        "Computer Lab"
-      ],
-      "s_m": 5.8,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 7.3,
+      "x": 1040.0,
+      "description": ""
+    },
+    {
       "id": "b2-3-7-computer-lab",
       "category": "lab",
       "path_id": "block23_f3_path25",
       "level_id": "block23_f3",
       "y": 638.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 3.7 Computer Lab",
+      "aliases": [
+        "3.7",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B3 3.8 Computer Lab",
-      "aliases": [
-        "3.8",
-        "Computer Lab"
-      ],
-      "s_m": 9.6,
-      "x": 400.0,
-      "description": "",
+      "s_m": 5.8,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b3-3-8-computer-lab",
       "category": "lab",
       "path_id": "block23_f3_path26",
       "level_id": "block23_f3",
       "y": 664.0,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 3.8 Computer Lab",
+      "aliases": [
+        "3.8",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f3"
       ],
-      "name": "B3 3.9 Computer Lab",
-      "aliases": [
-        "3.9",
-        "Computer Lab"
-      ],
-      "s_m": 5.2,
-      "x": 560.0,
-      "description": "",
+      "s_m": 9.6,
+      "x": 400.0,
+      "description": ""
+    },
+    {
       "id": "b3-3-9-computer-lab",
       "category": "lab",
       "path_id": "block23_f3_path27",
       "level_id": "block23_f3",
       "y": 634.6666666666666,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 3.9 Computer Lab",
+      "aliases": [
+        "3.9",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
-        "f4"
+        "f3"
       ],
-      "name": "B2 4.1 Electrical Lab",
-      "aliases": [
-        "4.1",
-        "Electrical Lab"
-      ],
-      "s_m": 5.5,
-      "x": 1040.0,
-      "description": "",
+      "s_m": 5.2,
+      "x": 560.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-1-electrical-lab",
       "category": "lab",
       "path_id": "block23_f4_path21",
       "level_id": "block23_f4",
       "y": 636.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.1 Electrical Lab",
+      "aliases": [
+        "4.1",
+        "Electrical Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.2 Electrical Lab",
-      "aliases": [
-        "4.2",
-        "Electrical Lab"
-      ],
-      "s_m": 7.5,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 5.5,
+      "x": 1040.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-2-electrical-lab",
       "category": "lab",
       "path_id": "block23_f4_path22",
       "level_id": "block23_f4",
       "y": 650.0,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.2 Electrical Lab",
+      "aliases": [
+        "4.2",
+        "Electrical Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B3 4.2 Bio Lab",
-      "aliases": [
-        "4.2",
-        "Bio Lab"
-      ],
-      "s_m": 8.9,
-      "x": 400.0,
-      "description": "",
+      "s_m": 7.5,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b3-4-2-bio-lab",
       "category": "lab",
       "path_id": "block23_f4_path23",
       "level_id": "block23_f4",
       "y": 659.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 4.2 Bio Lab",
+      "aliases": [
+        "4.2",
+        "Bio Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.3 Dark Room Physics Lab",
-      "aliases": [
-        "4.3",
-        "Dark Room Physics Lab"
-      ],
-      "s_m": 10.8,
-      "x": 560.0,
-      "description": "",
+      "s_m": 8.9,
+      "x": 400.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-3-dark-room-physics-lab",
       "category": "lab",
       "path_id": "block23_f4_path24",
       "level_id": "block23_f4",
       "y": 672.0,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.3 Dark Room Physics Lab",
+      "aliases": [
+        "4.3",
+        "Dark Room Physics Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.4 Physics Lab",
-      "aliases": [
-        "4.4",
-        "Physics Lab"
-      ],
-      "s_m": 6.9,
-      "x": 720.0,
-      "description": "",
+      "s_m": 10.8,
+      "x": 560.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-4-physics-lab",
       "category": "lab",
       "path_id": "block23_f4_path25",
       "level_id": "block23_f4",
       "y": 646.0,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.4 Physics Lab",
+      "aliases": [
+        "4.4",
+        "Physics Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.5 Computer Lab",
-      "aliases": [
-        "4.5",
-        "Computer Lab"
-      ],
-      "s_m": 4.9,
-      "x": 880.0,
-      "description": "",
+      "s_m": 6.9,
+      "x": 720.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-5-computer-lab",
       "category": "lab",
       "path_id": "block23_f4_path26",
       "level_id": "block23_f4",
       "y": 632.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.5 Computer Lab",
+      "aliases": [
+        "4.5",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.7 Computer Lab",
-      "aliases": [
-        "4.7",
-        "Computer Lab"
-      ],
-      "s_m": 8.9,
-      "x": 1040.0,
-      "description": "",
+      "s_m": 4.9,
+      "x": 880.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-7-computer-lab",
       "category": "lab",
       "path_id": "block23_f4_path27",
       "level_id": "block23_f4",
       "y": 659.3333333333334,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.7 Computer Lab",
+      "aliases": [
+        "4.7",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "f4"
       ],
-      "name": "B2 4.8 Language Lab",
-      "aliases": [
-        "4.8",
-        "Language Lab"
-      ],
-      "s_m": 10.6,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 8.9,
+      "x": 1040.0,
+      "description": ""
+    },
+    {
       "id": "b2-4-8-language-lab",
       "category": "lab",
       "path_id": "block23_f4_path28",
       "level_id": "block23_f4",
       "y": 670.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 4.8 Language Lab",
+      "aliases": [
+        "4.8",
+        "Language Lab"
+      ],
       "tags": [
         "block23",
-        "g"
+        "f4"
       ],
-      "name": "B3 0.2 Computer Lab",
-      "aliases": [
-        "0.2",
-        "Computer Lab"
-      ],
-      "s_m": 6.7,
-      "x": 1040.0,
-      "description": "",
+      "s_m": 10.6,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b3-0-2-computer-lab",
       "category": "lab",
       "path_id": "block23_g_path21",
       "level_id": "block23_g",
       "y": 644.6666666666666,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 0.2 Computer Lab",
+      "aliases": [
+        "0.2",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "g"
       ],
-      "name": "B3 0.3 Computer Lab",
-      "aliases": [
-        "0.3",
-        "Computer Lab"
-      ],
-      "s_m": 5.3,
-      "x": 1200.0,
-      "description": "",
+      "s_m": 6.7,
+      "x": 1040.0,
+      "description": ""
+    },
+    {
       "id": "b3-0-3-computer-lab",
       "category": "lab",
       "path_id": "block23_g_path22",
       "level_id": "block23_g",
       "y": 635.3333333333334,
-      "building_id": "b3"
-    },
-    {
+      "building_id": "b3",
+      "name": "B3 0.3 Computer Lab",
+      "aliases": [
+        "0.3",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "g"
       ],
-      "name": "B2 0.5 Computer Lab",
-      "aliases": [
-        "0.5",
-        "Computer Lab"
-      ],
-      "s_m": 5.5,
-      "x": 400.0,
-      "description": "",
+      "s_m": 5.3,
+      "x": 1200.0,
+      "description": ""
+    },
+    {
       "id": "b2-0-5-computer-lab",
       "category": "lab",
       "path_id": "block23_g_path23",
       "level_id": "block23_g",
       "y": 636.6666666666666,
-      "building_id": "b2"
-    },
-    {
+      "building_id": "b2",
+      "name": "B2 0.5 Computer Lab",
+      "aliases": [
+        "0.5",
+        "Computer Lab"
+      ],
       "tags": [
         "block23",
         "g"
       ],
-      "name": "B3 0.5 Board Room",
-      "aliases": [
-        "0.5",
-        "Board Room"
-      ],
-      "s_m": 11.5,
-      "x": 560.0,
-      "description": "",
+      "s_m": 5.5,
+      "x": 400.0,
+      "description": ""
+    },
+    {
       "id": "b3-0-5-board-room",
       "category": "room",
       "path_id": "block23_g_path24",
       "level_id": "block23_g",
       "y": 676.6666666666666,
-      "building_id": "b3"
+      "building_id": "b3",
+      "name": "B3 0.5 Board Room",
+      "aliases": [
+        "0.5",
+        "Board Room"
+      ],
+      "tags": [
+        "block23",
+        "g"
+      ],
+      "s_m": 11.5,
+      "x": 560.0,
+      "description": ""
     }
   ],
   "buildings": [
     {
-      "name": "Block 1",
-      "level_id": "outdoor_na",
-      "entrance_link_ids": [],
-      "gallery": [],
       "polygon": [
         [
           300,
@@ -4798,13 +4734,13 @@
         "block1_f3",
         "block1_f4"
       ],
-      "color": null
-    },
-    {
-      "name": "Block 2 & 3",
+      "color": null,
+      "name": "Block 1",
       "level_id": "outdoor_na",
       "entrance_link_ids": [],
-      "gallery": [],
+      "gallery": []
+    },
+    {
       "polygon": [
         [
           1050,
@@ -4833,7 +4769,11 @@
         "block3_f5",
         "block3_f6"
       ],
-      "color": null
+      "color": null,
+      "name": "Block 2 & 3",
+      "level_id": "outdoor_na",
+      "entrance_link_ids": [],
+      "gallery": []
     }
   ],
   "settings": {

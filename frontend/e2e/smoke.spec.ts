@@ -56,6 +56,29 @@ test.describe('CampusTwin smoke suite', () => {
     await expect(page.getByTestId('route-banner')).toBeVisible()
   })
 
+  test('unlinked room shows fallback message and Walk here still jumps', async ({ page }) => {
+    const isFixture = (await page.request.get('/api/paths/outdoor_na_path04')).ok()
+    const start = isFixture ? 'outdoor_na_path01:0000' : 'block23_g_path01:0000'
+    const query = isFixture ? 'lab' : 'B2 4.5'
+
+    await page.route('**/api/route?**', (route) =>
+      route.fulfill({ status: 404, contentType: 'application/json', body: '{"detail":"no route"}' }),
+    )
+
+    await page.goto(`/v/${start}`)
+    await expect(page.getByLabel('Back to campus map')).toBeVisible()
+
+    await page.getByTestId('viewer-search-btn').click()
+    await page.getByPlaceholder('Search places, e.g. 4.5').fill(query)
+    await page.locator('[data-testid="search-results"] button').first().click()
+    await page.getByRole('button', { name: 'Directions' }).click()
+    await expect(
+      page.getByText('No walking route to this room yet. Use Walk here to jump there.'),
+    ).toBeVisible()
+    await page.getByRole('button', { name: 'Walk here' }).click()
+    await expect(page).toHaveURL(/\/v\/.+(:|%3A)\d{4}/)
+  })
+
   test('admin login rejects a bad token', async ({ page }) => {
     await page.goto('/admin')
     await page.getByLabel('Admin token').fill('bad-token')

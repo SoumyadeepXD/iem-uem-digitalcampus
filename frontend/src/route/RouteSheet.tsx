@@ -15,6 +15,7 @@ interface RouteSheetProps {
   onToggleAccessible: (val: boolean) => void
   onChangeSpeed: (speed: 1 | 2 | 3) => void
   onStartWalkthrough: () => void
+  onWalkHere?: (nodeId: string) => void
   onJumpToStep: (nodeId: string) => void
   onClose: () => void
 }
@@ -40,6 +41,7 @@ export function RouteSheet({
   onToggleAccessible,
   onChangeSpeed,
   onStartWalkthrough,
+  onWalkHere,
   onJumpToStep,
   onClose,
 }: RouteSheetProps) {
@@ -79,10 +81,22 @@ export function RouteSheet({
         {loading && <div className="text-[14px] text-[#A9B6C2]">Finding the shortest route…</div>}
 
         {error && (
-          <div className="rounded-[10px] border border-[#D64545] bg-[#D64545]/15 p-3 text-[14px] text-[#F6F7F4]">
-            {error.includes('accessible')
-              ? 'No step-free route is available to this room yet.'
-              : 'Could not find a route between these points.'}
+          <div className="rounded-[10px] border border-[#D64545] bg-[#D64545]/15 p-3 space-y-2.5 text-[14px] text-[#F6F7F4]">
+            <div>
+              {error.includes('accessible')
+                ? 'No step-free route is available to this room yet.'
+                : 'No walking route to this room yet. Use Walk here to jump there.'}
+            </div>
+            {destination?.node_id && onWalkHere && (
+              <SignButton
+                variant="light"
+                className="w-full"
+                onClick={() => onWalkHere(destination.node_id!)}
+              >
+                <Footprints className="w-4 h-4" aria-hidden="true" />
+                <span>Walk here</span>
+              </SignButton>
+            )}
           </div>
         )}
 
