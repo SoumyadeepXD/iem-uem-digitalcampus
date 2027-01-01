@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Sheet } from '../ui/Sheet'
+import { isLiftSoundEnabled, setLiftSoundEnabled } from './lift/liftSound'
 
 interface HelpOverlayProps {
   open: boolean
@@ -6,9 +8,24 @@ interface HelpOverlayProps {
 }
 
 export function HelpOverlay({ open, onClose }: HelpOverlayProps) {
+  const [soundOn, setSoundOn] = useState(() => isLiftSoundEnabled())
+
   return (
     <Sheet open={open} title="Controls and gestures" onClose={onClose} testId="help-overlay">
       <div className="space-y-5 text-[14px] leading-relaxed text-[#F6F7F4]">
+        <label className="flex items-center justify-between gap-3 rounded-[10px] border border-[rgba(246,247,244,0.16)] px-3 py-2.5 min-h-[48px] cursor-pointer">
+          <span className="ct-display text-[14px] font-semibold text-[#F6F7F4]">Lift sounds</span>
+          <input
+            type="checkbox"
+            checked={soundOn}
+            onChange={(e) => {
+              const v = e.target.checked
+              setSoundOn(v)
+              setLiftSoundEnabled(v)
+            }}
+            className="w-5 h-5 accent-[#0FA38F]"
+          />
+        </label>
         <section>
           <h3 className="ct-display text-[16px] font-semibold mb-2">Touch gestures</h3>
           <ul className="space-y-1.5 text-[#A9B6C2]">

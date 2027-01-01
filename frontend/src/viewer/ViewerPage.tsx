@@ -3,9 +3,10 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   fetchLevelOverview,
+  fetchPath,
   fetchPlace,
   fetchRoute,
-  type LevelOut,
+  type PathOut,
   type PlaceOut,
   type RouteResponse,
 } from '../api/client'
@@ -27,7 +28,18 @@ import { DoorSigns } from './DoorSigns'
 import { FirstRunHint } from './FirstRunHint'
 import { FloorDecals } from './FloorDecals'
 import { HelpOverlay } from './HelpOverlay'
-import { LevelsChip } from './LevelsChip'
+import { LiftCallPlate } from './lift/LiftCallPlate'
+import { LiftTransition, type ActiveLiftTransition } from './lift/LiftTransition'
+import { StairsTransition, type ActiveStairsTransition } from './lift/StairsTransition'
+import {
+  findLiftZoneMoves,
+  floorLabelShort,
+  liftOptions,
+  reachableLiftFloors,
+  type ReachableFloor,
+  type VerticalDirectionOption,
+} from './lift/liftLogic'
+import { unlockLiftAudio } from './lift/liftSound'
 import { WalkPad } from './WalkPad'
 
 function readSessionFlag(key: string): boolean {
@@ -87,6 +99,10 @@ export function ViewerPage() {
   const [showRotateHint, setShowRotateHint] = useState(false)
   const [announcement, setAnnouncement] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [activeLift, setActiveLift] = useState<ActiveLiftTransition | null>(null)
+  const [activeStairs, setActiveStairs] = useState<ActiveStairsTransition | null>(null)
+  const [takingLiftLabel, setTakingLiftLabel] = useState<string | null>(null)
+  const [liftPathCache, setLiftPathCache] = useState<Map<string, PathOut>>(() => new Map())
 
   useEffect(() => {
     void loadInit()
@@ -230,6 +246,164 @@ export function ViewerPage() {
     }
   }, [showHint])
 
+  const liftZoneMoves = useMemo(() => {
+    if (!currentPath || !nodeSnap) return []
+    return findLiftZoneMoves(currentPath, nodeSnap.idx, viewerConfig.lift_zone_m)
+  }, [currentPath, nodeSnap, viewerConfig.lift_zone_m])
+
+  useEffect(() => {
+    if (!currentPath) return
+    let cancelled = false
+    const seed = new Map(liftPathCache)
+    if (!seed.has(currentPath.id)) {
+      seed.set(currentPath.id, currentPath)
+    }
+    const queue: string[] = []
+    for (const m of liftZoneMoves) {
+      if (m.k !== 'lift') continue
+      const pid = m.to.split(':')[0]
+      if (!seed.has(pid)) queue.push(pid)
+    }
+    if (queue.length === 0) {
+      if (seed.size !== liftPathCache.size) setLiftPathCache(seed)
+      return
+    }
+    void (async () => {
+      const visited = new Set<string>(seed.keys())
+      while (queue.length > 0 && !cancelled) {
+        const pid = queue.shift()!
+        if (visited.has(pid)) continue
+        visited.add(pid)
+        try {
+          const p = await fetchPath(pid)
+          if (cancelled) return
+          seed.set(pid, p)
+          for (const arr of Object.values(p.moves ?? {})) {
+            for (const mv of arr) {
+              if (mv.k === 'lift') {
+                const nextPid = mv.to.split(':')[0]
+                if (!visited.has(nextPid)) queue.push(nextPid)
+              }
+            }
+          }
+        } catch {
+          // ignore
+        }
+      }
+      if (!cancelled) setLiftPathCache(new Map(seed))
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [currentPath, liftZoneMoves]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const liftOpts = useMemo(
+    () => liftOptions(liftZoneMoves, currentLevel, levels),
+    [liftZoneMoves, currentLevel, levels],
+  )
+
+  const reachableFloors = useMemo(() => {
+    if (!currentPath) return []
+    return reachableLiftFloors(currentPath.id, currentPath.level_id, liftPathCache, levels)
+  }, [currentPath, liftPathCache, levels])
+
+  const runLiftTransition = useCallback(
+    (targetNodeId: string, fromLevelId: string, toLevelId: string, floorsCrossed: number, fromRoute = false) =>
+      globalEngine.takeVertical(
+        targetNodeId,
+        () =>
+          new Promise<void>((resolve) => {
+            const fromLvl = levels.find((l) => l.id === fromLevelId)
+            const toLvl = levels.find((l) => l.id === toLevelId)
+            const fromNum = fromLvl
+              ? formatFloorNumeral(fromLvl.floor, fromLvl.zone).numeral
+              : 'G'
+            const toNum = toLvl ? formatFloorNumeral(toLvl.floor, toLvl.zone).numeral : '1'
+            const destLabel = floorLabelShort(toLvl)
+            setTakingLiftLabel(`Taking the lift to ${destLabel.toLowerCase()}`)
+            setActiveLift({
+              fromNumeral: fromNum,
+              toNumeral: toNum,
+              fromOrder: fromLvl?.order ?? 0,
+              toOrder: toLvl?.order ?? 0,
+              floorsCrossed: Math.max(1, floorsCrossed),
+              destLabel,
+              isDestReady: () => globalEngine.isNodeDecoded(targetNodeId),
+              onSwap: () => globalEngine.goTo(targetNodeId, 1, false),
+              onDone: () => {
+                setActiveLift(null)
+                setTakingLiftLabel(null)
+                resolve()
+              },
+            })
+          }),
+        fromRoute,
+      ),
+    [levels],
+  )
+
+  const runStairsTransition = useCallback(
+    (targetNodeId: string, toLevelId: string, direction: 'up' | 'down') =>
+      globalEngine.takeVertical(targetNodeId, () =>
+        new Promise<void>((resolve) => {
+          const toLvl = levels.find((l) => l.id === toLevelId)
+          setActiveStairs({
+            direction,
+            destLabel: floorLabelShort(toLvl),
+            onSwap: () => globalEngine.goTo(targetNodeId, 1, false),
+            onDone: () => {
+              setActiveStairs(null)
+              resolve()
+            },
+          })
+        }),
+      ),
+    [levels],
+  )
+
+  useEffect(() => {
+    globalEngine.setVerticalTransitionHandler((targetNodeId, toLevelId, floorsCrossed) => {
+      const fromLvlId = globalEngine.getNodeSnapshot()?.path.level_id ?? toLevelId
+      return runLiftTransition(targetNodeId, fromLvlId, toLevelId, floorsCrossed, true)
+    })
+    return () => globalEngine.setVerticalTransitionHandler(null)
+  }, [runLiftTransition])
+
+  const handleCallOption = useCallback(
+    (opt: VerticalDirectionOption) => {
+      dismissHint()
+      setCruise(false)
+      unlockLiftAudio()
+      if (!currentPath) return
+      if (opt.move.k === 'stairs') {
+        void runStairsTransition(
+          opt.move.to,
+          opt.destLevel.id,
+          opt.destLevel.order >= (currentLevel?.order ?? 0) ? 'up' : 'down',
+        )
+      } else {
+        void runLiftTransition(
+          opt.move.to,
+          currentPath.level_id,
+          opt.destLevel.id,
+          opt.floorsCrossed,
+        )
+      }
+    },
+    [currentLevel?.order, currentPath, dismissHint, runLiftTransition, runStairsTransition],
+  )
+
+  const handlePickReachable = useCallback(
+    (floor: ReachableFloor) => {
+      dismissHint()
+      setCruise(false)
+      unlockLiftAudio()
+      if (!currentPath) return
+      void runLiftTransition(floor.targetNodeId, currentPath.level_id, floor.level.id, floor.floorsCrossed)
+    },
+    [currentPath, dismissHint, runLiftTransition],
+  )
+
   const handleMove = useCallback(
     (m: ComputedMove) => {
       dismissHint()
@@ -238,11 +412,23 @@ export function ViewerPage() {
         globalEngine.step(1)
       } else if (m.k === 'back' && m.rw) {
         globalEngine.step(-1)
+      } else if ((m.k === 'lift' || m.k === 'stairs') && currentPath) {
+        unlockLiftAudio()
+        const toPid = m.to.split(':')[0]
+        const toLvlId = toPid.split('_').slice(0, 2).join('_')
+        const fromOrder = currentLevel?.order ?? 0
+        const toOrder = levels.find((l) => l.id === toLvlId)?.order ?? fromOrder
+        const floorsCrossed = Math.max(1, Math.abs(toOrder - fromOrder))
+        if (m.k === 'stairs') {
+          void runStairsTransition(m.to, toLvlId, toOrder >= fromOrder ? 'up' : 'down')
+        } else {
+          void runLiftTransition(m.to, currentPath.level_id, toLvlId, floorsCrossed)
+        }
       } else {
         void globalEngine.take(m)
       }
     },
-    [dismissHint],
+    [currentLevel?.order, currentPath, dismissHint, levels, runLiftTransition, runStairsTransition],
   )
 
   const { onTouchStart, onTouchEnd } = useStreetViewControls({
@@ -264,7 +450,7 @@ export function ViewerPage() {
     },
   })
 
-  // `?` and `f` shortcuts
+  // `?`, `f`, `PageUp`, `PageDown` shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName
@@ -279,30 +465,21 @@ export function ViewerPage() {
         } else {
           void document.documentElement.requestFullscreen().catch(() => {})
         }
+      } else if (e.key === 'PageUp' && liftOpts.up) {
+        e.preventDefault()
+        handleCallOption(liftOpts.up)
+      } else if (e.key === 'PageDown' && liftOpts.down) {
+        e.preventDefault()
+        handleCallOption(liftOpts.down)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  const handleGoToLevel = useCallback(async (lvl: LevelOut) => {
-    try {
-      const ov = await fetchLevelOverview(lvl.id)
-      const firstPath = ov.paths[0]
-      if (firstPath) {
-        void globalEngine.goTo(`${firstPath.id}:0000`, 1)
-      }
-    } catch {
-      // ignore
-    }
-  }, [])
+  }, [handleCallOption, liftOpts.down, liftOpts.up])
 
   const hasForward = moves.some((m) => m.k === 'forward')
   const hasBack = moves.some((m) => m.k === 'back')
   const turnMove = moves.find((m) => m.k === 'turn') ?? null
-  const isAtEnd = Boolean(
-    nodeSnap && currentPath && (nodeSnap.idx === 0 || nodeSnap.idx === currentPath.node_count - 1),
-  )
 
   if (error) {
     return (
@@ -387,9 +564,11 @@ export function ViewerPage() {
               <div className="pointer-events-auto max-w-[340px]">
                 <RouteBanner
                   instructionText={
-                    routeStatus.arrived
-                      ? `You have arrived at ${routeDest?.name ?? 'destination'}`
-                      : routeStatus.route.instructions[routeStatus.legIndex]?.text ?? 'Following route'
+                    takingLiftLabel
+                      ? takingLiftLabel
+                      : routeStatus.arrived
+                        ? `You have arrived at ${routeDest?.name ?? 'destination'}`
+                        : routeStatus.route.instructions[routeStatus.legIndex]?.text ?? 'Following route'
                   }
                   remainingMeters={routeStatus.route.distance_m}
                   playing={routeStatus.playing}
@@ -436,17 +615,15 @@ export function ViewerPage() {
             />
           </div>
 
-          {/* Bottom-right WalkPad + LevelsChip + FirstRunHint */}
+          {/* Bottom-right WalkPad + LiftCallPlate + FirstRunHint */}
           <div className="absolute bottom-4 right-3.5 z-30 flex flex-col items-end gap-2.5">
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
-            <LevelsChip
-              moves={moves}
-              currentPath={currentPath}
-              currentLevel={currentLevel}
-              allLevels={levels}
-              isAtEnd={isAtEnd}
-              onTakeMove={handleMove}
-              onGoToLevel={handleGoToLevel}
+            <LiftCallPlate
+              options={liftOpts}
+              reachableFloors={reachableFloors}
+              busy={Boolean(activeLift || activeStairs)}
+              onCall={handleCallOption}
+              onPickReachable={handlePickReachable}
             />
             <WalkPad
               hasForward={hasForward}
@@ -541,6 +718,8 @@ export function ViewerPage() {
       />
 
       <HelpOverlay open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <LiftTransition transition={activeLift} />
+      <StairsTransition transition={activeStairs} />
     </div>
   )
 }

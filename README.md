@@ -45,4 +45,10 @@ ADMIN_TOKEN=devtoken make dev   # Run FastAPI (:8000) and Vite (:5173)
 - `.venv/bin/python -m pipeline.run <clip.mp4> [--spacing 0.6] [--from distance] [--reprocess]` — process a single clip
 - `.venv/bin/python -m tools.perf_check` — verify frame sizes and tier totals
 
+## Viewer Controls
+
+- **Walk:** `W`/`↑` forward, `S`/`↓` back, `A`/`←` and `D`/`→` turn at junctions, `T` turn around, `Space` pause/resume auto-walk
+- **Lift & Stairs:** `PageUp` / `PageDown` at lift lobbies or stairs (click/tap or `Esc` skips the lift door transition); toggle optional synthesized lift arrival chime in the `?` help menu
+- **Overlays:** `M` toggle map, `F` fullscreen, `?` controls & gestures help, `Esc` close sheets
+
 See [docs/deploy.md](docs/deploy.md), [docs/capture-guide.md](docs/capture-guide.md), and [docs/admin-guide.md](docs/admin-guide.md).

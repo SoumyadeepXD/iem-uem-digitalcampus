@@ -52,6 +52,7 @@ viewer:
   hud_hz: 10
   url_sync_ms: 1000
   nearest_place_m: 10
+  lift_zone_m: 3.0
 privacy:
   blur_faces: false
 admin:

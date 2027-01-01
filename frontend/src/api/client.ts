@@ -28,6 +28,7 @@ export interface ViewerConfig {
   hud_hz: number
   url_sync_ms: number
   nearest_place_m: number
+  lift_zone_m: number
 }
 
 export interface PublicSettings {
@@ -49,6 +50,7 @@ export const DEFAULT_VIEWER_CONFIG: ViewerConfig = {
   hud_hz: 10,
   url_sync_ms: 1000,
   nearest_place_m: 10,
+  lift_zone_m: 3.0,
 }
 
 async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {

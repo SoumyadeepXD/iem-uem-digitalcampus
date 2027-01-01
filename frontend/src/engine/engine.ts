@@ -14,6 +14,7 @@ import { CanvasRenderer } from './renderer'
 import {
   RequestScheduler,
   planSchedule,
+  tierUrl,
   type LoaderTransport,
   type ScheduledItem,
 } from './scheduler'
@@ -83,6 +84,10 @@ export class WalkthroughEngine {
   private lastRenderedKey = ''
   private pendingDiscreteFade = false
   private buffering = false
+  private verticalBusy = false
+  private verticalTransitionHandler:
+    | ((targetNodeId: string, toLevelId: string, floorsCrossed: number) => Promise<void>)
+    | null = null
   private syncUrl = createUrlSyncer(1000)
 
   private routeState: RouteStatus = {
@@ -218,6 +223,7 @@ export class WalkthroughEngine {
   }
 
   step(dir: 1 | -1): void {
+    if (this.verticalBusy) return
     const path = this.pathCache.get(this.walker.state.pathId)
     if (!path) return
     if (this.routeState.playing) this.pause()
@@ -246,6 +252,7 @@ export class WalkthroughEngine {
   }
 
   startWalk(dir: 1 | -1): void {
+    if (this.verticalBusy) return
     if (this.routeState.playing) this.pause()
     globalPerf.resetWindow()
     this.clearSettle()
@@ -269,8 +276,73 @@ export class WalkthroughEngine {
   }
 
   async take(move: ComputedMove): Promise<void> {
+    if (this.verticalBusy) return
     const dir: 1 | -1 = move.rw || move.k === 'back' ? -1 : 1
     await this.goTo(move.to, move.k === 'forward' ? 1 : move.k === 'back' ? -1 : dir, true)
+  }
+
+  isVerticalBusy(): boolean {
+    return this.verticalBusy
+  }
+
+  setVerticalTransitionHandler(
+    handler:
+      | ((targetNodeId: string, toLevelId: string, floorsCrossed: number) => Promise<void>)
+      | null,
+  ): void {
+    this.verticalTransitionHandler = handler
+  }
+
+  isNodeDecoded(nodeId: string): boolean {
+    return Boolean(this.cache.get(`${nodeId}:m`) || this.cache.get(`${nodeId}:f`))
+  }
+
+  prefetchVerticalTarget(targetNodeId: string): void {
+    const parsed = parseNodeId(targetNodeId)
+    if (!parsed) return
+    void this.ensurePath(parsed.pathId).then((path) => {
+      const pathTiers = path.tiers ?? ['f', 't']
+      const tiers: FrameTier[] = pathTiers.includes('m') ? ['m', 'f'] : ['f']
+      const items: ScheduledItem[] = []
+      for (let i = 0; i <= 3; i += 1) {
+        const idx = parsed.idx + i
+        if (idx >= path.node_count) break
+        const nid = formatNodeId(path.id, idx)
+        for (const tier of tiers) {
+          const key = `${nid}:${tier}`
+          if (this.cache.get(key)) continue
+          items.push({
+            key,
+            nodeId: nid,
+            url: tierUrl(path, idx, tier),
+            tier,
+            prio: i * 2 + (tier === 'm' ? 0 : 1),
+          })
+        }
+      }
+      if (items.length > 0) {
+        this.scheduler.update(items, this.cache)
+      }
+    }).catch(() => undefined)
+  }
+
+  async takeVertical(
+    targetNodeId: string,
+    runTransition: () => Promise<void>,
+    fromRoute = false,
+  ): Promise<void> {
+    if (this.verticalBusy) return
+    if (!fromRoute && this.routeState.playing) this.pause()
+    this.walker.stopWalk()
+    this.verticalBusy = true
+    this.buffering = false
+    this.emit('buffering')
+    try {
+      this.prefetchVerticalTarget(targetNodeId)
+      await runTransition()
+    } finally {
+      this.verticalBusy = false
+    }
   }
 
   async playRoute(route: RouteResponse, speedMultiplier = 1): Promise<void> {
@@ -397,10 +469,31 @@ export class WalkthroughEngine {
       if (snap) this.syncUrl(snap.nodeId, true)
       return
     }
+    const prevLeg = this.routeState.legIndex
+    const transition = r.transitions.find((t) => t.after_segment === prevLeg)
     this.routeState = { ...this.routeState, legIndex: nextLeg }
     this.emit('route')
     const seg = r.segments[nextLeg]
-    await this.goTo(formatNodeId(seg.path_id, seg.from_idx), seg.step, true)
+    const targetNodeId = formatNodeId(seg.path_id, seg.from_idx)
+    if (transition?.kind === 'lift' && this.verticalTransitionHandler) {
+      const prevPath = this.pathCache.get(r.segments[prevLeg].path_id)
+      const nextPath = await this.ensurePath(seg.path_id)
+      const fromOrder = prevPath ? Number(prevPath.floor.replace(/\D/g, '') || 0) : 0
+      const toOrder = Number(nextPath.floor.replace(/\D/g, '') || 0)
+      const floorsCrossed = Math.max(1, Math.abs(toOrder - fromOrder))
+      await this.takeVertical(
+        targetNodeId,
+        () => this.verticalTransitionHandler!(targetNodeId, nextPath.level_id, floorsCrossed),
+        true,
+      )
+      // ensure step direction matches segment
+      const parsed = parseNodeId(targetNodeId)
+      if (parsed) {
+        this.walker.state.dir = seg.step
+      }
+    } else {
+      await this.goTo(targetNodeId, seg.step, true)
+    }
     if (this.routeState.playing) {
       this.walker.startWalk(seg.step, 'autowalk')
       this.runScheduler(true)
