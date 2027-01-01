@@ -72,6 +72,40 @@ def resolve_anchor(
     return best_node, dist
 
 
+def _zone_display_name(zone: str) -> str:
+    z = zone.lower()
+    if z == "block1":
+        return "Block 1"
+    if z == "block2":
+        return "Block 2"
+    if z == "block3":
+        return "Block 3"
+    if z == "block23":
+        return "Block 2/3"
+    return zone
+
+
+def _vertical_move_label(
+    kind: str,
+    src_level: Optional[Level],
+    dst_level: Optional[Level],
+) -> str:
+    prefix = "Lift" if kind == "lift" else "Stairs"
+    if dst_level is None:
+        return f"Take the {kind}"
+    fc = dst_level.floor_code.lower()
+    if fc == "g":
+        floor_str = "ground floor"
+    elif fc.startswith("f") and fc[1:].isdigit():
+        floor_str = f"floor {fc[1:]}"
+    else:
+        floor_str = dst_level.name
+    base = f"{prefix} to {floor_str}"
+    if src_level is not None and src_level.zone != dst_level.zone:
+        base = f"{base} ({_zone_display_name(dst_level.zone)})"
+    return base
+
+
 def _default_link_label(
     kind: str,
     src_level: Optional[Level],
@@ -88,16 +122,8 @@ def _default_link_label(
         if dst_level:
             return f"Enter {dst_level.zone}"
         return "Enter building"
-    if kind == "stairs":
-        if src_level and dst_level:
-            if dst_level.order > src_level.order:
-                return f"Go up to {dst_level.name}"
-            return f"Go down to {dst_level.name}"
-        return "Take the stairs"
-    if kind == "lift":
-        if dst_level:
-            return f"Take the lift to {dst_level.name}"
-        return "Take the lift"
+    if kind in ("stairs", "lift"):
+        return _vertical_move_label(kind, src_level, dst_level)
     return kind.capitalize()
 
 
@@ -284,20 +310,16 @@ def rebuild_graph(
         else:
             lvl_a = state.levels.get(pa.level_id)
             lvl_b = state.levels.get(pb.level_id)
-            lbl_ab = lnk.label or _default_link_label(lnk.kind, lvl_a, lvl_b, building_by_link, lnk.id)
-            lbl_ba = (
-                _default_link_label(lnk.kind, lvl_b, lvl_a, building_by_link, lnk.id)
-                if lnk.kind in ("entrance", "stairs", "lift") and not lnk.label
-                else (
+            if lnk.kind in ("stairs", "lift"):
+                lbl_ab = _vertical_move_label(lnk.kind, lvl_a, lvl_b)
+                lbl_ba = _vertical_move_label(lnk.kind, lvl_b, lvl_a)
+            else:
+                lbl_ab = lnk.label or _default_link_label(lnk.kind, lvl_a, lvl_b, building_by_link, lnk.id)
+                lbl_ba = (
                     "Exit to outdoors"
                     if lnk.kind == "entrance" and lvl_a and lvl_a.kind == "outdoor"
-                    else (
-                        f"Go down to {lvl_a.name}"
-                        if lnk.kind == "stairs" and lvl_a and lvl_b and lvl_a.order < lvl_b.order
-                        else lbl_ab
-                    )
+                    else _default_link_label(lnk.kind, lvl_b, lvl_a, building_by_link, lnk.id)
                 )
-            )
             state.moves[na.path_id].setdefault(na.idx, []).append(
                 MoveOut(k=lnk.kind, to=nb.id, b=na.heading, label=lbl_ab, rw=False)  # type: ignore[arg-type]
             )

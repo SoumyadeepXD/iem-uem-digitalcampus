@@ -99,3 +99,54 @@ def test_entrance_and_stairs_bidirectional_and_broken_link(tmp_path: Path):
     sb = g.nodes_by_id[sb_id]
     assert any(m.k == "stairs" and m.to == sb_id for m in g.moves[sa.path_id][sa.idx])
     assert any(m.k == "stairs" and m.to == sa_id for m in g.moves[sb.path_id][sb.idx])
+
+
+def test_vertical_move_labels_both_directions_and_cross_zone(tmp_path: Path):
+    from backend.graph import _vertical_move_label
+    from backend.models import Level
+
+    engine = _seed_temp_db(tmp_path)
+    with Session(engine) as s:
+        s.add(
+            Link(
+                id="link_lift_same_zone",
+                kind="lift",
+                path_a="blockA_g_path02",
+                s_a=15.0,
+                path_b="blockA_f1_path01",
+                s_b=0.0,
+                status="confirmed",
+                label="Stale stored label",
+            )
+        )
+        s.add(
+            Link(
+                id="link_lift_cross_zone",
+                kind="lift",
+                path_a="blockA_f1_path01",
+                s_a=0.0,
+                path_b="library_g_path01",
+                s_b=0.0,
+                status="confirmed",
+                label="Stale cross-zone label",
+            )
+        )
+        s.commit()
+
+    g = rebuild_graph(engine=engine)
+    la_id, lb_id = g.resolved_links["link_lift_same_zone"]
+    la = g.nodes_by_id[la_id]
+    lb = g.nodes_by_id[lb_id]
+    assert any(m.k == "lift" and m.to == lb_id and m.label == "Lift to floor 1" for m in g.moves[la.path_id][la.idx])
+    assert any(m.k == "lift" and m.to == la_id and m.label == "Lift to ground floor" for m in g.moves[lb.path_id][lb.idx])
+
+    ca_id, cb_id = g.resolved_links["link_lift_cross_zone"]
+    ca = g.nodes_by_id[ca_id]
+    cb = g.nodes_by_id[cb_id]
+    assert any(m.k == "lift" and m.to == cb_id and m.label == "Lift to ground floor (library)" for m in g.moves[ca.path_id][ca.idx])
+    assert any(m.k == "lift" and m.to == ca_id and m.label == "Lift to floor 1 (blockA)" for m in g.moves[cb.path_id][cb.idx])
+
+    l23_f4 = Level(id="block23_f4", name="B23 F4", kind="floor", zone="block23", floor_code="f4", order=4)
+    l3_f5 = Level(id="block3_f5", name="B3 F5", kind="floor", zone="block3", floor_code="f5", order=5)
+    assert _vertical_move_label("lift", l23_f4, l3_f5) == "Lift to floor 5 (Block 3)"
+    assert _vertical_move_label("lift", l3_f5, l23_f4) == "Lift to floor 4 (Block 2/3)"
