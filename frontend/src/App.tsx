@@ -44,8 +44,11 @@ export default function App() {
     }
   }, [])
 
+  const baseUrl =
+    (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/'
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={baseUrl}>
       {offline && (
         <div
           role="status"
