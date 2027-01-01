@@ -8,12 +8,12 @@ interface PlateProps extends HTMLAttributes<HTMLDivElement> {
 export function Plate({ variant = 'dark', className = '', children, ...rest }: PlateProps) {
   const surface =
     variant === 'light'
-      ? 'bg-[#F6F7F4] text-[#1D2A36] border-[rgba(29,42,54,0.2)]'
-      : 'bg-[#1D2A36] text-[#F6F7F4] border-[rgba(246,247,244,0.16)]'
+      ? 'bg-[#EEF1F3] text-[#26323C] border border-[rgba(38,50,60,0.2)]'
+      : 'ct-ceramic text-[#EEF1F3]'
 
   return (
     <div
-      className={`rounded-[10px] border ct-sign-edge ${surface} ${className}`}
+      className={`rounded-[18px] ${surface} ${className}`}
       {...rest}
     >
       {children}

@@ -94,6 +94,8 @@ class Building(SQLModel, table=True):
     floors: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     gallery: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     color: Optional[str] = None
+    entry_path_id: Optional[str] = None
+    entry_s_m: Optional[float] = None
 
 
 class Job(SQLModel, table=True):

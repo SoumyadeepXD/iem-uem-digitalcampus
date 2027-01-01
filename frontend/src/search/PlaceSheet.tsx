@@ -47,7 +47,7 @@ export function PlaceSheet({
     <Sheet open={Boolean(place)} title={place.name} onClose={onClose} testId="place-sheet">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-3 py-1 text-[13px] font-semibold text-[#F6F7F4]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#26323C] border border-[rgba(238,241,243,0.2)] px-3 py-1 text-[13px] font-semibold text-[#EEF1F3]">
             <span
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: band }}
@@ -56,19 +56,19 @@ export function PlaceSheet({
             <span>{buildingLabel}</span>
           </span>
           {fl && (
-            <span className="rounded-full bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-3 py-1 text-[13px] text-[#A9B6C2]">
+            <span className="rounded-full bg-[#26323C] border border-[rgba(238,241,243,0.2)] px-3 py-1 text-[13px] text-[#C9D1D8]">
               {fl.numeral === 'Out' ? 'Outdoors' : `Floor ${fl.numeral}`}
             </span>
           )}
           {place.category && (
-            <span className="rounded-full bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-3 py-1 text-[13px] text-[#A9B6C2]">
+            <span className="rounded-full bg-[#26323C] border border-[rgba(238,241,243,0.2)] px-3 py-1 text-[13px] text-[#C9D1D8]">
               {place.category}
             </span>
           )}
         </div>
 
         {place.description && (
-          <p className="ct-body text-[15px] leading-relaxed text-[#A9B6C2] max-w-[65ch]">
+          <p className="ct-body text-[15px] leading-relaxed text-[#C9D1D8] max-w-[65ch]">
             {place.description}
           </p>
         )}
@@ -96,7 +96,7 @@ export function PlaceSheet({
         >
           {copied ? (
             <>
-              <Check className="w-4 h-4 text-[#0FA38F]" aria-hidden="true" />
+              <Check className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
               <span>Link copied</span>
             </>
           ) : (

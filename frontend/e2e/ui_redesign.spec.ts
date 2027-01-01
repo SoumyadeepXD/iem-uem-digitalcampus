@@ -18,7 +18,7 @@ test.describe('Phase 12 UI redesign & accessibility', () => {
       await page.setViewportSize({ width: vp.width, height: vp.height })
 
       // 1. Home map
-      await page.goto('/')
+      await page.goto('/map')
       await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
       await page.waitForTimeout(250)
       await page.screenshot({ path: path.join(SHOT_DIR, `home_map_${vp.name}.png`) })

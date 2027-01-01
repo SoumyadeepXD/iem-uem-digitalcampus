@@ -14,6 +14,8 @@ export function AdminBuildingsPage() {
   const [floors, setFloors] = useState('')
   const [entranceIds, setEntranceIds] = useState('')
   const [gallery, setGallery] = useState('')
+  const [entryPathId, setEntryPathId] = useState('')
+  const [entrySM, setEntrySM] = useState('')
 
   const refresh = async () => {
     const [lvls, ls, bs] = await Promise.all([
@@ -68,12 +70,16 @@ export function AdminBuildingsPage() {
       entrance_link_ids: entranceIds.split(',').map((s) => s.trim()).filter(Boolean),
       floors: floors.split(',').map((s) => s.trim()).filter(Boolean),
       gallery: gallery.split(',').map((s) => s.trim()).filter(Boolean),
+      entry_path_id: entryPathId.trim() || null,
+      entry_s_m: entrySM.trim() ? Number(entrySM) : null,
     })
     setName('')
     setPolygon([])
     setFloors('')
     setEntranceIds('')
     setGallery('')
+    setEntryPathId('')
+    setEntrySM('')
     await refresh()
   }
 
@@ -130,6 +136,23 @@ export function AdminBuildingsPage() {
             placeholder="Gallery URLs (comma-separated)"
             className="w-full rounded bg-neutral-800 px-2.5 py-1.5"
           />
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              value={entryPathId}
+              onChange={(e) => setEntryPathId(e.target.value)}
+              placeholder="Entry path ID (e.g. block1_g_path01)"
+              className="w-full rounded bg-neutral-800 px-2.5 py-1.5"
+            />
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              value={entrySM}
+              onChange={(e) => setEntrySM(e.target.value)}
+              placeholder="Entry s_m (e.g. 0)"
+              className="w-full rounded bg-neutral-800 px-2.5 py-1.5"
+            />
+          </div>
           <button
             type="submit"
             disabled={!outdoor || polygon.length < 3}
@@ -142,21 +165,43 @@ export function AdminBuildingsPage() {
 
       <div className="space-y-2">
         {buildings.map((b) => (
-          <div key={b.id} className="flex items-center justify-between p-3 rounded-xl bg-neutral-900 border border-white/10 text-xs">
+          <div key={b.id} className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-neutral-900 border border-white/10 text-xs">
             <div>
               <span className="font-semibold text-sm">{b.name}</span>
               <span className="text-neutral-400 ml-2">floors: {(b.floors ?? []).join(', ') || 'none'}</span>
+              <span className="text-neutral-400 ml-2">
+                entry: {b.entry_path_id ?? 'none'} ({b.entry_s_m ?? 0} m)
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={async () => {
-                await adminApi.deleteBuilding(b.id)
-                await refresh()
-              }}
-              className="px-2.5 py-1 rounded bg-red-900/70 hover:bg-red-800 text-red-100"
-            >
-              Delete
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  const nextPath = window.prompt('Entry path ID', b.entry_path_id ?? '')
+                  if (nextPath === null) return
+                  const nextS = window.prompt('Entry s_m', String(b.entry_s_m ?? 0))
+                  if (nextS === null) return
+                  await adminApi.updateBuilding(b.id, {
+                    entry_path_id: nextPath.trim() || null,
+                    entry_s_m: nextS.trim() ? Number(nextS) : null,
+                  })
+                  await refresh()
+                }}
+                className="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-100"
+              >
+                Edit entry
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await adminApi.deleteBuilding(b.id)
+                  await refresh()
+                }}
+                className="px-2.5 py-1 rounded bg-red-900/70 hover:bg-red-800 text-red-100"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         ))}
       </div>

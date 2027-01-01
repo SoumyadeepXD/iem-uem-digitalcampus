@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useA11yStore } from '../store/useA11yStore'
 import { Sheet } from '../ui/Sheet'
-import { isLiftSoundEnabled, setLiftSoundEnabled } from './lift/liftSound'
 
 interface HelpOverlayProps {
   open: boolean
@@ -8,27 +7,23 @@ interface HelpOverlayProps {
 }
 
 export function HelpOverlay({ open, onClose }: HelpOverlayProps) {
-  const [soundOn, setSoundOn] = useState(() => isLiftSoundEnabled())
+  const a11y = useA11yStore()
 
   return (
     <Sheet open={open} title="Controls and gestures" onClose={onClose} testId="help-overlay">
-      <div className="space-y-5 text-[14px] leading-relaxed text-[#F6F7F4]">
-        <label className="flex items-center justify-between gap-3 rounded-[10px] border border-[rgba(246,247,244,0.16)] px-3 py-2.5 min-h-[48px] cursor-pointer">
-          <span className="ct-display text-[14px] font-semibold text-[#F6F7F4]">Lift sounds</span>
+      <div className="space-y-5 text-[14px] leading-relaxed text-[#EEF1F3]">
+        <label className="flex items-center justify-between gap-3 rounded-[14px] border border-[var(--ct-hairline)] px-3 py-2.5 min-h-[48px] cursor-pointer">
+          <span className="ct-display text-[14px] font-normal text-[#EEF1F3]">Lift sounds</span>
           <input
             type="checkbox"
-            checked={soundOn}
-            onChange={(e) => {
-              const v = e.target.checked
-              setSoundOn(v)
-              setLiftSoundEnabled(v)
-            }}
-            className="w-5 h-5 accent-[#0FA38F]"
+            checked={a11y.liftSounds}
+            onChange={(e) => a11y.update({ liftSounds: e.target.checked })}
+            className="w-5 h-5 accent-[#8DB7AE]"
           />
         </label>
         <section>
-          <h3 className="ct-display text-[16px] font-semibold mb-2">Touch gestures</h3>
-          <ul className="space-y-1.5 text-[#A9B6C2]">
+          <h3 className="ct-display text-[16px] font-normal mb-2">Touch gestures</h3>
+          <ul className="space-y-1.5 text-[#C9D1D8]">
             <li>Tap or hold the forward plate to walk.</li>
             <li>Slide up on the forward plate to lock cruise mode.</li>
             <li>Swipe up, down, left, or right on the scene to step or turn.</li>
@@ -38,23 +33,27 @@ export function HelpOverlay({ open, onClose }: HelpOverlayProps) {
         </section>
 
         <section>
-          <h3 className="ct-display text-[16px] font-semibold mb-2">Keyboard shortcuts</h3>
-          <dl className="grid grid-cols-[110px_1fr] gap-y-1.5 text-[#A9B6C2]">
-            <dt className="text-[#F6F7F4] font-semibold">W / Up</dt>
+          <h3 className="ct-display text-[16px] font-normal mb-2">Keyboard shortcuts</h3>
+          <dl className="grid grid-cols-[120px_1fr] gap-y-1.5 text-[#C9D1D8]">
+            <dt className="text-[#EEF1F3] font-medium">W / Up</dt>
             <dd>Walk forward</dd>
-            <dt className="text-[#F6F7F4] font-semibold">S / Down</dt>
+            <dt className="text-[#EEF1F3] font-medium">S / Down</dt>
             <dd>Step back</dd>
-            <dt className="text-[#F6F7F4] font-semibold">A / D or Left / Right</dt>
+            <dt className="text-[#EEF1F3] font-medium">A / D or Left / Right</dt>
             <dd>Turn at junction</dd>
-            <dt className="text-[#F6F7F4] font-semibold">T</dt>
+            <dt className="text-[#EEF1F3] font-medium">T</dt>
             <dd>Turn around</dd>
-            <dt className="text-[#F6F7F4] font-semibold">Space</dt>
+            <dt className="text-[#EEF1F3] font-medium">PageUp / PageDown</dt>
+            <dd>Call lift or stairs</dd>
+            <dt className="text-[#EEF1F3] font-medium">D</dt>
+            <dd>Describe this view</dd>
+            <dt className="text-[#EEF1F3] font-medium">Space</dt>
             <dd>Pause or resume walkthrough</dd>
-            <dt className="text-[#F6F7F4] font-semibold">M</dt>
+            <dt className="text-[#EEF1F3] font-medium">M</dt>
             <dd>Toggle map</dd>
-            <dt className="text-[#F6F7F4] font-semibold">F</dt>
+            <dt className="text-[#EEF1F3] font-medium">F</dt>
             <dd>Toggle fullscreen</dd>
-            <dt className="text-[#F6F7F4] font-semibold">?</dt>
+            <dt className="text-[#EEF1F3] font-medium">?</dt>
             <dd>Open this help</dd>
           </dl>
         </section>

@@ -1,4 +1,4 @@
-import { ArrowLeft, DoorOpen, HelpCircle, Search } from 'lucide-react'
+import { Accessibility, ArrowLeft, ArrowRight, ChevronDown, ChevronUp, DoorOpen, HelpCircle, RotateCw, Search } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -20,7 +20,9 @@ import { RouteBanner } from '../route/RouteBanner'
 import { RouteSheet } from '../route/RouteSheet'
 import { PlaceSheet } from '../search/PlaceSheet'
 import { SearchBar } from '../search/SearchBar'
+import { useA11yStore } from '../store/useA11yStore'
 import { useViewerStore } from '../store/useViewerStore'
+import { AccessibilitySheet } from '../ui/AccessibilitySheet'
 import { FloorPlate } from '../ui/FloorPlate'
 import { formatFloorNumeral } from '../ui/buildingColors'
 import { Sheet } from '../ui/Sheet'
@@ -28,6 +30,7 @@ import { DoorSigns } from './DoorSigns'
 import { FirstRunHint } from './FirstRunHint'
 import { FloorDecals } from './FloorDecals'
 import { HelpOverlay } from './HelpOverlay'
+import { buildDescribeViewSentence, speakText } from './describeView'
 import { LiftCallPlate } from './lift/LiftCallPlate'
 import { LiftTransition, type ActiveLiftTransition } from './lift/LiftTransition'
 import { StairsTransition, type ActiveStairsTransition } from './lift/StairsTransition'
@@ -64,6 +67,7 @@ export function ViewerPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const { levels, viewerConfig, loadInit } = useViewerStore()
+  const a11y = useA11yStore()
 
   const nodeSnap = useSyncExternalStore(
     useCallback((cb) => globalEngine.subscribe('node', cb), []),
@@ -95,6 +99,7 @@ export function ViewerPage() {
   const [accessible, setAccessible] = useState(false)
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2 | 3>(1)
   const [cruise, setCruise] = useState(false)
+  const [tapWalking, setTapWalking] = useState(false)
   const [topBarDimmed, setTopBarDimmed] = useState(false)
   const [showHint, setShowHint] = useState(() => !readSessionFlag('ct_hint_seen'))
   const [showRotateHint, setShowRotateHint] = useState(false)
@@ -235,10 +240,14 @@ export function ViewerPage() {
       const fl = formatFloorNumeral(currentPath.floor, currentPath.zone)
       const floorText = fl.numeral === 'Out' ? 'Outdoors' : `Floor ${fl.numeral}`
       const detail = nearestPlace?.name || `toward ${currentPath.label_end}`
-      setAnnouncement(`${floorText}, ${detail}`)
+      const msg = `${floorText}, ${detail}`
+      setAnnouncement(msg)
+      if (a11y.speakChanges) {
+        speakText(msg)
+      }
     }, 1000)
     return () => window.clearTimeout(t)
-  }, [nodeSnap?.nodeId, nodeSnap?.mode, cruise, currentPath, nearestPlace?.name])
+  }, [nodeSnap?.nodeId, nodeSnap?.mode, cruise, currentPath, nearestPlace?.name, a11y.speakChanges])
 
   const dismissHint = useCallback(() => {
     if (showHint) {
@@ -469,7 +478,30 @@ export function ViewerPage() {
     },
   })
 
-  // `?`, `f`, `PageUp`, `PageDown` shortcuts
+  const handleDescribeView = useCallback(() => {
+    if (!currentPath) return
+    const sentence = buildDescribeViewSentence({
+      zone: currentPath.zone,
+      floor: currentPath.floor,
+      levelName: currentLevel?.name,
+      labelEnd: currentPath.label_end,
+      nearestPlaceName: nearestPlace?.name,
+      nearestPlaceDistM: nearestPlace?.distM,
+      nearestPlaceMaxM: viewerConfig.nearest_place_m,
+      moves,
+    })
+    setAnnouncement(sentence)
+    speakText(sentence)
+  }, [
+    currentLevel?.name,
+    currentPath,
+    moves,
+    nearestPlace?.distM,
+    nearestPlace?.name,
+    viewerConfig.nearest_place_m,
+  ])
+
+  // `?`, `f`, `d`, `PageUp`, `PageDown` shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName
@@ -484,6 +516,9 @@ export function ViewerPage() {
         } else {
           void document.documentElement.requestFullscreen().catch(() => {})
         }
+      } else if (e.key.toLowerCase() === 'd' && (e.shiftKey || !moves.some((m) => m.bucket === 'right'))) {
+        e.preventDefault()
+        handleDescribeView()
       } else if (e.key === 'PageUp' && liftOpts.up) {
         e.preventDefault()
         handleCallOption(liftOpts.up)
@@ -494,7 +529,7 @@ export function ViewerPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [handleCallOption, liftOpts.down, liftOpts.up])
+  }, [handleCallOption, handleDescribeView, liftOpts.down, liftOpts.up, moves])
 
   const hasForward = moves.some((m) => m.k === 'forward')
   const hasBack = moves.some((m) => m.k === 'back')
@@ -523,11 +558,11 @@ export function ViewerPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 bg-[#1D2A36] text-[#F6F7F4]">
-        <p className="ct-body text-[16px] text-[#F6F7F4]">{error}</p>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 bg-[#26323C] text-[#EEF1F3]">
+        <p className="ct-body text-[16px] text-[#EEF1F3]">{error}</p>
         <Link
-          to="/"
-          className="ct-display inline-flex items-center min-h-[48px] px-5 rounded-[12px] bg-[#0FA38F] text-[#1D2A36] font-semibold ct-sign-edge"
+          to="/map"
+          className="ct-display ct-focus-ring ct-target inline-flex items-center px-5 rounded-[14px] bg-[#8DB7AE] text-[#26323C] font-semibold"
         >
           Back to campus map
         </Link>
@@ -535,33 +570,46 @@ export function ViewerPage() {
     )
   }
 
+  const leftBranch = moves.find((m) => m.bucket === 'left') ?? null
+  const rightBranch = moves.find((m) => m.bucket === 'right') ?? null
+
   return (
     <div
-      className="relative w-screen h-screen bg-[#1D2A36] text-[#F6F7F4] overflow-hidden select-none"
+      className="relative w-screen h-screen bg-[#26323C] text-[#EEF1F3] overflow-hidden select-none"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       onPointerDown={() => setTopBarDimmed(false)}
     >
+      <a
+        href="#viewer-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[950] focus:px-4 focus:py-2 focus:rounded-[14px] focus:bg-[#26323C] focus:text-[#EEF1F3] ct-focus-ring"
+      >
+        Skip to content
+      </a>
+
       <div className="sr-only" aria-live="polite">
         {announcement}
       </div>
 
-      <EngineCanvas nodeId={nodeSnap?.nodeId ?? null} buffering={buffering} />
+      <main id="viewer-main" className="relative w-full h-full">
+        <h1 className="sr-only">Street view walkthrough</h1>
+        <EngineCanvas nodeId={nodeSnap?.nodeId ?? null} buffering={buffering} />
+      </main>
       <PerfHUD />
 
       {nodeSnap && currentPath && (
         <>
           {/* Top bar */}
           <header
-            className={`absolute top-0 inset-x-0 z-30 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2 bg-[#1D2A36] border-b border-[rgba(246,247,244,0.16)] flex items-center gap-2 transition-opacity duration-200 ${
+            className={`absolute top-0 inset-x-0 z-30 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2 bg-[#26323C]/90 border-b border-[var(--ct-hairline)] flex items-center gap-2 transition-opacity duration-300 ${
               topBarDimmed ? 'opacity-40' : 'opacity-100'
             }`}
           >
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/map')}
               aria-label="Back to campus map"
-              className="ct-focus-ring min-h-[48px] min-w-[48px] rounded-[12px] border border-[rgba(246,247,244,0.16)] bg-[#1D2A36] text-[#F6F7F4] flex items-center justify-center hover:bg-[#253646] cursor-pointer"
+              className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive rounded-[14px] text-[#EEF1F3] flex items-center justify-center cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -570,7 +618,7 @@ export function ViewerPage() {
               type="button"
               onClick={() => setSearchOpen(true)}
               data-testid="viewer-search-btn"
-              className="ct-focus-ring flex-1 min-h-[48px] rounded-[12px] border border-[rgba(246,247,244,0.16)] bg-[#16202A] px-3.5 flex items-center gap-2.5 text-left text-[15px] text-[#A9B6C2] hover:text-[#F6F7F4] cursor-pointer"
+              className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive flex-1 rounded-[14px] px-3.5 flex items-center gap-2.5 text-left text-[15px] text-[#C9D1D8] hover:text-[#EEF1F3] cursor-pointer"
             >
               <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="truncate">Search places</span>
@@ -578,10 +626,20 @@ export function ViewerPage() {
 
             <button
               type="button"
+              onClick={() => a11y.setSheetOpen(true)}
+              aria-label="Accessibility settings"
+              data-testid="a11y-open-btn"
+              className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive rounded-[14px] text-[#EEF1F3] flex items-center justify-center cursor-pointer"
+            >
+              <Accessibility className="w-5 h-5 text-[#8DB7AE]" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
               onClick={() => setHelpOpen(true)}
               aria-label="Controls and gestures help"
               data-testid="viewer-help-btn"
-              className="ct-focus-ring min-h-[48px] min-w-[48px] rounded-[12px] border border-[rgba(246,247,244,0.16)] bg-[#1D2A36] text-[#F6F7F4] flex items-center justify-center hover:bg-[#253646] cursor-pointer"
+              className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive rounded-[14px] text-[#EEF1F3] flex items-center justify-center cursor-pointer"
             >
               <HelpCircle className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -626,7 +684,7 @@ export function ViewerPage() {
           {/* Portrait rotate hint */}
           {showRotateHint && (
             <div className="pointer-events-none absolute top-[156px] inset-x-0 z-30 flex justify-center px-4">
-              <div className="rounded-full bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-3.5 py-1.5 text-[13px] text-[#F6F7F4] ct-sign-edge">
+              <div className="ct-ceramic rounded-full px-3.5 py-1.5 text-[13px] text-[#EEF1F3]">
                 Rotate for a wider view
               </div>
             </div>
@@ -655,6 +713,69 @@ export function ViewerPage() {
             />
           </div>
 
+          {/* On-screen accessible walk buttons (when enabled) */}
+          {a11y.walkButtons && (
+            <div
+              data-testid="a11y-walk-bar"
+              className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 ct-ceramic rounded-[18px] p-1.5"
+            >
+              <button
+                type="button"
+                disabled={!leftBranch}
+                onClick={() => leftBranch && handleMove(leftBranch)}
+                aria-label="Turn left"
+                className="ct-focus-ring ct-target px-3 rounded-[14px] text-[#EEF1F3] hover:bg-white/10 disabled:opacity-35 flex items-center gap-1 text-[13px] cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Left</span>
+              </button>
+              <button
+                type="button"
+                disabled={!hasForward}
+                onClick={() => globalEngine.step(1)}
+                aria-label="Step forward"
+                className="ct-focus-ring ct-target px-3 rounded-[14px] bg-[#8DB7AE] text-[#26323C] font-medium disabled:opacity-35 flex items-center gap-1 text-[13px] cursor-pointer"
+              >
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Forward</span>
+              </button>
+              <button
+                type="button"
+                disabled={!hasBack}
+                onClick={() => {
+                  const back = moves.find((m) => m.k === 'back')
+                  if (back) handleMove(back)
+                }}
+                aria-label="Step back"
+                className="ct-focus-ring ct-target px-3 rounded-[14px] text-[#EEF1F3] hover:bg-white/10 disabled:opacity-35 flex items-center gap-1 text-[13px] cursor-pointer"
+              >
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Back</span>
+              </button>
+              {turnMove && (
+                <button
+                  type="button"
+                  onClick={() => handleMove(turnMove)}
+                  aria-label="Turn around"
+                  className="ct-focus-ring ct-target px-3 rounded-[14px] text-[#EEF1F3] hover:bg-white/10 flex items-center gap-1 text-[13px] cursor-pointer"
+                >
+                  <RotateCw className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Turn</span>
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={!rightBranch}
+                onClick={() => rightBranch && handleMove(rightBranch)}
+                aria-label="Turn right"
+                className="ct-focus-ring ct-target px-3 rounded-[14px] text-[#EEF1F3] hover:bg-white/10 disabled:opacity-35 flex items-center gap-1 text-[13px] cursor-pointer"
+              >
+                <span className="hidden sm:inline">Right</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           {/* Bottom-right WalkPad + LiftCallPlate + Exit room + FirstRunHint */}
           <div className="absolute bottom-4 right-3.5 z-30 flex flex-col items-end gap-2.5">
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
@@ -664,9 +785,9 @@ export function ViewerPage() {
                 onClick={() => void handleExitRoom()}
                 data-testid="exit-room-btn"
                 aria-label="Exit room to corridor"
-                className="ct-display ct-focus-ring ct-sign-edge min-h-[48px] px-4 rounded-[12px] bg-[#1D2A36] border border-[#0FA38F] text-[#F6F7F4] text-[14px] font-semibold flex items-center gap-2 hover:bg-[#253646] cursor-pointer"
+                className="ct-display ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-4 rounded-[14px] border-[#8DB7AE] text-[#EEF1F3] text-[14px] font-medium flex items-center gap-2 cursor-pointer"
               >
-                <DoorOpen className="w-4 h-4 text-[#0FA38F]" aria-hidden="true" />
+                <DoorOpen className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
                 <span>Exit room</span>
               </button>
             )}
@@ -683,24 +804,41 @@ export function ViewerPage() {
               turnMove={turnMove}
               buffering={buffering}
               cruise={cruise}
+              walkMode={a11y.walkMode}
+              tapWalking={tapWalking}
+              onTapWalkToggle={() => {
+                if (tapWalking) {
+                  setTapWalking(false)
+                  globalEngine.stopWalk()
+                } else {
+                  setTapWalking(true)
+                  globalEngine.startWalk(1)
+                }
+              }}
               onFirstInput={dismissHint}
               onStepForward={() => {
                 setCruise(false)
+                setTapWalking(false)
                 globalEngine.step(1)
               }}
               onStepBack={() => {
                 setCruise(false)
+                setTapWalking(false)
                 const back = moves.find((m) => m.k === 'back')
                 if (back) handleMove(back)
               }}
               onStartWalk={(dir) => globalEngine.startWalk(dir)}
-              onStopWalk={() => globalEngine.stopWalk()}
+              onStopWalk={() => {
+                setTapWalking(false)
+                globalEngine.stopWalk()
+              }}
               onCruiseStart={() => {
                 setCruise(true)
                 globalEngine.startWalk(1)
               }}
               onCruiseStop={() => {
                 setCruise(false)
+                setTapWalking(false)
                 globalEngine.stopWalk()
               }}
               onTurnAround={(m) => handleMove(m)}
@@ -770,6 +908,12 @@ export function ViewerPage() {
       />
 
       <HelpOverlay open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <AccessibilitySheet
+        open={a11y.sheetOpen}
+        onClose={() => a11y.setSheetOpen(false)}
+        onDescribeView={handleDescribeView}
+        onOpenHelp={() => setHelpOpen(true)}
+      />
       <LiftTransition transition={activeLift} />
       <StairsTransition transition={activeStairs} />
     </div>

@@ -180,7 +180,7 @@ export function LevelsChip({
       data-testid="levels-chip-row"
     >
       {verticalMoves.map((m) => (
-        <Chip key={`${m.k}:${m.to}`} bandColor="#0FA38F" onClick={() => onTakeMove(m)}>
+        <Chip key={`${m.k}:${m.to}`} bandColor="#8DB7AE" onClick={() => onTakeMove(m)}>
           {m.k === 'lift' && <ArrowUpDown className="w-4 h-4 shrink-0" aria-hidden="true" />}
           {m.k === 'stairs' && <Footprints className="w-4 h-4 shrink-0" aria-hidden="true" />}
           {m.k === 'entrance' && <DoorOpen className="w-4 h-4 shrink-0" aria-hidden="true" />}
@@ -190,7 +190,7 @@ export function LevelsChip({
       {fallbacks.map((fb) => (
         <Chip
           key={`end-${fb.level.id}`}
-          bandColor="#0FA38F"
+          bandColor="#8DB7AE"
           data-testid={`end-stairs-lift-${fb.direction}`}
           onClick={() => onGoToLevel?.(fb.level)}
         >

@@ -12,7 +12,7 @@ export function FirstRunHint({ visible, onDismiss }: FirstRunHintProps) {
     <Plate
       variant="dark"
       data-testid="first-run-hint"
-      className="px-3.5 py-2.5 max-w-[240px] text-[13px] leading-snug text-[#F6F7F4]"
+      className="px-3.5 py-2.5 max-w-[240px] text-[13px] leading-snug text-[#EEF1F3]"
       onClick={onDismiss}
     >
       <ul className="space-y-1">

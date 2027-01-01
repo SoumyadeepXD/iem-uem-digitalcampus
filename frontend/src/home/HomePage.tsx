@@ -1,4 +1,4 @@
-import { Footprints } from 'lucide-react'
+import { Accessibility, ArrowLeft, Footprints } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -17,6 +17,8 @@ import {
 import { PlanMap } from '../components/PlanMap'
 import { PlaceSheet } from '../search/PlaceSheet'
 import { SearchBar } from '../search/SearchBar'
+import { useA11yStore } from '../store/useA11yStore'
+import { AccessibilitySheet } from '../ui/AccessibilitySheet'
 import { buildingBandColors } from '../ui/buildingColors'
 import { Plate } from '../ui/Plate'
 import { SignButton } from '../ui/SignButton'
@@ -25,6 +27,7 @@ import { ExteriorPlayer } from './ExteriorPlayer'
 
 export function HomePage() {
   const navigate = useNavigate()
+  const a11y = useA11yStore()
   const [levels, setLevels] = useState<LevelOut[]>([])
   const [overview, setOverview] = useState<LevelOverview | null>(null)
   const [buildings, setBuildings] = useState<BuildingOut[]>([])
@@ -110,7 +113,7 @@ export function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#1D2A36] text-[#F6F7F4] flex items-center justify-center ct-body">
+      <div className="min-h-screen bg-[#26323C] text-[#EEF1F3] flex items-center justify-center ct-body">
         Loading campus…
       </div>
     )
@@ -118,14 +121,14 @@ export function HomePage() {
 
   if (!outdoorLevel) {
     return (
-      <div className="min-h-screen bg-[#1D2A36] text-[#F6F7F4] flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <h1 className="ct-display text-[28px] font-bold">CampusTwin</h1>
-        <p className="ct-body text-[16px] text-[#A9B6C2] max-w-md">
+      <div className="min-h-screen bg-[#26323C] text-[#EEF1F3] flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <h1 className="ct-display text-[28px] font-light">Campus map</h1>
+        <p className="ct-body text-[16px] text-[#C9D1D8] max-w-md">
           No buildings are published yet.
         </p>
         <Link
           to="/admin"
-          className="ct-display ct-focus-ring inline-flex items-center min-h-[48px] px-5 rounded-[12px] bg-[#0FA38F] text-[#1D2A36] font-semibold ct-sign-edge"
+          className="ct-display ct-focus-ring ct-target inline-flex items-center px-5 rounded-[14px] bg-[#8DB7AE] text-[#26323C] font-semibold"
         >
           Open Admin
         </Link>
@@ -134,7 +137,14 @@ export function HomePage() {
   }
 
   return (
-    <main className="relative w-screen h-screen bg-[#1D2A36] text-[#F6F7F4] overflow-hidden">
+    <main id="map-main" className="relative w-screen h-screen bg-[#26323C] text-[#EEF1F3] overflow-hidden">
+      <a
+        href="#map-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[950] focus:px-4 focus:py-2 focus:rounded-[14px] focus:bg-[#26323C] focus:text-[#EEF1F3] ct-focus-ring"
+      >
+        Skip to content
+      </a>
+      <h1 className="sr-only">Campus map</h1>
       {tab === 'map' || !exterior ? (
         <PlanMap
           level={outdoorLevel}
@@ -165,13 +175,16 @@ export function HomePage() {
 
       {/* Top search bar & segmented control */}
       <header className="pointer-events-none absolute top-3 inset-x-3 z-[450] flex flex-col items-center gap-2.5">
-        <div className="pointer-events-auto w-full max-w-xl flex items-start gap-2">
-          <Plate variant="dark" className="px-3 min-h-[48px] hidden sm:flex items-center gap-2 shrink-0">
-            <span className="ct-display font-bold text-[16px]">CampusTwin</span>
-            <Link to="/admin" className="text-[13px] text-[#A9B6C2] hover:text-[#F6F7F4]">
-              Admin
-            </Link>
-          </Plate>
+        <div className="pointer-events-auto w-full max-w-2xl flex items-start gap-2">
+          <Link
+            to="/"
+            aria-label="Back to the campus video"
+            data-testid="back-to-video-btn"
+            className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-3.5 rounded-[14px] text-[#EEF1F3] text-[14px] flex items-center gap-2 shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#C9D1D8]" aria-hidden="true" />
+            <span className="hidden sm:inline">Back to the campus video</span>
+          </Link>
           <div className="flex-1 min-w-0">
             <SearchBar
               levels={levels}
@@ -181,6 +194,16 @@ export function HomePage() {
               }}
             />
           </div>
+          <button
+            type="button"
+            onClick={() => a11y.setSheetOpen(true)}
+            data-testid="a11y-open-btn"
+            aria-label="Accessibility settings"
+            className="ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-3.5 rounded-[14px] text-[#EEF1F3] flex items-center justify-center gap-2 text-[14px] shrink-0 cursor-pointer"
+          >
+            <Accessibility className="w-5 h-5 text-[#8DB7AE]" aria-hidden="true" />
+            <span className="hidden md:inline">Accessibility</span>
+          </button>
         </div>
 
         {exterior && (
@@ -195,10 +218,10 @@ export function HomePage() {
               role="tab"
               aria-selected={tab === 'map'}
               onClick={() => setTab('map')}
-              className={`ct-display ct-focus-ring min-h-[40px] px-4 rounded-[8px] text-[14px] font-semibold cursor-pointer ${
+              className={`ct-display ct-focus-ring min-h-[40px] px-4 rounded-[12px] text-[14px] font-medium cursor-pointer ${
                 tab === 'map'
-                  ? 'bg-[#F6F7F4] text-[#1D2A36]'
-                  : 'text-[#A9B6C2] hover:text-[#F6F7F4]'
+                  ? 'bg-[#EEF1F3] text-[#26323C]'
+                  : 'text-[#C9D1D8] hover:text-[#EEF1F3]'
               }`}
             >
               Map
@@ -208,10 +231,10 @@ export function HomePage() {
               role="tab"
               aria-selected={tab === '3d'}
               onClick={() => setTab('3d')}
-              className={`ct-display ct-focus-ring min-h-[40px] px-4 rounded-[8px] text-[14px] font-semibold cursor-pointer ${
+              className={`ct-display ct-focus-ring min-h-[40px] px-4 rounded-[12px] text-[14px] font-medium cursor-pointer ${
                 tab === '3d'
-                  ? 'bg-[#F6F7F4] text-[#1D2A36]'
-                  : 'text-[#A9B6C2] hover:text-[#F6F7F4]'
+                  ? 'bg-[#EEF1F3] text-[#26323C]'
+                  : 'text-[#C9D1D8] hover:text-[#EEF1F3]'
               }`}
             >
               3D view
@@ -226,9 +249,9 @@ export function HomePage() {
           <SignButton
             variant="dark"
             onClick={handleStartWalking}
-            className="pointer-events-auto !border-[#0FA38F] !border-2 px-6"
+            className="pointer-events-auto !border-[#8DB7AE] !border-2 px-6"
           >
-            <Footprints className="w-4 h-4 text-[#0FA38F]" aria-hidden="true" />
+            <Footprints className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
             <span>Start walking</span>
           </SignButton>
         </div>
@@ -261,6 +284,7 @@ export function HomePage() {
           }
         }}
       />
+      <AccessibilitySheet open={a11y.sheetOpen} onClose={() => a11y.setSheetOpen(false)} />
     </main>
   )
 }

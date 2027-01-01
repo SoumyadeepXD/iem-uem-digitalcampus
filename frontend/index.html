@@ -4,8 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CampusTwin</title>
+    <script>
+      try {
+        var raw = localStorage.getItem('ct_a11y_v1');
+        var d = document.documentElement;
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (raw) {
+          var s = JSON.parse(raw);
+          var scale = s.textSize === 'xl' ? 1.5 : s.textSize === 'large' ? 1.25 : 1;
+          d.style.setProperty('--text-scale', String(scale));
+          d.setAttribute('data-text-size', s.textSize || 'normal');
+          if (s.contrast === 'high') d.setAttribute('data-high-contrast', '1');
+          if (typeof s.reduceMotion === 'boolean' ? s.reduceMotion : rm) d.setAttribute('data-reduce-motion', '1');
+          if (s.biggerButtons) d.setAttribute('data-bigger-buttons', '1');
+        } else if (rm) {
+          d.setAttribute('data-reduce-motion', '1');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-neutral-950 text-neutral-100">
+  <body class="bg-[#26323C] text-[#EEF1F3]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

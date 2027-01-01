@@ -346,6 +346,40 @@ export interface paths {
         patch: operations["admin_update_path_api_admin_paths__path_id__patch"];
         trace?: never;
     };
+    "/api/admin/levels/{level_id}/publish-ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Publish Ready On Level */
+        post: operations["admin_publish_ready_on_level_api_admin_levels__level_id__publish_ready_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/publish-all-ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Publish All Ready */
+        post: operations["admin_publish_all_ready_api_admin_publish_all_ready_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/paths/{path_id}/process": {
         parameters: {
             query?: never;
@@ -357,6 +391,23 @@ export interface paths {
         put?: never;
         /** Admin Process Path */
         post: operations["admin_process_path_api_admin_paths__path_id__process_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Jobs */
+        get: operations["admin_list_jobs_api_admin_jobs_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -409,6 +460,63 @@ export interface paths {
         put?: never;
         /** Admin Propose Links */
         post: operations["admin_propose_links_api_admin_links_propose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/links/propose-lifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Propose Lift Links */
+        post: operations["admin_propose_lift_links_api_admin_links_propose_lifts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/links/auto-confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin Auto Confirm Links
+         * @description Confirm lobby junctions (path01, path02, path11, path12 at s=0) on block23/block3 and all lift links.
+         */
+        post: operations["admin_auto_confirm_links_api_admin_links_auto_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/links/by-video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin Link By Video
+         * @description Link room->corridor (with 6m perpendicular branch) or corridor->corridor by video scrubber time.
+         */
+        post: operations["admin_link_by_video_api_admin_links_by_video_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -556,6 +664,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/backup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Backup Now */
+        post: operations["admin_backup_now_api_admin_backup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/rebuild": {
         parameters: {
             query?: never;
@@ -659,6 +784,10 @@ export interface components {
             gallery?: string[];
             /** Color */
             color?: string | null;
+            /** Entry Path Id */
+            entry_path_id?: string | null;
+            /** Entry S M */
+            entry_s_m?: number | null;
         };
         /** BuildingOut */
         BuildingOut: {
@@ -680,6 +809,10 @@ export interface components {
             gallery?: string[];
             /** Color */
             color?: string | null;
+            /** Entry Path Id */
+            entry_path_id?: string | null;
+            /** Entry S M */
+            entry_s_m?: number | null;
         };
         /** BuildingUpdate */
         BuildingUpdate: {
@@ -695,6 +828,10 @@ export interface components {
             gallery?: string[] | null;
             /** Color */
             color?: string | null;
+            /** Entry Path Id */
+            entry_path_id?: string | null;
+            /** Entry S M */
+            entry_s_m?: number | null;
         };
         /** CalibrateRequest */
         CalibrateRequest: {
@@ -725,6 +862,8 @@ export interface components {
             poster: string;
             /** Chapters */
             chapters?: components["schemas"]["ExteriorChapter"][];
+            /** Projection */
+            projection?: ("flat" | "equirect") | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -787,6 +926,11 @@ export interface components {
             m_per_px?: number | null;
             /** Georef */
             georef?: number[] | null;
+            /**
+             * Schematic
+             * @default true
+             */
+            schematic: boolean;
         };
         /** LevelOut */
         LevelOut: {
@@ -816,6 +960,11 @@ export interface components {
             tiles?: components["schemas"]["TilesInfo"] | null;
             /** Georef */
             georef?: number[] | null;
+            /**
+             * Schematic
+             * @default true
+             */
+            schematic: boolean;
         };
         /** LevelOverview */
         LevelOverview: {
@@ -844,6 +993,8 @@ export interface components {
             m_per_px?: number | null;
             /** Georef */
             georef?: number[] | null;
+            /** Schematic */
+            schematic?: boolean | null;
         };
         /** LinkCreate */
         LinkCreate: {
@@ -1978,10 +2129,79 @@ export interface operations {
             };
         };
     };
+    admin_publish_ready_on_level_api_admin_levels__level_id__publish_ready_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                level_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_publish_all_ready_api_admin_publish_all_ready_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     admin_process_path_api_admin_paths__path_id__process_post: {
         parameters: {
             query?: {
                 reprocess?: boolean;
+                from_step?: "analyze" | "distance" | "select";
             };
             header?: {
                 authorization?: string | null;
@@ -2000,6 +2220,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_jobs_api_admin_jobs_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobOut"][];
                 };
             };
             /** @description Validation Error */
@@ -2124,6 +2378,111 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_propose_lift_links_api_admin_links_propose_lifts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_auto_confirm_links_api_admin_links_auto_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_link_by_video_api_admin_links_by_video_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -2562,6 +2921,39 @@ export interface operations {
         };
     };
     admin_export_seed_api_admin_export_seed_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_backup_now_api_admin_backup_post: {
         parameters: {
             query?: never;
             header?: {

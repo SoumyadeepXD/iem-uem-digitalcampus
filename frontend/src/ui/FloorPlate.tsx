@@ -15,7 +15,7 @@ export function FloorPlate({ className = '', ...input }: FloorPlateProps) {
       data-testid="floor-plate"
       className={`relative overflow-hidden flex items-stretch max-w-[320px] ${className}`}
     >
-      {/* Left 6 px building color band */}
+      {/* Left 6 px building tint band */}
       <div className="w-[6px] shrink-0 flex flex-col" aria-hidden="true">
         {isSplit ? (
           <>
@@ -27,23 +27,23 @@ export function FloorPlate({ className = '', ...input }: FloorPlateProps) {
         )}
       </div>
 
-      {/* Floor numeral */}
-      <div className="flex flex-col items-center justify-center px-3 py-2 border-r border-[rgba(246,247,244,0.16)] min-w-[68px]">
-        <span className="ct-display ct-tabular font-bold leading-none text-[40px] sm:text-[56px] text-[#F6F7F4]">
+      {/* Floor numeral in Brass */}
+      <div className="flex flex-col items-center justify-center px-3 py-2 border-r border-[var(--ct-hairline)] min-w-[68px]">
+        <span className="ct-body ct-tabular font-bold leading-none text-[40px] sm:text-[52px] text-[#C9A96E]">
           {model.numeral}
         </span>
-        <span className="ct-body text-[12px] text-[#A9B6C2] leading-tight mt-0.5">
+        <span className="ct-body text-[12px] text-[#C9D1D8] leading-tight mt-0.5">
           {model.subLabel}
         </span>
       </div>
 
       {/* Building & wing / nearest place */}
       <div className="flex flex-col justify-center px-3 py-2 min-w-0">
-        <div className="ct-display font-semibold text-[16px] leading-tight text-[#F6F7F4] truncate">
+        <div className="ct-display font-normal text-[16px] leading-tight text-[#EEF1F3] truncate">
           {model.line1}
         </div>
         {model.line2 && (
-          <div className="ct-body text-[14px] leading-snug text-[#A9B6C2] truncate mt-0.5">
+          <div className="ct-body text-[14px] leading-snug text-[#C9D1D8] truncate mt-0.5">
             {model.line2}
           </div>
         )}

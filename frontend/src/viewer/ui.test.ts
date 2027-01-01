@@ -19,9 +19,9 @@ describe('layoutDoorSigns', () => {
   it('sorts by rel and stacks signs closer than 120 px horizontally', () => {
     const placed = layoutDoorSigns(
       [
-        { id: 'b', rel: 5, label: '4.5 Computer Lab', kind: 'junction', bandColor: '#E4572E' },
-        { id: 'a', rel: -5, label: 'Left wing', kind: 'junction', bandColor: '#2F6FED' },
-        { id: 'c', rel: 85, label: 'Stairs to floor 3', kind: 'stairs', bandColor: '#0FA38F' },
+        { id: 'b', rel: 5, label: '4.5 Computer Lab', kind: 'junction', bandColor: '#C4917C' },
+        { id: 'a', rel: -5, label: 'Left wing', kind: 'junction', bandColor: '#7E9FC4' },
+        { id: 'c', rel: 85, label: 'Stairs to floor 3', kind: 'stairs', bandColor: '#8DB7AE' },
       ],
       390,
       120,
@@ -50,7 +50,7 @@ describe('buildFloorPlate', () => {
     })
     expect(near.numeral).toBe('4')
     expect(near.subLabel).toBe('Floor')
-    expect(near.bandColors).toEqual(['#E4572E', '#F2A71B'])
+    expect(near.bandColors).toEqual(['#C4917C', '#A3B18F'])
     expect(near.line1).toBe('B2 and B3')
     expect(near.line2).toBe('4.5 Computer Lab')
 
@@ -69,9 +69,9 @@ describe('buildFloorPlate', () => {
 describe('getEndFallbackFloors', () => {
   it('returns adjacent up/down stairs/lift targets only on 01/11 paths without explicit pair links', () => {
     const levels = [
-      { id: 'block23_f3', name: 'B23 F3', kind: 'floor' as const, zone: 'block23', floor: 'f3', order: 3, plan_w: 100, plan_h: 100 },
-      { id: 'block23_f4', name: 'B23 F4', kind: 'floor' as const, zone: 'block23', floor: 'f4', order: 4, plan_w: 100, plan_h: 100 },
-      { id: 'block3_f5', name: 'B3 F5', kind: 'floor' as const, zone: 'block3', floor: 'f5', order: 5, plan_w: 100, plan_h: 100 },
+      { id: 'block23_f3', name: 'B23 F3', kind: 'floor' as const, zone: 'block23', floor: 'f3', order: 3, plan_w: 100, plan_h: 100, schematic: true },
+      { id: 'block23_f4', name: 'B23 F4', kind: 'floor' as const, zone: 'block23', floor: 'f4', order: 4, plan_w: 100, plan_h: 100, schematic: true },
+      { id: 'block3_f5', name: 'B3 F5', kind: 'floor' as const, zone: 'block3', floor: 'f5', order: 5, plan_w: 100, plan_h: 100, schematic: true },
     ]
     const atEnd = getEndFallbackFloors('block23_f4_path11', levels[1], levels, true, false)
     expect(atEnd.map((t) => t.level.id)).toEqual(['block3_f5', 'block23_f3'])

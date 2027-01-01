@@ -54,7 +54,7 @@ export function AdminLevelsPage() {
     e.preventDefault()
     setErr(null)
     try {
-      const created = await adminApi.createLevel(form)
+      const created = await adminApi.createLevel({ ...form, schematic: true })
       setForm({ id: '', name: '', kind: 'floor', zone: '', floor_code: 'g', order: 0 })
       await refresh()
       setSelected(created)

@@ -1,6 +1,8 @@
 project:
   name: CampusTwin
   media_base_url: "/media"
+brand:
+  name: "Campus walkthrough"
 analysis:
   fps: 6                 # analysis samples per second
   width: 640             # blur/brightness analysis width

@@ -19,12 +19,12 @@ export interface FloorPlateInput {
 
 export function buildingBandColors(zoneOrId: string): [string] | [string, string] {
   const z = zoneOrId.toLowerCase()
-  if (z === 'block23' || z === 'b23') return ['#E4572E', '#F2A71B']
-  if (z === 'block1' || z === 'b1' || z === 'blocka') return ['#2F6FED']
-  if (z === 'block2' || z === 'b2') return ['#E4572E']
-  if (z === 'block3' || z === 'b3' || z === 'library') return ['#F2A71B']
-  if (z === 'outdoor') return ['#0FA38F']
-  return ['#2F6FED']
+  if (z === 'block23' || z === 'b23') return ['#C4917C', '#A3B18F']
+  if (z === 'block1' || z === 'b1' || z === 'blocka') return ['#7E9FC4']
+  if (z === 'block2' || z === 'b2') return ['#C4917C']
+  if (z === 'block3' || z === 'b3' || z === 'library') return ['#A3B18F']
+  if (z === 'outdoor') return ['#8DB7AE']
+  return ['#7E9FC4']
 }
 
 export function formatBuildingTitle(zone: string, levelName?: string): string {

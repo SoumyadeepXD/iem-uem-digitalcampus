@@ -287,7 +287,7 @@ function PlanMapInner({
     // Buildings: 18% fill opacity, 2px outline in building color
     for (const b of layers?.buildings ?? []) {
       if (b.polygon.length < 3) continue
-      const color = b.color || '#2F6FED'
+      const color = b.color || '#7E9FC4'
       const poly = L.polygon(
         b.polygon.map((pt) => toLatLng(level, pt[0], pt[1])),
         {
@@ -319,7 +319,7 @@ function PlanMapInner({
         interactive: interactive && Boolean(onBuildingClickRef.current),
         icon: L.divIcon({
           className: 'ct-building-plate',
-          html: `<div style="transform:translate(-50%,-50%);display:inline-flex;align-items:stretch;overflow:hidden;border-radius:6px;background:#F6F7F4;color:#1D2A36;border:1px solid rgba(29,42,54,0.22);box-shadow:0 2px 0 rgba(0,0,0,0.35);font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;"><span style="width:4px;background:${color};flex-shrink:0;"></span><span style="padding:4px 10px;">${shortName.replace(/</g, '&lt;')}</span></div>`,
+          html: `<div style="transform:translate(-50%,-50%);display:inline-flex;align-items:stretch;overflow:hidden;border-radius:6px;background:#EEF1F3;color:#26323C;border:1px solid rgba(38,50,60,0.22);box-shadow:0 2px 0 rgba(0,0,0,0.35);font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;"><span style="width:4px;background:${color};flex-shrink:0;"></span><span style="padding:4px 10px;">${shortName.replace(/</g, '&lt;')}</span></div>`,
           iconSize: [0, 0],
           iconAnchor: [0, 0],
         }),
@@ -357,7 +357,7 @@ function PlanMapInner({
           renderer: canvas,
           interactive: false,
           smoothFactor: 1.5,
-          color: '#0FA38F',
+          color: '#8DB7AE',
           weight: 4,
           opacity: 0.95,
         },
@@ -370,9 +370,9 @@ function PlanMapInner({
       const m = L.circleMarker(toLatLng(level, pl.x, pl.y), {
         renderer: canvas,
         radius: interactive ? 5 : 3.5,
-        color: '#F6F7F4',
+        color: '#EEF1F3',
         weight: 1.5,
-        fillColor: '#F2A71B',
+        fillColor: '#A3B18F',
         fillOpacity: 1,
         interactive: interactive && Boolean(onPlaceClickRef.current),
       }).addTo(group)
@@ -396,7 +396,7 @@ function PlanMapInner({
           interactive: Boolean(onPlaceClickRef.current),
           icon: L.divIcon({
             className: 'ct-place-label',
-            html: `<div style="transform:translate(-50%,-130%);white-space:nowrap;background:#1D2A36;color:#F6F7F4;border:1px solid rgba(246,247,244,0.22);border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,0.35);pointer-events:auto;">${pl.name.replace(/</g, '&lt;')}</div>`,
+            html: `<div style="transform:translate(-50%,-130%);white-space:nowrap;background:#26323C;color:#EEF1F3;border:1px solid rgba(238,241,243,0.22);border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,0.35);pointer-events:auto;">${pl.name.replace(/</g, '&lt;')}</div>`,
             iconSize: [0, 0],
             iconAnchor: [0, 0],
           }),
@@ -446,7 +446,7 @@ function PlanMapInner({
           <div class="ct-view-cone" style="position:absolute;inset:0;transform:rotate(${position.heading}deg);display:flex;justify-content:center;">
             <div style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:16px solid rgba(15,163,143,0.48);transform:translateY(-5px);"></div>
           </div>
-          <div style="width:12px;height:12px;border-radius:9999px;background:#0FA38F;border:2px solid #F6F7F4;box-shadow:0 1px 3px rgba(0,0,0,0.6);"></div>
+          <div style="width:12px;height:12px;border-radius:9999px;background:#8DB7AE;border:2px solid #EEF1F3;box-shadow:0 1px 3px rgba(0,0,0,0.6);"></div>
         </div>`,
         iconSize: [28, 28],
         iconAnchor: [14, 14],
@@ -470,30 +470,30 @@ function PlanMapInner({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#1D2A36] ${className}`}
+      className={`relative overflow-hidden bg-[#26323C] ${className}`}
       data-testid={testId}
     >
       <div
         ref={containerRef}
-        className="w-full h-full !bg-[#1D2A36]"
+        className="w-full h-full !bg-[#26323C]"
       />
       {showNorth && (
         <div
           aria-label="North indicator"
-          className="pointer-events-none absolute top-2 right-2 z-[450] flex h-7 w-7 flex-col items-center justify-center rounded-md border border-white/20 bg-[#1D2A36]/90 text-[10px] font-bold leading-none text-[#F6F7F4]"
+          className="pointer-events-none absolute top-2 right-2 z-[450] flex h-7 w-7 flex-col items-center justify-center rounded-md border border-white/20 bg-[#26323C]/90 text-[10px] font-bold leading-none text-[#EEF1F3]"
         >
-          <span className="text-[#0FA38F]">▲</span>
+          <span className="text-[#8DB7AE]">▲</span>
           <span>N</span>
         </div>
       )}
       {showScaleBar && scaleInfo && (
         <div
           aria-label={`Scale ${scaleInfo.label}`}
-          className="pointer-events-none absolute bottom-2 left-2 z-[450] flex flex-col items-start gap-0.5 rounded bg-[#1D2A36]/90 px-1.5 py-1 text-[10px] font-medium text-[#F6F7F4] border border-white/15"
+          className="pointer-events-none absolute bottom-2 left-2 z-[450] flex flex-col items-start gap-0.5 rounded bg-[#26323C]/90 px-1.5 py-1 text-[10px] font-medium text-[#EEF1F3] border border-white/15"
         >
           <span>{scaleInfo.label}</span>
           <div
-            className="h-1 border-b-2 border-l-2 border-r-2 border-[#F6F7F4]"
+            className="h-1 border-b-2 border-l-2 border-r-2 border-[#EEF1F3]"
             style={{ width: `${scaleInfo.widthPx}px` }}
           />
         </div>
@@ -501,7 +501,7 @@ function PlanMapInner({
       {Boolean((level as { schematic?: boolean }).schematic) && interactive && (
         <div
           data-testid="schematic-badge"
-          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-[450] rounded bg-[#1D2A36]/90 px-2.5 py-1 text-[11px] font-medium text-[#A9B6C2] border border-white/15 whitespace-nowrap"
+          className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-[450] rounded bg-[#26323C]/90 px-2.5 py-1 text-[11px] font-medium text-[#C9D1D8] border border-white/15 whitespace-nowrap"
         >
           Schematic map, not to scale
         </div>

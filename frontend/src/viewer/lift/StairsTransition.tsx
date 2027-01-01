@@ -55,11 +55,11 @@ export function StairsTransition({ transition }: StairsTransitionProps) {
       role="status"
       aria-label={transition.destLabel}
       data-testid="stairs-transition-overlay"
-      className="fixed inset-0 z-[600] pointer-events-auto flex items-center justify-center bg-[#1D2A36]/80"
+      className="fixed inset-0 z-[600] pointer-events-auto flex items-center justify-center bg-[#26323C]/85"
       style={{ willChange: 'transform, opacity' }}
     >
-      <div className="rounded-[10px] bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-6 py-4 ct-sign-edge">
-        <span className="ct-display text-[28px] font-bold text-[#F6F7F4]">
+      <div className="ct-ceramic rounded-[18px] px-6 py-4">
+        <span className="ct-display text-[28px] font-light text-[#EEF1F3]">
           {transition.destLabel}
         </span>
       </div>

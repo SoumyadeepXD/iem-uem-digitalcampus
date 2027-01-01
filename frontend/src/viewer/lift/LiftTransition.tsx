@@ -220,10 +220,10 @@ export function LiftTransition({ transition }: LiftTransitionProps) {
         aria-label={transition.destLabel}
         data-testid="lift-reduced-caption"
         onClick={() => transition.onDone()}
-        className="fixed inset-0 z-[600] pointer-events-auto flex items-center justify-center bg-[#1D2A36]/75 transition-opacity duration-300"
+        className="fixed inset-0 z-[600] pointer-events-auto flex items-center justify-center bg-[#26323C]/80 transition-opacity duration-300"
       >
-        <div className="rounded-[10px] bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-6 py-4 text-center ct-sign-edge">
-          <div className="ct-display text-[28px] font-bold text-[#F6F7F4]">
+        <div className="ct-ceramic rounded-[18px] px-6 py-4 text-center">
+          <div className="ct-display text-[28px] font-light text-[#EEF1F3]">
             {transition.destLabel}
           </div>
         </div>
@@ -241,44 +241,44 @@ export function LiftTransition({ transition }: LiftTransitionProps) {
       onClick={() => {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
       }}
-      className="fixed inset-0 z-[600] pointer-events-auto border-[14px] border-[#1D2A36] overflow-hidden select-none"
+      className="fixed inset-0 z-[600] pointer-events-auto border-[14px] border-[#26323C] overflow-hidden select-none"
       style={{ willChange: 'transform' }}
     >
-      {/* Doors container */}
+      {/* Brushed titanium doors */}
       <div className="relative w-full h-full flex">
         <div
           ref={leftDoorRef}
           data-testid="lift-door-left"
-          className="w-1/2 h-full border-r border-[#49525A]"
+          className="w-1/2 h-full border-r border-[#4B5660]"
           style={{
             willChange: 'transform',
             transform: 'translateX(-100%)',
             backgroundImage:
-              'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px), linear-gradient(90deg, #8F99A2, #C9D0D6 45%, #9AA4AD)',
+              'repeating-linear-gradient(90deg, rgba(238,241,243,0.04) 0 1px, transparent 1px 3px), linear-gradient(90deg, #6F7B86, #A8B3BD 45%, #798591)',
           }}
         />
         <div
           ref={rightDoorRef}
           data-testid="lift-door-right"
-          className="w-1/2 h-full border-l border-[#49525A]"
+          className="w-1/2 h-full border-l border-[#4B5660]"
           style={{
             willChange: 'transform',
             transform: 'translateX(100%)',
             backgroundImage:
-              'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px), linear-gradient(90deg, #8F99A2, #C9D0D6 45%, #9AA4AD)',
+              'repeating-linear-gradient(90deg, rgba(238,241,243,0.04) 0 1px, transparent 1px 3px), linear-gradient(90deg, #6F7B86, #A8B3BD 45%, #798591)',
           }}
         />
       </div>
 
-      {/* Centred LED Floor Display */}
-      <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-[8px] bg-[#0B1219] border border-[#1D2A36] px-5 py-2 shadow-lg">
-        <span className="ct-display text-[22px] font-bold text-[#0FA38F]" aria-hidden="true">
+      {/* Centred LED Floor Display: Brass digits, Sage arrow */}
+      <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-[14px] bg-[#1C262E] border border-[rgba(238,241,243,0.18)] px-5 py-2">
+        <span className="ct-display text-[22px] font-normal text-[#8DB7AE]" aria-hidden="true">
           {phase === 'waiting' ? '•••' : dirArrow}
         </span>
         <span
           ref={numeralRef}
           data-testid="lift-led-numeral"
-          className="ct-display ct-tabular text-[48px] font-bold leading-none text-[#0FA38F]"
+          className="ct-body ct-tabular text-[48px] font-bold leading-none text-[#C9A96E]"
         >
           {displayNumeral}
         </span>

@@ -47,10 +47,10 @@ export function LiftCallPlate({
                 setAllOpen(false)
                 onPickReachable(rf)
               }}
-              className="ct-focus-ring w-full text-left px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-2 text-[14px] text-[#F6F7F4] hover:bg-white/10 rounded cursor-pointer"
+              className="ct-focus-ring ct-target w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 text-[14px] text-[#EEF1F3] hover:bg-white/10 rounded-[12px] cursor-pointer"
             >
-              <span className="ct-display font-semibold">{floorLabelShort(rf.level)}</span>
-              <span className="ct-tabular text-[12px] text-[#A9B6C2]">
+              <span className="ct-display font-normal">{floorLabelShort(rf.level)}</span>
+              <span className="ct-tabular text-[12px] text-[#C9D1D8]">
                 {rf.floorsCrossed} {rf.floorsCrossed === 1 ? 'floor' : 'floors'}
               </span>
             </button>
@@ -72,25 +72,25 @@ export function LiftCallPlate({
                   : `${kindWord} up unavailable`
               }
               data-testid="lift-call-up"
-              className={`ct-focus-ring w-[56px] h-[56px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`ct-focus-ring w-[56px] h-[56px] min-w-[var(--ct-target-min)] min-h-[var(--ct-target-min)] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 options.up
-                  ? 'bg-[#1D2A36] text-[#F6F7F4] border-[#0FA38F] ring-2 ring-[#0FA38F] hover:bg-[#253646]'
-                  : 'bg-[#16202A] text-[#A9B6C2] border-[rgba(246,247,244,0.12)] opacity-35 cursor-default'
+                  ? 'bg-[#26323C] text-[#EEF1F3] border-[#8DB7AE] ring-2 ring-[#8DB7AE] hover:brightness-105'
+                  : 'bg-[#26323C]/50 text-[#C9D1D8] border-[var(--ct-hairline)] opacity-35 cursor-default'
               }`}
             >
-              <ChevronUp className="w-7 h-7 stroke-[2.5]" aria-hidden="true" />
+              <ChevronUp className="w-7 h-7 stroke-[2.2]" aria-hidden="true" />
             </button>
-            <span className="ct-body text-[12px] text-[#A9B6C2] leading-tight whitespace-nowrap">
+            <span className="ct-body text-[12px] text-[#C9D1D8] leading-tight whitespace-nowrap">
               {options.up ? options.up.label : '—'}
             </span>
           </div>
 
-          {/* Current floor numeral */}
+          {/* Current floor numeral in Brass */}
           <div className="flex flex-col items-center justify-center px-1 min-w-[34px]">
-            <span className="ct-display ct-tabular text-[28px] font-bold leading-none text-[#F6F7F4]">
+            <span className="ct-body ct-tabular text-[28px] font-bold leading-none text-[#C9A96E]">
               {options.currentNumeral}
             </span>
-            <span className="ct-body text-[11px] text-[#A9B6C2] mt-0.5">
+            <span className="ct-body text-[11px] text-[#C9D1D8] mt-0.5">
               {isLift ? 'Lift' : 'Stairs'}
             </span>
           </div>
@@ -107,15 +107,15 @@ export function LiftCallPlate({
                   : `${kindWord} down unavailable`
               }
               data-testid="lift-call-down"
-              className={`ct-focus-ring w-[56px] h-[56px] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`ct-focus-ring w-[56px] h-[56px] min-w-[var(--ct-target-min)] min-h-[var(--ct-target-min)] rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 options.down
-                  ? 'bg-[#1D2A36] text-[#F6F7F4] border-[#0FA38F] ring-2 ring-[#0FA38F] hover:bg-[#253646]'
-                  : 'bg-[#16202A] text-[#A9B6C2] border-[rgba(246,247,244,0.12)] opacity-35 cursor-default'
+                  ? 'bg-[#26323C] text-[#EEF1F3] border-[#8DB7AE] ring-2 ring-[#8DB7AE] hover:brightness-105'
+                  : 'bg-[#26323C]/50 text-[#C9D1D8] border-[var(--ct-hairline)] opacity-35 cursor-default'
               }`}
             >
-              <ChevronDown className="w-7 h-7 stroke-[2.5]" aria-hidden="true" />
+              <ChevronDown className="w-7 h-7 stroke-[2.2]" aria-hidden="true" />
             </button>
-            <span className="ct-body text-[12px] text-[#A9B6C2] leading-tight whitespace-nowrap">
+            <span className="ct-body text-[12px] text-[#C9D1D8] leading-tight whitespace-nowrap">
               {options.down ? options.down.label : '—'}
             </span>
           </div>
@@ -126,7 +126,7 @@ export function LiftCallPlate({
             type="button"
             onClick={() => setAllOpen((v) => !v)}
             aria-expanded={allOpen}
-            className="ct-display ct-focus-ring min-h-[36px] px-3 rounded-full bg-[#16202A] border border-[rgba(246,247,244,0.18)] text-[12px] font-semibold text-[#F6F7F4] hover:bg-[#253646] cursor-pointer"
+            className="ct-display ct-focus-ring min-h-[44px] px-3.5 rounded-full bg-[#26323C]/70 border border-[var(--ct-hairline)] text-[13px] font-normal text-[#EEF1F3] hover:brightness-105 cursor-pointer"
           >
             All floors
           </button>

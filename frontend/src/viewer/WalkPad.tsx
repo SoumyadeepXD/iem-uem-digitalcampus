@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp, Lock, RotateCw } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { ComputedMove } from '../lib/moves'
+import type { WalkControlMode } from '../store/useA11yStore'
 
 interface WalkPadProps {
   hasForward: boolean
@@ -8,6 +9,9 @@ interface WalkPadProps {
   turnMove: ComputedMove | null
   buffering: boolean
   cruise: boolean
+  walkMode?: WalkControlMode
+  tapWalking?: boolean
+  onTapWalkToggle?: () => void
   onStepForward: () => void
   onStepBack: () => void
   onStartWalk: (dir: 1 | -1) => void
@@ -24,6 +28,9 @@ export function WalkPad({
   turnMove,
   buffering,
   cruise,
+  walkMode = 'hold',
+  tapWalking = false,
+  onTapWalkToggle,
   onStepForward,
   onStepBack,
   onStartWalk,
@@ -48,6 +55,9 @@ export function WalkPad({
   const handleForwardPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!hasForward) return
     onFirstInput?.()
+    if (walkMode === 'tap') {
+      return
+    }
     if (cruise) {
       onCruiseStop()
       return
@@ -64,6 +74,7 @@ export function WalkPad({
   }
 
   const handleForwardPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (walkMode === 'tap') return
     if (startYRef.current === null) return
     if (startYRef.current - e.clientY > 28) {
       setSwipingUp(true)
@@ -71,6 +82,10 @@ export function WalkPad({
   }
 
   const handleForwardPointerUp = () => {
+    if (walkMode === 'tap') {
+      if (hasForward) onTapWalkToggle?.()
+      return
+    }
     clearHold()
     if (swipingUp && hasForward) {
       startYRef.current = null
@@ -88,16 +103,27 @@ export function WalkPad({
     }
   }
 
+  const handleForwardKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (walkMode === 'tap' && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault()
+      onFirstInput?.()
+      if (hasForward) onTapWalkToggle?.()
+    }
+  }
+
   return (
     <div className="flex flex-col items-end gap-2 select-none" data-testid="walk-pad">
-      {cruise && (
+      {(cruise || tapWalking) && (
         <button
           type="button"
-          onClick={onCruiseStop}
-          className="ct-display ct-focus-ring inline-flex items-center gap-1.5 rounded-full bg-[#0FA38F] text-[#1D2A36] border border-[#1D2A36] px-3 py-1.5 text-[12px] font-bold ct-sign-edge cursor-pointer"
+          onClick={() => {
+            if (tapWalking) onTapWalkToggle?.()
+            else onCruiseStop()
+          }}
+          className="ct-display ct-focus-ring ct-target inline-flex items-center gap-1.5 rounded-full bg-[#8DB7AE] text-[#26323C] border border-[#26323C] px-3.5 py-1.5 text-[13px] font-medium cursor-pointer"
         >
           <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Cruise on · tap to stop</span>
+          <span>{tapWalking ? 'Walking, tap to stop' : 'Cruise on, tap to stop'}</span>
         </button>
       )}
 
@@ -109,17 +135,30 @@ export function WalkPad({
           onPointerMove={handleForwardPointerMove}
           onPointerUp={handleForwardPointerUp}
           onPointerCancel={handleForwardPointerUp}
-          aria-label={cruise ? 'Stop cruise walk' : 'Walk forward'}
+          onKeyDown={handleForwardKeyDown}
+          aria-label={
+            tapWalking
+              ? 'Stop walking'
+              : cruise
+                ? 'Stop cruise walk'
+                : walkMode === 'tap'
+                  ? 'Start walking forward'
+                  : 'Walk forward'
+          }
           data-testid="walk-forward"
-          className="relative ct-focus-ring w-[72px] h-[72px] rounded-[12px] bg-[#F6F7F4] text-[#1D2A36] border border-[rgba(29,42,54,0.25)] ct-sign-edge flex items-center justify-center disabled:opacity-40 cursor-pointer active:translate-y-[1px]"
+          className={`relative ct-focus-ring w-[72px] h-[72px] min-w-[var(--ct-target-min)] min-h-[var(--ct-target-min)] rounded-[14px] flex items-center justify-center disabled:opacity-40 cursor-pointer active:translate-y-[1px] ${
+            tapWalking || cruise
+              ? 'bg-[#8DB7AE] text-[#26323C] border border-[#8DB7AE]'
+              : 'bg-[#EEF1F3] text-[#26323C] border border-[rgba(38,50,60,0.25)]'
+          }`}
         >
           {buffering && (
             <span
               aria-hidden="true"
-              className="absolute inset-1 rounded-[9px] border-2 border-[#0FA38F] border-t-transparent animate-spin"
+              className="absolute inset-1 rounded-[10px] border-2 border-[#8DB7AE] border-t-transparent animate-spin"
             />
           )}
-          <ChevronUp className="w-9 h-9 stroke-[2.75]" aria-hidden="true" />
+          <ChevronUp className="w-9 h-9 stroke-[2.5]" aria-hidden="true" />
         </button>
 
         <div className="flex items-center gap-2">
@@ -132,7 +171,7 @@ export function WalkPad({
               }}
               aria-label="Turn around"
               data-testid="walk-turn"
-              className="ct-focus-ring w-[52px] h-[52px] rounded-[12px] bg-[#1D2A36] text-[#F6F7F4] border border-[rgba(246,247,244,0.16)] ct-sign-edge flex items-center justify-center cursor-pointer hover:bg-[#253646]"
+              className="ct-focus-ring ct-ceramic ct-ceramic-interactive w-[52px] h-[52px] min-w-[var(--ct-target-min)] min-h-[var(--ct-target-min)] rounded-[14px] text-[#EEF1F3] flex items-center justify-center cursor-pointer"
             >
               <RotateCw className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -146,7 +185,7 @@ export function WalkPad({
             }}
             aria-label="Step back"
             data-testid="walk-back"
-            className="ct-focus-ring w-[52px] h-[52px] rounded-[12px] bg-[#1D2A36] text-[#F6F7F4] border border-[rgba(246,247,244,0.16)] ct-sign-edge flex items-center justify-center disabled:opacity-40 cursor-pointer hover:bg-[#253646]"
+            className="ct-focus-ring ct-ceramic ct-ceramic-interactive w-[52px] h-[52px] min-w-[var(--ct-target-min)] min-h-[var(--ct-target-min)] rounded-[14px] text-[#EEF1F3] flex items-center justify-center disabled:opacity-40 cursor-pointer"
           >
             <ChevronDown className="w-6 h-6" aria-hidden="true" />
           </button>
@@ -154,8 +193,8 @@ export function WalkPad({
       </div>
 
       {/* Desktop keyboard hint */}
-      <div className="hidden lg:block rounded-full bg-[#1D2A36]/95 border border-[rgba(246,247,244,0.16)] px-3 py-1 text-[12px] text-[#A9B6C2]">
-        W A S D · T turn · Space pause · M map · ? help
+      <div className="hidden lg:block ct-ceramic rounded-full px-3.5 py-1 text-[12px] text-[#C9D1D8]">
+        W A S D, T turn, D describe, M map, ? help
       </div>
     </div>
   )

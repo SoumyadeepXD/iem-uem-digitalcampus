@@ -34,6 +34,9 @@ export interface ViewerConfig {
 export interface PublicSettings {
   start_node: string | null
   viewer: ViewerConfig
+  brand?: {
+    name: string
+  }
 }
 
 export const DEFAULT_VIEWER_CONFIG: ViewerConfig = {

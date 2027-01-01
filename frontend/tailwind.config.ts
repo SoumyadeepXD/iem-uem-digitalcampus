@@ -5,18 +5,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        'night-slate': 'var(--ct-night-slate)',
-        'plate-white': 'var(--ct-plate-white)',
-        'b1-blue': 'var(--ct-b1-blue)',
-        'b2-coral': 'var(--ct-b2-coral)',
-        'b3-saffron': 'var(--ct-b3-saffron)',
-        'route-teal': 'var(--ct-route-teal)',
-        'muted-dark': 'var(--ct-muted-dark)',
-        'muted-light': 'var(--ct-muted-light)',
+        harbor: 'var(--ct-harbor)',
+        pearl: 'var(--ct-pearl)',
+        fog: 'var(--ct-fog)',
+        sage: 'var(--ct-sage)',
+        brass: 'var(--ct-brass)',
+        'b1-dusk': 'var(--ct-b1-dusk)',
+        'b2-clay': 'var(--ct-b2-clay)',
+        'b3-moss': 'var(--ct-b3-moss)',
         danger: 'var(--ct-danger)',
       },
       fontFamily: {
-        display: ['Barlow', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'system-ui', 'sans-serif'],
         body: ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
       },
     },

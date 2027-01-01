@@ -37,7 +37,7 @@ export function FloorDecals({ moves, onTakeMove }: FloorDecalsProps) {
             className="pointer-events-auto ct-focus-ring absolute flex items-center justify-center rounded-full cursor-pointer group"
           >
             <span
-              className="ct-floor-decal flex items-center justify-center rounded-full bg-[#0FA38F]/90 border-2 border-[#1D2A36] text-[#1D2A36] transition-transform group-hover:scale-110 group-active:scale-95"
+              className="ct-floor-decal flex items-center justify-center rounded-full bg-[#8DB7AE]/90 border-2 border-[#26323C] text-[#26323C] transition-transform group-hover:scale-110 group-active:scale-95"
               style={{ width: `${sizePx}px`, height: `${sizePx}px` }}
             >
               <ChevronUp

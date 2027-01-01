@@ -34,12 +34,12 @@ export function DoorSigns({ moves, onTakeMove }: DoorSignsProps) {
       rel: m.rel,
       label: formatDoorLabel(m),
       kind: m.k,
-      bandColor: m.k === 'entrance' || m.k === 'junction' ? buildingBandColors(zone)[0] : '#0FA38F',
+      bandColor: m.k === 'entrance' || m.k === 'junction' ? buildingBandColors(zone)[0] : '#8DB7AE',
     }
   })
 
   const vw = typeof window !== 'undefined' ? window.innerWidth : 390
-  const placed = layoutDoorSigns(inputs, vw, 120, 36)
+  const placed = layoutDoorSigns(inputs, vw, 120, 44)
   const moveById = new Map(sceneMoves.map((m) => [`${m.k}:${m.to}`, m]))
 
   return (
@@ -60,17 +60,17 @@ export function DoorSigns({ moves, onTakeMove }: DoorSignsProps) {
               top: `calc(61% - ${sign.offsetYpx}px)`,
               transform: 'translate(-50%, -100%)',
             }}
-            className="pointer-events-auto ct-focus-ring absolute flex items-stretch overflow-hidden rounded-[6px] bg-[#F6F7F4] text-[#1D2A36] border border-[rgba(29,42,54,0.22)] ct-sign-edge min-h-[34px] max-w-[180px] cursor-pointer hover:bg-white"
+            className="pointer-events-auto ct-focus-ring ct-ceramic ct-ceramic-interactive absolute flex items-stretch overflow-hidden rounded-[12px] text-[#EEF1F3] min-h-[44px] max-w-[190px] cursor-pointer"
           >
             <span
               className="w-[4px] shrink-0"
               style={{ backgroundColor: sign.bandColor }}
               aria-hidden="true"
             />
-            <span className="ct-display font-semibold text-[14px] leading-tight px-2.5 py-1.5 flex items-center gap-1.5 truncate">
-              {sign.kind === 'lift' && <ArrowUpDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-              {sign.kind === 'stairs' && <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-              {sign.kind === 'entrance' && <DoorOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+            <span className="ct-display font-normal text-[14px] leading-tight px-2.5 py-2 flex items-center gap-1.5 truncate">
+              {sign.kind === 'lift' && <ArrowUpDown className="w-3.5 h-3.5 shrink-0 text-[#8DB7AE]" aria-hidden="true" />}
+              {sign.kind === 'stairs' && <Footprints className="w-3.5 h-3.5 shrink-0 text-[#8DB7AE]" aria-hidden="true" />}
+              {sign.kind === 'entrance' && <DoorOpen className="w-3.5 h-3.5 shrink-0 text-[#8DB7AE]" aria-hidden="true" />}
               <span className="truncate">{sign.label}</span>
             </span>
           </button>

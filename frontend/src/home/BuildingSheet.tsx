@@ -84,7 +84,7 @@ export function BuildingSheet({
               style={{ backgroundColor: band }}
               aria-hidden="true"
             />
-            <span className="ct-body text-[14px] text-[#A9B6C2]">
+            <span className="ct-body text-[14px] text-[#C9D1D8]">
               {buildingLevels.length} {buildingLevels.length === 1 ? 'floor' : 'floors'}
             </span>
           </div>
@@ -95,9 +95,9 @@ export function BuildingSheet({
                 <button
                   type="button"
                   onClick={() => onWatchChapter(chapter.t_sec)}
-                  className="ct-focus-ring shrink-0 h-20 px-3 rounded-[8px] border border-[rgba(246,247,244,0.2)] bg-[#1D2A36] flex items-center gap-2 text-[13px] font-semibold text-[#F6F7F4] cursor-pointer hover:bg-[#253646]"
+                  className="ct-focus-ring shrink-0 h-20 px-3 rounded-[8px] border border-[rgba(238,241,243,0.2)] bg-[#26323C] flex items-center gap-2 text-[13px] font-semibold text-[#EEF1F3] cursor-pointer hover:bg-[#253646]"
                 >
-                  <Play className="w-4 h-4 text-[#0FA38F]" aria-hidden="true" />
+                  <Play className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
                   <span>3D exterior clip</span>
                 </button>
               )}
@@ -106,7 +106,7 @@ export function BuildingSheet({
                   key={url}
                   type="button"
                   onClick={() => setLightboxUrl(url)}
-                  className="ct-focus-ring shrink-0 w-32 h-20 rounded-[8px] overflow-hidden border border-[rgba(246,247,244,0.16)] bg-black/30 cursor-pointer"
+                  className="ct-focus-ring shrink-0 w-32 h-20 rounded-[8px] overflow-hidden border border-[rgba(238,241,243,0.16)] bg-black/30 cursor-pointer"
                 >
                   <img src={url} alt={`${building.name} exterior`} className="w-full h-full object-cover" />
                 </button>
@@ -123,7 +123,7 @@ export function BuildingSheet({
 
           {buildingLevels.length > 0 && (
             <div>
-              <div className="ct-display text-[14px] font-semibold text-[#F6F7F4] mb-2">
+              <div className="ct-display text-[14px] font-semibold text-[#EEF1F3] mb-2">
                 Go to floor
               </div>
               <div className="flex flex-wrap gap-2">
@@ -136,7 +136,7 @@ export function BuildingSheet({
                       type="button"
                       disabled={!target}
                       onClick={() => target && onEnterNode(target)}
-                      className="ct-display ct-focus-ring min-h-[48px] min-w-[48px] px-3 rounded-[10px] border border-[rgba(246,247,244,0.2)] bg-[#1D2A36] text-[#F6F7F4] text-[15px] font-bold hover:bg-[#253646] disabled:opacity-40 cursor-pointer"
+                      className="ct-display ct-focus-ring min-h-[48px] min-w-[48px] px-3 rounded-[10px] border border-[rgba(238,241,243,0.2)] bg-[#26323C] text-[#EEF1F3] text-[15px] font-bold hover:bg-[#253646] disabled:opacity-40 cursor-pointer"
                     >
                       {fl.numeral}
                     </button>
@@ -147,14 +147,14 @@ export function BuildingSheet({
           )}
 
           <div className="space-y-2.5 pt-1">
-            <div className="ct-display text-[14px] font-semibold text-[#F6F7F4]">Places inside</div>
+            <div className="ct-display text-[14px] font-semibold text-[#EEF1F3]">Places inside</div>
             <input
               type="search"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Filter rooms or labs"
               aria-label="Filter places in building"
-              className="ct-body w-full min-h-[44px] rounded-[8px] border border-[rgba(246,247,244,0.2)] bg-[#16202A] px-3 text-[14px] text-[#F6F7F4] placeholder:text-[#A9B6C2]"
+              className="ct-body w-full min-h-[44px] rounded-[8px] border border-[rgba(238,241,243,0.2)] bg-[#1E2830] px-3 text-[14px] text-[#EEF1F3] placeholder:text-[#C9D1D8]"
             />
 
             <div className="space-y-3">
@@ -166,10 +166,10 @@ export function BuildingSheet({
                 if (list.length === 0) return null
                 return (
                   <div key={lvl.id} className="space-y-1">
-                    <div className="ct-display text-[13px] font-semibold text-[#A9B6C2]">
+                    <div className="ct-display text-[13px] font-semibold text-[#C9D1D8]">
                       Floor {fl.numeral}
                     </div>
-                    <div className="divide-y divide-[rgba(246,247,244,0.12)] rounded-[8px] border border-[rgba(246,247,244,0.12)]">
+                    <div className="divide-y divide-[rgba(238,241,243,0.12)] rounded-[8px] border border-[rgba(238,241,243,0.12)]">
                       {list.map((pl) => (
                         <button
                           key={pl.id}
@@ -178,9 +178,9 @@ export function BuildingSheet({
                           onClick={() => pl.node_id && onEnterNode(pl.node_id)}
                           className="ct-focus-ring w-full text-left px-3 py-2.5 min-h-[48px] flex items-center justify-between gap-2 hover:bg-white/5 cursor-pointer"
                         >
-                          <span className="ct-body text-[14px] text-[#F6F7F4] truncate">{pl.name}</span>
+                          <span className="ct-body text-[14px] text-[#EEF1F3] truncate">{pl.name}</span>
                           {pl.category && (
-                            <span className="text-[12px] text-[#A9B6C2] shrink-0">{pl.category}</span>
+                            <span className="text-[12px] text-[#C9D1D8] shrink-0">{pl.category}</span>
                           )}
                         </button>
                       ))}

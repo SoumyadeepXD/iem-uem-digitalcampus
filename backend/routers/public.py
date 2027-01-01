@@ -104,10 +104,14 @@ def get_public_settings() -> dict[str, object]:
     cfg = load_config()
     with Session(get_engine()) as session:
         st = session.get(Setting, "start_node")
-        return {"start_node": st.value if st else None, "viewer": cfg["viewer"]}
+        return {
+            "start_node": st.value if st else None,
+            "viewer": cfg["viewer"],
+            "brand": cfg.get("brand", {"name": "Campus walkthrough"}),
+        }
 
 
-@router.get("/exterior", response_model=Optional[ExteriorVideoConfig])
+@router.get("/exterior", response_model=Optional[ExteriorVideoConfig], response_model_exclude_none=True)
 def get_exterior_video() -> Optional[ExteriorVideoConfig]:
     with Session(get_engine()) as session:
         st = session.get(Setting, "exterior_video")
@@ -214,6 +218,8 @@ def level_overview(level_id: str) -> LevelOverview:
             floors=list(b.floors),
             gallery=list(b.gallery),
             color=b.color,
+            entry_path_id=b.entry_path_id,
+            entry_s_m=b.entry_s_m,
         )
         for b in graph.buildings.values()
         if b.level_id == level_id
@@ -416,6 +422,8 @@ def list_buildings() -> list[BuildingOut]:
             floors=list(b.floors),
             gallery=list(b.gallery),
             color=b.color,
+            entry_path_id=b.entry_path_id,
+            entry_s_m=b.entry_s_m,
         )
         for b in sorted(graph.buildings.values(), key=lambda x: x.name)
     ]
@@ -436,6 +444,9 @@ def get_building(building_id: str) -> BuildingOut:
         entrance_node_ids=_building_entrance_nodes(b.entrance_link_ids, graph),
         floors=list(b.floors),
         gallery=list(b.gallery),
+        color=b.color,
+        entry_path_id=b.entry_path_id,
+        entry_s_m=b.entry_s_m,
     )
 
 

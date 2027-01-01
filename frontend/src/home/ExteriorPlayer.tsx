@@ -67,7 +67,7 @@ export function ExteriorPlayer({
 
   return (
     <div
-      className="relative w-full h-full bg-[#1D2A36] flex items-center justify-center overflow-hidden"
+      className="relative w-full h-full bg-[#26323C] flex items-center justify-center overflow-hidden"
       data-testid="exterior-player"
     >
       <video
@@ -95,7 +95,7 @@ export function ExteriorPlayer({
                   key={`${ch.building_id}-${ch.t_sec}`}
                   type="button"
                   onClick={() => handleChapterClick(ch.building_id, ch.t_sec)}
-                  className="ct-focus-ring ct-display inline-flex items-center overflow-hidden rounded-[6px] bg-[#F6F7F4] text-[#1D2A36] border border-[rgba(29,42,54,0.22)] ct-sign-edge min-h-[44px] pr-3 text-[14px] font-semibold cursor-pointer hover:bg-white"
+                  className="ct-focus-ring ct-display inline-flex items-center overflow-hidden rounded-[6px] bg-[#EEF1F3] text-[#26323C] border border-[rgba(38,50,60,0.22)] ct-sign-edge min-h-[44px] pr-3 text-[14px] font-semibold cursor-pointer hover:bg-white"
                 >
                   <span
                     className="w-[5px] self-stretch mr-2.5"
@@ -114,7 +114,7 @@ export function ExteriorPlayer({
             type="button"
             onClick={togglePlay}
             aria-label={playing ? 'Pause 3D video' : 'Play 3D video'}
-            className="ct-focus-ring min-h-[44px] min-w-[44px] rounded-[10px] bg-[#0FA38F] text-[#1D2A36] flex items-center justify-center cursor-pointer"
+            className="ct-focus-ring min-h-[44px] min-w-[44px] rounded-[10px] bg-[#8DB7AE] text-[#26323C] flex items-center justify-center cursor-pointer"
           >
             {playing ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
           </button>
@@ -130,9 +130,9 @@ export function ExteriorPlayer({
               setCurrentTime(t)
               if (videoRef.current) videoRef.current.currentTime = t
             }}
-            className="flex-1 accent-[#0FA38F]"
+            className="flex-1 accent-[#8DB7AE]"
           />
-          <span className="ct-tabular text-[13px] text-[#A9B6C2] shrink-0">
+          <span className="ct-tabular text-[13px] text-[#C9D1D8] shrink-0">
             {Math.floor(currentTime)}s
           </span>
         </Plate>

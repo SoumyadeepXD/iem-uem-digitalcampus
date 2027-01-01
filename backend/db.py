@@ -35,6 +35,8 @@ def init_db(engine: Engine) -> None:
         for tbl, col, ddl in (
             ("place", "building_id", "ALTER TABLE place ADD COLUMN building_id VARCHAR"),
             ("building", "color", "ALTER TABLE building ADD COLUMN color VARCHAR"),
+            ("building", "entry_path_id", "ALTER TABLE building ADD COLUMN entry_path_id VARCHAR"),
+            ("building", "entry_s_m", "ALTER TABLE building ADD COLUMN entry_s_m FLOAT"),
             ("level", "schematic", "ALTER TABLE level ADD COLUMN schematic BOOLEAN DEFAULT 1"),
         ):
             cols = {row[1] for row in conn.execute(text(f"PRAGMA table_info({tbl})")).fetchall()}

@@ -36,3 +36,9 @@ Test scenario: `block23_f4_path11:0000?perf=1`, 5 discrete taps followed by hold
 - **Decode p95:** `3.9 ms` (in `frameWorker.ts` Web Worker)
 - **Cache MB:** `95.8 MB` (budget `<= 96 MB` — **PASS**)
 - **CDP `JSHeapUsedSize`:** `6.4 MB` (threshold `<= 300 MB` — **PASS**; `performance.memory` remained `9.5 MB` because Chromium coarsens `performance.memory` to ~9.5 MB buckets without cross-origin isolation, and `ImageBitmap` pixel buffers live off-heap in GPU/bitmap memory tracked by `cacheMb`)
+
+## Phase 15 Hero Bundle Budget
+- **Hero entry JS:** `216.69 KB` raw / `70.30 KB` gzip
+- **Hero CSS:** `76.84 KB` raw / `21.33 KB` gzip
+- **Total initial hero JS + CSS:** `91.63 KB` gzip (budget `<= 150 KB` gzip — **PASS**)
+- **Lazy-loaded route chunks:** `StreetViewPage` (`25.08 KB` gzip), `PlanMap` (`46.84 KB` gzip), `HomePage` (`4.24 KB` gzip), and `/admin/*` chunks prefetched on idle after hero paint.

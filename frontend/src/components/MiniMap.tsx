@@ -142,7 +142,7 @@ export function MiniMap({
     <>
       {/* Compact non-interactive minimap (north-up; tap expands) */}
       <div
-        className="relative w-[120px] h-[120px] md:w-[200px] md:h-[200px] rounded-xl overflow-hidden border border-white/25 bg-[#1D2A36] shadow-xl select-none"
+        className="relative w-[120px] h-[120px] md:w-[200px] md:h-[200px] rounded-xl overflow-hidden border border-white/25 bg-[#26323C] shadow-xl select-none"
         data-testid="minimap"
       >
         <PlanMap
@@ -173,15 +173,15 @@ export function MiniMap({
           className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-2 md:p-6"
           data-testid="expanded-map-overlay"
         >
-          <div className="relative w-full h-full max-w-5xl max-h-[88vh] bg-[#1D2A36] rounded-xl border border-white/20 overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1D2A36] border-b border-white/15 gap-2">
-              <div className="text-sm font-medium text-[#F6F7F4] truncate">
+          <div className="relative w-full h-full max-w-5xl max-h-[88vh] bg-[#26323C] rounded-xl border border-white/20 overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#26323C] border-b border-white/15 gap-2">
+              <div className="text-sm font-medium text-[#EEF1F3] truncate">
                 {activeLevel.name} — tap anywhere to jump
               </div>
               <button
                 type="button"
                 onClick={onToggleExpand}
-                className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-[#F6F7F4]"
+                className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-[#EEF1F3]"
               >
                 Close
               </button>
@@ -212,7 +212,7 @@ export function MiniMap({
                 <div
                   aria-label="Level switcher"
                   data-testid="level-switcher"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-[460] flex flex-col gap-1 rounded-lg border border-white/20 bg-[#1D2A36]/95 p-1 shadow-lg"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-[460] flex flex-col gap-1 rounded-lg border border-white/20 bg-[#26323C]/95 p-1 shadow-lg"
                 >
                   {currentZoneLevels.map((l) => {
                     const isSelected = l.id === activeLevel.id
@@ -225,10 +225,10 @@ export function MiniMap({
                         title={l.name}
                         className={`min-w-[40px] h-9 px-2 rounded text-xs font-semibold transition-colors ${
                           isSelected
-                            ? 'bg-[#0FA38F] text-[#F6F7F4]'
+                            ? 'bg-[#8DB7AE] text-[#EEF1F3]'
                             : isCurrentNodeLevel
-                              ? 'bg-white/15 text-[#F6F7F4] ring-1 ring-[#0FA38F]'
-                              : 'text-[#A9B6C2] hover:bg-white/10 hover:text-[#F6F7F4]'
+                              ? 'bg-white/15 text-[#EEF1F3] ring-1 ring-[#8DB7AE]'
+                              : 'text-[#C9D1D8] hover:bg-white/10 hover:text-[#EEF1F3]'
                         }`}
                       >
                         {shortFloorLabel(l)}

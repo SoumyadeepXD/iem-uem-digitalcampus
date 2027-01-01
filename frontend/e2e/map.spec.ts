@@ -7,7 +7,7 @@ test.describe('Phase 11 PlanMap verification', () => {
       { width: 390, height: 844 },
     ]) {
       await page.setViewportSize(vp)
-      await page.goto('/')
+      await page.goto('/map')
       await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
       await page.waitForTimeout(300)
 
@@ -64,7 +64,7 @@ test.describe('Phase 11 PlanMap verification', () => {
 
   test('resize, expand/collapse minimap, and building sheet never leave gray map area', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/')
+    await page.goto('/map')
     await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
 
     // Resize viewport dynamically and verify map invalidates without zero/gray dimensions
@@ -107,7 +107,7 @@ test.describe('Phase 11 PlanMap verification', () => {
 
   test('swiping over minimap does not pan the minimap', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/')
+    await page.goto('/map')
     await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
     await page.getByRole('button', { name: 'Start walking' }).click()
     await page.waitForSelector('[data-testid="minimap"]')
@@ -146,7 +146,7 @@ test.describe('Phase 11 PlanMap verification', () => {
 
   test('panning home map stays above 45 fps', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await page.goto('/map')
     await page.waitForSelector('[data-testid="home-plan-map"] .leaflet-container')
     await page.waitForTimeout(300)
 

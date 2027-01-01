@@ -8,10 +8,10 @@ import {
 } from './liftLogic'
 
 const LEVELS: LevelOut[] = [
-  { id: 'block23_g', name: 'B23 G', kind: 'floor', zone: 'block23', floor: 'g', order: 0, plan_w: 100, plan_h: 100 },
-  { id: 'block23_f1', name: 'B23 F1', kind: 'floor', zone: 'block23', floor: 'f1', order: 1, plan_w: 100, plan_h: 100 },
-  { id: 'block23_f4', name: 'B23 F4', kind: 'floor', zone: 'block23', floor: 'f4', order: 4, plan_w: 100, plan_h: 100 },
-  { id: 'block3_f5', name: 'B3 F5', kind: 'floor', zone: 'block3', floor: 'f5', order: 5, plan_w: 100, plan_h: 100 },
+  { id: 'block23_g', name: 'B23 G', kind: 'floor', zone: 'block23', floor: 'g', order: 0, plan_w: 100, plan_h: 100, schematic: true },
+  { id: 'block23_f1', name: 'B23 F1', kind: 'floor', zone: 'block23', floor: 'f1', order: 1, plan_w: 100, plan_h: 100, schematic: true },
+  { id: 'block23_f4', name: 'B23 F4', kind: 'floor', zone: 'block23', floor: 'f4', order: 4, plan_w: 100, plan_h: 100, schematic: true },
+  { id: 'block3_f5', name: 'B3 F5', kind: 'floor', zone: 'block3', floor: 'f5', order: 5, plan_w: 100, plan_h: 100, schematic: true },
 ]
 
 describe('buildLiftTimeline', () => {

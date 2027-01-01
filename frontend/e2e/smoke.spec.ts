@@ -2,8 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('CampusTwin smoke suite', () => {
   test('home loads and enters street view', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByText('CampusTwin').first()).toBeVisible()
+    await page.goto('/map')
     await page.getByRole('button', { name: 'Start walking' }).click()
     await expect(page).toHaveURL(/\/v\/.+(:|%3A)\d{4}/)
     await expect(page.getByLabel('Back to campus map')).toBeVisible()

@@ -3840,12 +3840,12 @@
   ],
   "places": [
     {
-      "name": "BLOCK1 F1 (Main)",
-      "aliases": [],
       "tags": [
         "block1",
         "f1"
       ],
+      "name": "BLOCK1 F1 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
       "description": "Auto-onboarded block1_f1_path01",
@@ -3857,12 +3857,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK1 F2 (Main)",
-      "aliases": [],
       "tags": [
         "block1",
         "f2"
       ],
+      "name": "BLOCK1 F2 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
       "description": "Auto-onboarded block1_f2_path01",
@@ -3874,12 +3874,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK1 F3 (Main)",
-      "aliases": [],
       "tags": [
         "block1",
         "f3"
       ],
+      "name": "BLOCK1 F3 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
       "description": "Auto-onboarded block1_f3_path01",
@@ -3891,12 +3891,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK1 F4 (Main)",
-      "aliases": [],
       "tags": [
         "block1",
         "f4"
       ],
+      "name": "BLOCK1 F4 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
       "description": "Auto-onboarded block1_f4_path01",
@@ -3908,12 +3908,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK1 G (Main)",
-      "aliases": [],
       "tags": [
         "block1",
         "g"
       ],
+      "name": "BLOCK1 G (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 200.0,
       "description": "Auto-onboarded block1_g_path01",
@@ -3925,12 +3925,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F1 (Main)",
-      "aliases": [],
       "tags": [
         "block23",
         "f1"
       ],
+      "name": "BLOCK23 F1 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f1_path01",
@@ -3942,12 +3942,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F1 (Right)",
-      "aliases": [],
       "tags": [
         "block23",
         "f1"
       ],
+      "name": "BLOCK23 F1 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f1_path11",
@@ -3959,12 +3959,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F2 (Main)",
-      "aliases": [],
       "tags": [
         "block23",
         "f2"
       ],
+      "name": "BLOCK23 F2 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f2_path01",
@@ -3976,12 +3976,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F2 (Right)",
-      "aliases": [],
       "tags": [
         "block23",
         "f2"
       ],
+      "name": "BLOCK23 F2 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f2_path11",
@@ -3993,12 +3993,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F3 (Main)",
-      "aliases": [],
       "tags": [
         "block23",
         "f3"
       ],
+      "name": "BLOCK23 F3 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f3_path01",
@@ -4010,12 +4010,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F3 (Right)",
-      "aliases": [],
       "tags": [
         "block23",
         "f3"
       ],
+      "name": "BLOCK23 F3 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f3_path11",
@@ -4027,12 +4027,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 F4 (Right)",
-      "aliases": [],
       "tags": [
         "block23",
         "f4"
       ],
+      "name": "BLOCK23 F4 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_f4_path11",
@@ -4044,12 +4044,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 G (Main)",
-      "aliases": [],
       "tags": [
         "block23",
         "g"
       ],
+      "name": "BLOCK23 G (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_g_path01",
@@ -4061,12 +4061,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK23 G (Right)",
-      "aliases": [],
       "tags": [
         "block23",
         "g"
       ],
+      "name": "BLOCK23 G (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1200.0,
       "description": "Auto-onboarded block23_g_path11",
@@ -4078,12 +4078,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK3 F5 (Main)",
-      "aliases": [],
       "tags": [
         "block3",
         "f5"
       ],
+      "name": "BLOCK3 F5 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
       "description": "Auto-onboarded block3_f5_path01",
@@ -4095,12 +4095,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK3 F5 (Right)",
-      "aliases": [],
       "tags": [
         "block3",
         "f5"
       ],
+      "name": "BLOCK3 F5 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
       "description": "Auto-onboarded block3_f5_path11",
@@ -4112,12 +4112,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK3 F6 (Main)",
-      "aliases": [],
       "tags": [
         "block3",
         "f6"
       ],
+      "name": "BLOCK3 F6 (Main)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
       "description": "Auto-onboarded block3_f6_path01",
@@ -4129,12 +4129,12 @@
       "building_id": null
     },
     {
-      "name": "BLOCK3 F6 (Right)",
-      "aliases": [],
       "tags": [
         "block3",
         "f6"
       ],
+      "name": "BLOCK3 F6 (Right)",
+      "aliases": [],
       "s_m": 0.0,
       "x": 1000.0,
       "description": "Auto-onboarded block3_f6_path11",
@@ -4146,14 +4146,14 @@
       "building_id": null
     },
     {
+      "tags": [
+        "block23",
+        "f1"
+      ],
       "name": "B2 1.4 Biotechnology Lab",
       "aliases": [
         "1.4",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f1"
       ],
       "s_m": 15.7,
       "x": 880.0,
@@ -4166,14 +4166,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f1"
+      ],
       "name": "B2 1.5 Biotechnology Lab",
       "aliases": [
         "1.5",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f1"
       ],
       "s_m": 9.4,
       "x": 1040.0,
@@ -4186,14 +4186,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f1"
+      ],
       "name": "B3 1.5 Computer Lab",
       "aliases": [
         "1.5",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f1"
       ],
       "s_m": 8.1,
       "x": 1200.0,
@@ -4206,14 +4206,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f1"
+      ],
       "name": "B3 1.10 Moot Court",
       "aliases": [
         "1.10",
         "Moot Court"
-      ],
-      "tags": [
-        "block23",
-        "f1"
       ],
       "s_m": 12.3,
       "x": 400.0,
@@ -4226,14 +4226,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f2"
+      ],
       "name": "B3 2.5 Biotechnology Lab",
       "aliases": [
         "2.5",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f2"
       ],
       "s_m": 7.7,
       "x": 1200.0,
@@ -4246,14 +4246,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f2"
+      ],
       "name": "B3 2.6 Biotechnology Lab",
       "aliases": [
         "2.6",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f2"
       ],
       "s_m": 10.3,
       "x": 400.0,
@@ -4266,14 +4266,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f2"
+      ],
       "name": "B3 2.7 Computer Lab",
       "aliases": [
         "2.7",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f2"
       ],
       "s_m": 12.8,
       "x": 560.0,
@@ -4286,14 +4286,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f2"
+      ],
       "name": "B3 2.10 A Biotechnology Lab",
       "aliases": [
         "2.10 A",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f2"
       ],
       "s_m": 9.2,
       "x": 720.0,
@@ -4306,14 +4306,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f2"
+      ],
       "name": "B3 2.10 B Biotechnology Lab",
       "aliases": [
         "2.10 B",
         "Biotechnology Lab"
-      ],
-      "tags": [
-        "block23",
-        "f2"
       ],
       "s_m": 8.6,
       "x": 880.0,
@@ -4326,14 +4326,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B2 3.1 Chemistry Lab 1",
       "aliases": [
         "3.1",
         "Chemistry Lab 1"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 9.8,
       "x": 560.0,
@@ -4346,14 +4346,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B2 3.2 Chemistry Lab 2",
       "aliases": [
         "3.2",
         "Chemistry Lab 2"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 5.6,
       "x": 720.0,
@@ -4366,14 +4366,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B2 3.3 Basic Electrical And Basic Electronics Lab",
       "aliases": [
         "3.3",
         "Basic Electrical And Basic Electronics Lab"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 9.0,
       "x": 880.0,
@@ -4386,14 +4386,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B2 3.4 Robotics And Ai Lab",
       "aliases": [
         "3.4",
         "Robotics And Ai Lab"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 7.3,
       "x": 1040.0,
@@ -4406,14 +4406,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B2 3.7 Computer Lab",
       "aliases": [
         "3.7",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 5.8,
       "x": 1200.0,
@@ -4426,14 +4426,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B3 3.8 Computer Lab",
       "aliases": [
         "3.8",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 9.6,
       "x": 400.0,
@@ -4446,14 +4446,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f3"
+      ],
       "name": "B3 3.9 Computer Lab",
       "aliases": [
         "3.9",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f3"
       ],
       "s_m": 5.2,
       "x": 560.0,
@@ -4466,14 +4466,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.1 Electrical Lab",
       "aliases": [
         "4.1",
         "Electrical Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 5.5,
       "x": 1040.0,
@@ -4486,14 +4486,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.2 Electrical Lab",
       "aliases": [
         "4.2",
         "Electrical Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 7.5,
       "x": 1200.0,
@@ -4506,14 +4506,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B3 4.2 Bio Lab",
       "aliases": [
         "4.2",
         "Bio Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 8.9,
       "x": 400.0,
@@ -4526,14 +4526,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.3 Dark Room Physics Lab",
       "aliases": [
         "4.3",
         "Dark Room Physics Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 10.8,
       "x": 560.0,
@@ -4546,14 +4546,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.4 Physics Lab",
       "aliases": [
         "4.4",
         "Physics Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 6.9,
       "x": 720.0,
@@ -4566,14 +4566,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.5 Computer Lab",
       "aliases": [
         "4.5",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 4.9,
       "x": 880.0,
@@ -4586,14 +4586,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.7 Computer Lab",
       "aliases": [
         "4.7",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 8.9,
       "x": 1040.0,
@@ -4606,14 +4606,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "f4"
+      ],
       "name": "B2 4.8 Language Lab",
       "aliases": [
         "4.8",
         "Language Lab"
-      ],
-      "tags": [
-        "block23",
-        "f4"
       ],
       "s_m": 10.6,
       "x": 1200.0,
@@ -4626,14 +4626,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "g"
+      ],
       "name": "B3 0.2 Computer Lab",
       "aliases": [
         "0.2",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "g"
       ],
       "s_m": 6.7,
       "x": 1040.0,
@@ -4646,14 +4646,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "g"
+      ],
       "name": "B3 0.3 Computer Lab",
       "aliases": [
         "0.3",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "g"
       ],
       "s_m": 5.3,
       "x": 1200.0,
@@ -4666,14 +4666,14 @@
       "building_id": "b3"
     },
     {
+      "tags": [
+        "block23",
+        "g"
+      ],
       "name": "B2 0.5 Computer Lab",
       "aliases": [
         "0.5",
         "Computer Lab"
-      ],
-      "tags": [
-        "block23",
-        "g"
       ],
       "s_m": 5.5,
       "x": 400.0,
@@ -4686,14 +4686,14 @@
       "building_id": "b2"
     },
     {
+      "tags": [
+        "block23",
+        "g"
+      ],
       "name": "B3 0.5 Board Room",
       "aliases": [
         "0.5",
         "Board Room"
-      ],
-      "tags": [
-        "block23",
-        "g"
       ],
       "s_m": 11.5,
       "x": 560.0,
@@ -4712,6 +4712,7 @@
       "level_id": "outdoor_na",
       "entrance_link_ids": [],
       "gallery": [],
+      "entry_path_id": null,
       "polygon": [
         [
           300,
@@ -4738,13 +4739,15 @@
         "block1_f3",
         "block1_f4"
       ],
-      "color": null
+      "color": null,
+      "entry_s_m": null
     },
     {
       "name": "Block 2 & 3",
       "level_id": "outdoor_na",
       "entrance_link_ids": [],
       "gallery": [],
+      "entry_path_id": null,
       "polygon": [
         [
           1050,
@@ -4773,10 +4776,27 @@
         "block3_f5",
         "block3_f6"
       ],
-      "color": null
+      "color": null,
+      "entry_s_m": null
     }
   ],
   "settings": {
-    "start_node": "block23_g_path01:0000"
+    "start_node": "block23_g_path01:0000",
+    "exterior_video": {
+      "url": "/media/exterior/exterior_1080.mp4",
+      "poster": "/media/exterior/poster.jpg",
+      "chapters": [
+        {
+          "building_id": "block-1",
+          "label": "B1",
+          "t_sec": 4.0
+        },
+        {
+          "building_id": "block-23",
+          "label": "B2 & B3",
+          "t_sec": 14.0
+        }
+      ]
+    }
   }
 }

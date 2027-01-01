@@ -22,6 +22,7 @@ export interface ViewerState {
   levels: LevelOut[]
   viewerConfig: ViewerConfig
   startNode: string | null
+  brandName: string
   route: RouteResponse | null
   autoWalk: AutoWalkState
   lastDir: 1 | -1
@@ -58,6 +59,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
   levels: [],
   viewerConfig: DEFAULT_VIEWER_CONFIG,
   startNode: null,
+  brandName: 'Campus walkthrough',
   route: null,
   autoWalk: { playing: false, index: 0, nodes: [] },
   lastDir: 1,
@@ -72,6 +74,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
       set({
         levels,
         startNode: settings.start_node,
+        brandName: settings.brand?.name || 'Campus walkthrough',
         viewerConfig: settings.viewer ?? DEFAULT_VIEWER_CONFIG,
         initLoaded: true,
       })

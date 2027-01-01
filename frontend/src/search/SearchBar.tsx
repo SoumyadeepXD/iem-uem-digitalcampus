@@ -83,7 +83,7 @@ export function SearchBar({
   return (
     <div className="w-full relative" data-testid="search-bar">
       <Plate variant="dark" className="flex items-center gap-2 px-3 min-h-[48px]">
-        <Search className="w-4 h-4 text-[#A9B6C2] shrink-0" aria-hidden="true" />
+        <Search className="w-4 h-4 text-[#C9D1D8] shrink-0" aria-hidden="true" />
         <input
           ref={inputRef}
           type="search"
@@ -92,7 +92,7 @@ export function SearchBar({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           aria-label="Search places"
-          className="ct-body flex-1 bg-transparent text-[16px] text-[#F6F7F4] placeholder:text-[#A9B6C2] focus:outline-none min-w-0 py-2"
+          className="ct-body flex-1 bg-transparent text-[16px] text-[#EEF1F3] placeholder:text-[#C9D1D8] focus:outline-none min-w-0 py-2"
         />
         {(query || onClose) && (
           <button
@@ -105,7 +105,7 @@ export function SearchBar({
               }
             }}
             aria-label={query ? 'Clear search' : 'Close search'}
-            className="ct-focus-ring min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[10px] text-[#A9B6C2] hover:text-[#F6F7F4] cursor-pointer"
+            className="ct-focus-ring min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[10px] text-[#C9D1D8] hover:text-[#EEF1F3] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -116,13 +116,13 @@ export function SearchBar({
         <Plate
           variant="dark"
           data-testid="search-results"
-          className="mt-2 max-h-[320px] overflow-y-auto divide-y divide-[rgba(246,247,244,0.12)]"
+          className="mt-2 max-h-[320px] overflow-y-auto divide-y divide-[rgba(238,241,243,0.12)]"
         >
           {loading && (
-            <div className="px-4 py-3 text-[14px] text-[#A9B6C2]">Searching…</div>
+            <div className="px-4 py-3 text-[14px] text-[#C9D1D8]">Searching…</div>
           )}
           {!loading && results.length === 0 && (
-            <div className="px-4 py-4 text-[14px] text-[#A9B6C2]" data-testid="search-empty">
+            <div className="px-4 py-4 text-[14px] text-[#C9D1D8]" data-testid="search-empty">
               No places match "{query.trim()}". Try a room number like 4.5.
             </div>
           )}
@@ -145,18 +145,18 @@ export function SearchBar({
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="ct-display font-semibold text-[16px] text-[#F6F7F4] truncate">
+                    <div className="ct-display font-semibold text-[16px] text-[#EEF1F3] truncate">
                       {pl.name}
                     </div>
                     {pl.category && (
-                      <div className="ct-body text-[13px] text-[#A9B6C2] truncate">
+                      <div className="ct-body text-[13px] text-[#C9D1D8] truncate">
                         {pl.category}
                       </div>
                     )}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {bTitle && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D2A36] border border-[rgba(246,247,244,0.2)] px-2.5 py-0.5 text-[12px] text-[#F6F7F4]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#26323C] border border-[rgba(238,241,243,0.2)] px-2.5 py-0.5 text-[12px] text-[#EEF1F3]">
                         <span
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: band }}
@@ -166,7 +166,7 @@ export function SearchBar({
                       </span>
                     )}
                     {fl && (
-                      <span className="ct-display text-[13px] font-semibold text-[#A9B6C2]">
+                      <span className="ct-display text-[13px] font-semibold text-[#C9D1D8]">
                         {fl.numeral === 'Out' ? 'Outdoors' : `Floor ${fl.numeral}`}
                       </span>
                     )}

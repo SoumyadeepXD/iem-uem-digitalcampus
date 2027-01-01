@@ -1,7 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource/barlow/500.css";
-@import "@fontsource/barlow/600.css";
-@import "@fontsource/barlow/700.css";
+@import "@fontsource/sora/300.css";
+@import "@fontsource/sora/400.css";
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 @import "./ui/tokens.css";
@@ -10,8 +9,8 @@
   html,
   body,
   #root {
-    background-color: var(--ct-night-slate);
-    color: var(--ct-plate-white);
+    background-color: var(--ct-harbor);
+    color: var(--ct-pearl);
     font-family: var(--ct-font-body);
     -webkit-font-smoothing: antialiased;
   }
@@ -21,8 +20,8 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--ct-plate-white);
+    outline: 2px solid var(--ct-pearl);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--ct-night-slate);
+    box-shadow: 0 0 0 2px var(--ct-sage);
   }
 }

@@ -16,10 +16,10 @@ export function Chip({
   return (
     <button
       type="button"
-      className={`ct-display ct-focus-ring inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full border ct-sign-edge text-[14px] font-semibold transition-colors cursor-pointer ${
+      className={`ct-display ct-focus-ring ct-target inline-flex items-center gap-2 px-4 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
         active
-          ? 'bg-[#F6F7F4] text-[#1D2A36] border-[#0FA38F]'
-          : 'bg-[#1D2A36] text-[#F6F7F4] border-[rgba(246,247,244,0.16)] hover:bg-[#253646]'
+          ? 'bg-[#EEF1F3] text-[#26323C] border border-[#8DB7AE]'
+          : 'ct-ceramic ct-ceramic-interactive text-[#EEF1F3]'
       } ${className}`}
       {...rest}
     >

@@ -238,6 +238,8 @@ class BuildingOut(BaseModel):
     floors: list[str] = Field(default_factory=list)
     gallery: list[str] = Field(default_factory=list)
     color: Optional[str] = None
+    entry_path_id: Optional[str] = None
+    entry_s_m: Optional[float] = None
 
 
 class BuildingCreate(BaseModel):
@@ -248,6 +250,8 @@ class BuildingCreate(BaseModel):
     floors: list[str] = Field(default_factory=list)
     gallery: list[str] = Field(default_factory=list)
     color: Optional[str] = None
+    entry_path_id: Optional[str] = None
+    entry_s_m: Optional[float] = None
 
 
 class BuildingUpdate(BaseModel):
@@ -257,6 +261,8 @@ class BuildingUpdate(BaseModel):
     floors: Optional[list[str]] = None
     gallery: Optional[list[str]] = None
     color: Optional[str] = None
+    entry_path_id: Optional[str] = None
+    entry_s_m: Optional[float] = None
 
 
 class ExteriorChapter(BaseModel):
@@ -269,6 +275,7 @@ class ExteriorVideoConfig(BaseModel):
     url: str
     poster: str = ""
     chapters: list[ExteriorChapter] = Field(default_factory=list)
+    projection: Optional[Literal["flat", "equirect"]] = None
 
 
 class OverviewPath(BaseModel):

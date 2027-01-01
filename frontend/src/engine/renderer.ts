@@ -8,6 +8,9 @@ function frameDims(img: DecodedFrame): { w: number; h: number } {
 }
 
 export function prefersReducedMotion(): boolean {
+  if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-reduce-motion') === '1') {
+    return true
+  }
   if (typeof window === 'undefined' || !window.matchMedia) return false
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }

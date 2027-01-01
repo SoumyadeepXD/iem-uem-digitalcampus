@@ -1278,6 +1278,8 @@ def admin_list_buildings() -> list[BuildingOut]:
             floors=b.floors,
             gallery=b.gallery,
             color=b.color,
+            entry_path_id=b.entry_path_id,
+            entry_s_m=b.entry_s_m,
         )
         for b in blds
     ]
@@ -1296,6 +1298,8 @@ def admin_create_building(body: BuildingCreate) -> BuildingOut:
             floors=body.floors,
             gallery=body.gallery,
             color=body.color,
+            entry_path_id=body.entry_path_id,
+            entry_s_m=body.entry_s_m,
         )
         session.add(b)
         session.commit()
@@ -1310,6 +1314,8 @@ def admin_create_building(body: BuildingCreate) -> BuildingOut:
         floors=b.floors,
         gallery=b.gallery,
         color=b.color,
+        entry_path_id=b.entry_path_id,
+        entry_s_m=b.entry_s_m,
     )
 
 
@@ -1333,6 +1339,9 @@ def admin_update_building(building_id: str, body: BuildingUpdate) -> BuildingOut
         entrance_link_ids=b.entrance_link_ids,
         floors=b.floors,
         gallery=b.gallery,
+        color=b.color,
+        entry_path_id=b.entry_path_id,
+        entry_s_m=b.entry_s_m,
     )
 
 
