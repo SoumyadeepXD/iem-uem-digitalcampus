@@ -85,33 +85,80 @@ export function floorLabelShort(lvl?: LevelOut): string {
   return `Floor ${fl.numeral}`
 }
 
+const JUNCTION_STEP_M = 0.5
+
 export function findLiftZoneMoves(
   path: PathOut | null | undefined,
   idx: number,
   liftZoneM = 3.0,
+  pathCache?: Map<string, PathOut>,
 ): ComputedMove[] {
   if (!path || !path.nodes[idx]) return []
-  const curS = Number(path.nodes[idx][3])
-  const direct = getMoves(path, idx).filter((m) => m.k === 'lift' || m.k === 'stairs')
-  if (direct.length > 0) return direct
+  const paths = new Map<string, PathOut>(pathCache)
+  paths.set(path.id, path)
 
-  // Check nearby nodes along the same path within liftZoneM
-  let bestDist = Infinity
-  let bestMoves: ComputedMove[] = []
-  for (const [kIdxStr, rawList] of Object.entries(path.moves ?? {})) {
-    const kIdx = Number.parseInt(kIdxStr, 10)
-    const nRow = path.nodes[kIdx]
-    if (!nRow) continue
-    const dist = Math.abs(Number(nRow[3]) - curS)
-    if (dist <= liftZoneM && dist < bestDist) {
-      const verts = rawList.filter((m) => m.k === 'lift' || m.k === 'stairs')
-      if (verts.length > 0) {
-        bestDist = dist
-        bestMoves = getMoves(path, kIdx).filter((m) => m.k === 'lift' || m.k === 'stairs')
+  const bestDist = new Map<string, number>()
+  const startKey = `${path.id}:${idx}`
+  bestDist.set(startKey, 0)
+  const queue: Array<{ pathId: string; idx: number; dist: number }> = [
+    { pathId: path.id, idx, dist: 0 },
+  ]
+
+  const found: ComputedMove[] = []
+  const seenMoves = new Set<string>()
+
+  while (queue.length > 0) {
+    queue.sort((a, b) => a.dist - b.dist)
+    const cur = queue.shift()!
+    const curKey = `${cur.pathId}:${cur.idx}`
+    if (cur.dist > liftZoneM) break
+    if (cur.dist > (bestDist.get(curKey) ?? Infinity) + 1e-9) continue
+
+    const curPath = paths.get(cur.pathId)
+    if (!curPath || !curPath.nodes[cur.idx]) continue
+
+    const curMoves = getMoves(curPath, cur.idx)
+    for (const m of curMoves) {
+      if (m.k === 'lift' || m.k === 'stairs') {
+        const mKey = `${m.k}:${m.to}`
+        if (!seenMoves.has(mKey)) {
+          seenMoves.add(mKey)
+          found.push(m)
+        }
       }
     }
+
+    const curS = Number(curPath.nodes[cur.idx][3])
+    const relax = (nextPathId: string, nextIdx: number, nextDist: number) => {
+      if (nextDist > liftZoneM + 1e-9) return
+      const nKey = `${nextPathId}:${nextIdx}`
+      if (nextDist < (bestDist.get(nKey) ?? Infinity) - 1e-9) {
+        bestDist.set(nKey, nextDist)
+        queue.push({ pathId: nextPathId, idx: nextIdx, dist: nextDist })
+      }
+    }
+
+    if (cur.idx + 1 < curPath.nodes.length) {
+      const nextS = Number(curPath.nodes[cur.idx + 1][3])
+      relax(cur.pathId, cur.idx + 1, cur.dist + Math.abs(nextS - curS))
+    }
+    if (cur.idx - 1 >= 0) {
+      const prevS = Number(curPath.nodes[cur.idx - 1][3])
+      relax(cur.pathId, cur.idx - 1, cur.dist + Math.abs(curS - prevS))
+    }
+
+    const explicit = curPath.moves?.[String(cur.idx)] ?? []
+    for (const m of explicit) {
+      if (m.k !== 'junction') continue
+      const [tPathId, tIdxStr] = m.to.split(':')
+      const tIdx = Number.parseInt(tIdxStr ?? '', 10)
+      const tPath = paths.get(tPathId)
+      if (!tPath || Number.isNaN(tIdx) || !tPath.nodes[tIdx]) continue
+      relax(tPathId, tIdx, cur.dist + JUNCTION_STEP_M)
+    }
   }
-  return bestMoves
+
+  return found
 }
 
 export interface VerticalDirectionOption {
@@ -185,6 +232,7 @@ export function reachableLiftFloors(
   startLevelId: string,
   pathCache: Map<string, PathOut>,
   levels: LevelOut[],
+  seedMoves: ComputedMove[] = [],
 ): ReachableFloor[] {
   const levelMap = new Map(levels.map((l) => [l.id, l]))
   const startLvl = levelMap.get(startLevelId)
@@ -195,6 +243,22 @@ export function reachableLiftFloors(
     { pathId: startPathId, firstMove: null },
   ]
   const results: ReachableFloor[] = []
+
+  for (const sm of seedMoves) {
+    if (sm.k !== 'lift') continue
+    const targetPath = sm.to.split(':')[0] ?? ''
+    const targetLvlId = levelIdFromPathId(targetPath)
+    const targetLvl = levelMap.get(targetLvlId)
+    if (!targetLvl || visitedLevels.has(targetLvlId)) continue
+    visitedLevels.add(targetLvlId)
+    results.push({
+      level: targetLvl,
+      targetNodeId: sm.to,
+      floorsCrossed: Math.max(1, Math.abs(targetLvl.order - startOrder)),
+      firstMove: sm,
+    })
+    queue.push({ pathId: targetPath, firstMove: sm })
+  }
 
   while (queue.length > 0) {
     const cur = queue.shift()!

@@ -117,3 +117,67 @@ describe('reachableLiftFloors', () => {
     expect(res[1].floorsCrossed).toBe(4)
   })
 })
+
+describe('findLiftZoneMoves through lobby groups', () => {
+  it('finds lift move across junction links (0.5m per junction) within lift_zone_m', () => {
+    const p01: PathOut = {
+      id: 'block23_g_path01', level_id: 'block23_g', zone: 'block23', floor: 'g',
+      label_start: 'Lift lobby', label_end: 'Left wing', length_m: 10, version: 1, spacing_m: 1, node_count: 4, frame_base: '',
+      nodes: [
+        [0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 1, 0, 0],
+        [2, 0, 0, 2, 0, 0],
+        [3, 0, 0, 3, 0, 0],
+      ],
+      moves: {
+        '0': [
+          { k: 'junction', to: 'block23_g_path12:0000', b: 90, label: 'Toward Right wing, corridor 2', rw: false },
+          { k: 'lift', to: 'block23_f1_path01:0000', b: 0, label: 'Lift to floor 1', rw: false },
+        ],
+      },
+    }
+    const p12: PathOut = {
+      id: 'block23_g_path12', level_id: 'block23_g', zone: 'block23', floor: 'g',
+      label_start: 'Lift lobby', label_end: 'Right wing, corridor 2', length_m: 10, version: 1, spacing_m: 1, node_count: 4, frame_base: '',
+      nodes: [
+        [0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 1, 0, 0],
+        [2, 0, 0, 2, 0, 0],
+        [3, 0, 0, 3, 0, 0],
+      ],
+      moves: {
+        '0': [
+          { k: 'junction', to: 'block23_g_path01:0000', b: 270, label: 'Toward Left wing', rw: false },
+          { k: 'junction', to: 'block23_g_path11:0000', b: 90, label: 'Toward Right wing', rw: false },
+        ],
+      },
+    }
+    const p11: PathOut = {
+      id: 'block23_g_path11', level_id: 'block23_g', zone: 'block23', floor: 'g',
+      label_start: 'Lift lobby', label_end: 'Right wing', length_m: 10, version: 1, spacing_m: 1, node_count: 4, frame_base: '',
+      nodes: [
+        [0, 0, 0, 0, 0, 0],
+        [1, 0, 0, 1, 0, 0],
+        [2, 0, 0, 2, 0, 0],
+        [3, 0, 0, 3, 0, 0],
+      ],
+      moves: {
+        '0': [
+          { k: 'junction', to: 'block23_g_path12:0000', b: 270, label: 'Toward Right wing, corridor 2', rw: false },
+        ],
+      },
+    }
+    const cache = new Map<string, PathOut>([
+      [p01.id, p01],
+      [p12.id, p12],
+      [p11.id, p11],
+    ])
+
+    // p11:0000 -> p12:0000 (0.5m) -> p01:0000 (0.5m) = 1.0m <= 3.0m
+    expect(findLiftZoneMoves(p11, 0, 3.0, cache).map((m) => m.to)).toEqual(['block23_f1_path01:0000'])
+    // p11:0002 -> p11:0000 (2.0m) -> p12:0000 (0.5m) -> p01:0000 (0.5m) = 3.0m <= 3.0m
+    expect(findLiftZoneMoves(p11, 2, 3.0, cache).map((m) => m.to)).toEqual(['block23_f1_path01:0000'])
+    // p11:0003 -> 4.0m > 3.0m
+    expect(findLiftZoneMoves(p11, 3, 3.0, cache)).toEqual([])
+  })
+})

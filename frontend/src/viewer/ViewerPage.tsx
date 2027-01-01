@@ -248,21 +248,33 @@ export function ViewerPage() {
 
   const liftZoneMoves = useMemo(() => {
     if (!currentPath || !nodeSnap) return []
-    return findLiftZoneMoves(currentPath, nodeSnap.idx, viewerConfig.lift_zone_m)
-  }, [currentPath, nodeSnap, viewerConfig.lift_zone_m])
+    return findLiftZoneMoves(currentPath, nodeSnap.idx, viewerConfig.lift_zone_m, liftPathCache)
+  }, [currentPath, nodeSnap, viewerConfig.lift_zone_m, liftPathCache])
 
   useEffect(() => {
-    if (!currentPath) return
+    if (!currentPath || !nodeSnap) return
     let cancelled = false
     const seed = new Map(liftPathCache)
     if (!seed.has(currentPath.id)) {
       seed.set(currentPath.id, currentPath)
     }
+    const curS = Number(currentPath.nodes[nodeSnap.idx]?.[3] ?? 0)
     const queue: string[] = []
+    for (const [kIdxStr, arr] of Object.entries(currentPath.moves ?? {})) {
+      const kIdx = Number.parseInt(kIdxStr, 10)
+      const kS = Number(currentPath.nodes[kIdx]?.[3] ?? Infinity)
+      if (Math.abs(kS - curS) > viewerConfig.lift_zone_m) continue
+      for (const mv of arr) {
+        if (mv.k === 'junction' || mv.k === 'lift') {
+          const pid = mv.to.split(':')[0]
+          if (pid && !seed.has(pid)) queue.push(pid)
+        }
+      }
+    }
     for (const m of liftZoneMoves) {
       if (m.k !== 'lift') continue
       const pid = m.to.split(':')[0]
-      if (!seed.has(pid)) queue.push(pid)
+      if (pid && !seed.has(pid)) queue.push(pid)
     }
     if (queue.length === 0) {
       if (seed.size !== liftPathCache.size) setLiftPathCache(seed)
@@ -280,9 +292,9 @@ export function ViewerPage() {
           seed.set(pid, p)
           for (const arr of Object.values(p.moves ?? {})) {
             for (const mv of arr) {
-              if (mv.k === 'lift') {
+              if (mv.k === 'lift' || (mv.k === 'junction' && p.level_id === currentPath.level_id)) {
                 const nextPid = mv.to.split(':')[0]
-                if (!visited.has(nextPid)) queue.push(nextPid)
+                if (nextPid && !visited.has(nextPid)) queue.push(nextPid)
               }
             }
           }
@@ -295,7 +307,7 @@ export function ViewerPage() {
     return () => {
       cancelled = true
     }
-  }, [currentPath, liftZoneMoves]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentPath, nodeSnap?.idx, viewerConfig.lift_zone_m, liftZoneMoves]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const liftOpts = useMemo(
     () => liftOptions(liftZoneMoves, currentLevel, levels),
@@ -304,8 +316,14 @@ export function ViewerPage() {
 
   const reachableFloors = useMemo(() => {
     if (!currentPath) return []
-    return reachableLiftFloors(currentPath.id, currentPath.level_id, liftPathCache, levels)
-  }, [currentPath, liftPathCache, levels])
+    return reachableLiftFloors(
+      currentPath.id,
+      currentPath.level_id,
+      liftPathCache,
+      levels,
+      liftZoneMoves,
+    )
+  }, [currentPath, liftPathCache, levels, liftZoneMoves])
 
   const runLiftTransition = useCallback(
     (targetNodeId: string, fromLevelId: string, toLevelId: string, floorsCrossed: number, fromRoute = false) =>
