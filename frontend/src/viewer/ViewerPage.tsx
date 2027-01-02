@@ -92,6 +92,7 @@ export function ViewerPage() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [mapOpen, setMapOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [roomsOpen, setRoomsOpen] = useState(false)
   const [selectedPlace, setSelectedPlace] = useState<PlaceOut | null>(null)
   const [routeDest, setRouteDest] = useState<PlaceOut | null>(null)
   const [routeSheetOpen, setRouteSheetOpen] = useState(false)
@@ -781,21 +782,35 @@ export function ViewerPage() {
             </div>
           )}
 
-          {/* Bottom-right WalkPad + LiftCallPlate + Exit room + FirstRunHint */}
+          {/* Bottom-right WalkPad + LiftCallPlate + Exit room + Rooms + FirstRunHint */}
           <div className="absolute bottom-4 right-3.5 z-30 flex flex-col items-end gap-2.5">
             <FirstRunHint visible={showHint} onDismiss={dismissHint} />
-            {inRoom && (
-              <button
-                type="button"
-                onClick={() => void handleExitRoom()}
-                data-testid="exit-room-btn"
-                aria-label="Exit room to corridor"
-                className="ct-display ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-4 rounded-[14px] border-[#8DB7AE] text-[#EEF1F3] text-[14px] font-medium flex items-center gap-2 cursor-pointer"
-              >
-                <DoorOpen className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
-                <span>Exit room</span>
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {currentPath && (placesByLevel[currentPath.level_id]?.length ?? 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRoomsOpen(true)}
+                  data-testid="floor-rooms-btn"
+                  aria-label="Rooms on this floor"
+                  className="ct-display ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-4 rounded-[14px] text-[#EEF1F3] text-[14px] font-medium flex items-center gap-2 cursor-pointer"
+                >
+                  <DoorOpen className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
+                  <span>Rooms ({placesByLevel[currentPath.level_id].length})</span>
+                </button>
+              )}
+              {inRoom && (
+                <button
+                  type="button"
+                  onClick={() => void handleExitRoom()}
+                  data-testid="exit-room-btn"
+                  aria-label="Exit room to corridor"
+                  className="ct-display ct-focus-ring ct-target ct-ceramic ct-ceramic-interactive px-4 rounded-[14px] border-[#8DB7AE] text-[#EEF1F3] text-[14px] font-medium flex items-center gap-2 cursor-pointer"
+                >
+                  <DoorOpen className="w-4 h-4 text-[#8DB7AE]" aria-hidden="true" />
+                  <span>Exit room</span>
+                </button>
+              )}
+            </div>
             <LiftCallPlate
               options={liftOpts}
               reachableFloors={reachableFloors}
@@ -913,6 +928,35 @@ export function ViewerPage() {
       />
 
       <HelpOverlay open={helpOpen} onClose={() => setHelpOpen(false)} />
+      <Sheet
+        open={roomsOpen}
+        title="Rooms on this floor"
+        onClose={() => setRoomsOpen(false)}
+        testId="floor-rooms-sheet"
+      >
+        <div className="space-y-1.5">
+          {[...(currentPath ? placesByLevel[currentPath.level_id] ?? [] : [])]
+            .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+            .map((pl) => (
+              <button
+                key={pl.id}
+                type="button"
+                onClick={() => {
+                  setRoomsOpen(false)
+                  void globalEngine.goTo(pl.node_id ?? `${pl.path_id}:0000`, 1, true)
+                }}
+                className="ct-focus-ring ct-target w-full text-left px-3.5 py-2.5 rounded-[14px] border border-[var(--ct-hairline)] bg-[#26323C]/65 hover:bg-white/10 flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <span className="ct-body text-[15px] text-[#EEF1F3] truncate">{pl.name}</span>
+                {pl.category && (
+                  <span className="ct-body text-[12px] text-[#C9D1D8] shrink-0">
+                    {pl.category}
+                  </span>
+                )}
+              </button>
+            ))}
+        </div>
+      </Sheet>
       <AccessibilitySheet
         open={a11y.sheetOpen}
         onClose={() => a11y.setSheetOpen(false)}
