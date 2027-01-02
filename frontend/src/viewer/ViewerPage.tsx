@@ -409,22 +409,14 @@ export function ViewerPage() {
       setCruise(false)
       unlockLiftAudio()
       if (!currentPath) return
-      if (opt.move.k === 'stairs') {
-        void runStairsTransition(
-          opt.move.to,
-          opt.destLevel.id,
-          opt.destLevel.order >= (currentLevel?.order ?? 0) ? 'up' : 'down',
-        )
-      } else {
-        void runLiftTransition(
-          opt.move.to,
-          currentPath.level_id,
-          opt.destLevel.id,
-          opt.floorsCrossed,
-        )
-      }
+      void runLiftTransition(
+        opt.move.to,
+        currentPath.level_id,
+        opt.destLevel.id,
+        opt.floorsCrossed,
+      )
     },
-    [currentLevel?.order, currentPath, dismissHint, runLiftTransition, runStairsTransition],
+    [currentPath, dismissHint, runLiftTransition],
   )
 
   const handlePickReachable = useCallback(
