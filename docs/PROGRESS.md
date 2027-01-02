@@ -10,8 +10,8 @@
 - None.
 
 ## Next
-- Optional: place a complete `uem_campus_walkthrough.mp4` in `data/exterior/` and transcode to `exterior_1080.mp4` + `poster.jpg` to enable the Home "3D view" tab.
-- Optional: link the 28 room clips (`block23_*_path21+`) to their corridor doors via `/admin/link-video`.
+- Fix remaining wrong paths/polylines on the real campus DB (`data/campus.db`) with the user (via `/admin/geometry`, `/admin/links`, or `pipeline.run --from distance --reprocess`).
+- Optional: enable `360` equirectangular or chapter fine-tuning in `/admin/exterior`.
 
 ## Known issues
 - `data/exterior/uem_campus_walkthrough.mp4` (512 KB) is truncated (`moov atom not found`), so the 3D exterior tab is currently hidden.
