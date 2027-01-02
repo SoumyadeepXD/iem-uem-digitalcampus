@@ -35,6 +35,8 @@ import { LiftCallPlate } from './lift/LiftCallPlate'
 import { LiftTransition, type ActiveLiftTransition } from './lift/LiftTransition'
 import { StairsTransition, type ActiveStairsTransition } from './lift/StairsTransition'
 import {
+  buildingReachableFloors,
+  buildingVerticalOptions,
   findLiftZoneMoves,
   floorLabelShort,
   liftOptions,
@@ -319,21 +321,24 @@ export function ViewerPage() {
     }
   }, [currentPath, nodeSnap?.idx, viewerConfig.lift_zone_m, liftZoneMoves]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const liftOpts = useMemo(
-    () => liftOptions(liftZoneMoves, currentLevel, levels),
-    [liftZoneMoves, currentLevel, levels],
-  )
+  const liftOpts = useMemo(() => {
+    const local = liftOptions(liftZoneMoves, currentLevel, levels)
+    if (local.mode) return local
+    return buildingVerticalOptions(currentLevel, levels)
+  }, [liftZoneMoves, currentLevel, levels])
 
   const reachableFloors = useMemo(() => {
     if (!currentPath) return []
-    return reachableLiftFloors(
+    const local = reachableLiftFloors(
       currentPath.id,
       currentPath.level_id,
       liftPathCache,
       levels,
       liftZoneMoves,
     )
-  }, [currentPath, liftPathCache, levels, liftZoneMoves])
+    if (local.length > 0) return local
+    return buildingReachableFloors(currentLevel, levels)
+  }, [currentLevel, currentPath, liftPathCache, levels, liftZoneMoves])
 
   const runLiftTransition = useCallback(
     (targetNodeId: string, fromLevelId: string, toLevelId: string, floorsCrossed: number, fromRoute = false) =>

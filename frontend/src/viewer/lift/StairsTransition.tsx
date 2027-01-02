@@ -28,8 +28,16 @@ export function StairsTransition({ transition }: StairsTransitionProps) {
         const keyframes = reduced
           ? [{ opacity: 1 }, { opacity: 0 }]
           : transition.direction === 'up'
-            ? [{ transform: 'translateY(0%)' }, { transform: 'translateY(-30%)', opacity: 0 }]
-            : [{ transform: 'translateY(0%)' }, { transform: 'translateY(30%)', opacity: 0 }]
+            ? [
+                { transform: 'translateY(100%)', opacity: 0.95 },
+                { transform: 'translateY(0%)', opacity: 1, offset: 0.35 },
+                { transform: 'translateY(-100%)', opacity: 0.9 },
+              ]
+            : [
+                { transform: 'translateY(-100%)', opacity: 0.95 },
+                { transform: 'translateY(0%)', opacity: 1, offset: 0.35 },
+                { transform: 'translateY(100%)', opacity: 0.9 },
+              ]
         const anim = el.animate(keyframes, {
           duration: reduced ? 300 : 700,
           easing: 'ease-out',

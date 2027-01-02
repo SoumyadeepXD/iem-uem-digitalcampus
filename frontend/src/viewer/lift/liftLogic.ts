@@ -299,3 +299,97 @@ export function reachableLiftFloors(
 
   return results.sort((a, b) => a.level.order - b.level.order)
 }
+
+function defaultLobbyNodeForLevel(levelId: string): string {
+  if (levelId === 'block23_f4') return 'block23_f4_path11:0000'
+  return `${levelId}_path01:0000`
+}
+
+function sameBuildingGroup(zoneA: string, zoneB: string): boolean {
+  const a = zoneA.toLowerCase()
+  const b = zoneB.toLowerCase()
+  if ((a === 'block23' || a === 'block3') && (b === 'block23' || b === 'block3')) return true
+  return a === b
+}
+
+export function buildingVerticalOptions(
+  currentLevel: LevelOut | undefined,
+  levels: LevelOut[],
+): LiftOptionsResult {
+  if (!currentLevel || currentLevel.kind !== 'floor') {
+    return { mode: null, currentNumeral: 'Out', currentOrder: 0, up: null, down: null }
+  }
+  const fl = formatFloorNumeral(currentLevel.floor, currentLevel.zone)
+  const mode: 'lift' | 'stairs' =
+    currentLevel.zone.toLowerCase() === 'block1' ? 'stairs' : 'lift'
+
+  const siblings = levels
+    .filter((l) => l.kind === 'floor' && sameBuildingGroup(l.zone, currentLevel.zone))
+    .sort((a, b) => a.order - b.order)
+
+  const upLvl = siblings.find((l) => l.order > currentLevel.order) ?? null
+  const downLvl = [...siblings].reverse().find((l) => l.order < currentLevel.order) ?? null
+
+  const makeOpt = (dest: LevelOut | null): VerticalDirectionOption | null => {
+    if (!dest) return null
+    const targetNode = defaultLobbyNodeForLevel(dest.id)
+    return {
+      move: {
+        k: mode,
+        to: targetNode,
+        b: 0,
+        label: `${mode === 'lift' ? 'Lift' : 'Stairs'} to ${floorLabelShort(dest).toLowerCase()}`,
+        rw: false,
+        rel: 0,
+        bucket: 'ahead',
+      },
+      destLevel: dest,
+      label: floorLabelShort(dest),
+      floorsCrossed: Math.max(1, Math.abs(dest.order - currentLevel.order)),
+    }
+  }
+
+  return {
+    mode,
+    currentNumeral: fl.numeral,
+    currentOrder: currentLevel.order,
+    up: makeOpt(upLvl),
+    down: makeOpt(downLvl),
+  }
+}
+
+export function buildingReachableFloors(
+  currentLevel: LevelOut | undefined,
+  levels: LevelOut[],
+): ReachableFloor[] {
+  if (!currentLevel || currentLevel.kind !== 'floor') return []
+  const mode: 'lift' | 'stairs' =
+    currentLevel.zone.toLowerCase() === 'block1' ? 'stairs' : 'lift'
+  if (mode !== 'lift') return []
+
+  return levels
+    .filter(
+      (l) =>
+        l.kind === 'floor' &&
+        l.id !== currentLevel.id &&
+        sameBuildingGroup(l.zone, currentLevel.zone),
+    )
+    .sort((a, b) => a.order - b.order)
+    .map((l) => {
+      const targetNodeId = defaultLobbyNodeForLevel(l.id)
+      return {
+        level: l,
+        targetNodeId,
+        floorsCrossed: Math.max(1, Math.abs(l.order - currentLevel.order)),
+        firstMove: {
+          k: 'lift' as const,
+          to: targetNodeId,
+          b: 0,
+          label: `Lift to ${floorLabelShort(l).toLowerCase()}`,
+          rw: false,
+          rel: 0,
+          bucket: 'ahead' as const,
+        },
+      }
+    })
+}
